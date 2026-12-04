@@ -1,0 +1,150 @@
+/* ==========================================================================
+   COMPONENT VOCABULARY (reuse these; add page-specific CSS in separate files)
+   --------------------------------------------------------------------------
+   Layout (layout.css)
+   .wrap            page container, max 1240px, fluid gutters
+   .section         vertical rhythm + hairline top border; .section-tight is half height
+   .kicker          mono monograph label: <p class="kicker"><span class="kicker-n">01</span> / The problem</p>
+   .split           asymmetric 7/5 grid, stacks under 900px
+   .measure         constrains to 58ch;  .lead  larger intro paragraph
+   Buttons
+   .btn             primary button/link (accent fill); .btn-ghost hairline variant; .btn-lg larger
+   Dark island ("stage"), dark in both themes
+   .stage           obsidian panel with grid pattern; children:
+   .stage-bar       header strip: <span class="stage-label">…</span> + control slot (put .seg inside)
+   .stage-label     mono label in the bar
+   .stage-body      padded content area;  .stage-caption  mono caption under the body
+   .figure          dark palette only (no panel chrome), for SVG/3D figures
+   Controls
+   .seg             segmented toggle group of <button aria-pressed="true|false">
+   Type
+   .mono            IBM Plex Mono inline;  .cite  legal citation e.g. Art. 6(3) (mono, subtle tint)
+   .price           price block: .price-amount, .price-was (struck), .price-note, .price-label
+   Lists and tables
+   .rule-list       numbered hairline list (<ol class="rule-list"><li>…</li></ol>); li may hold <strong> title + text
+   .spec-table      hairline responsive table (wrap in .table-scroll if wide; stacks via data-label on td)
+   .table-scroll    horizontal scroll wrapper
+   Disclosure
+   details.faq      native accordion; <summary> custom +/- marker
+   Misc
+   .callout         left-ruled note;  .callout-bad / .callout-good colour the rule
+   .tag             small mono label; .tag-bad .tag-good .tag-accent
+   Shell (shell.css): .site-header .brand .nav .nav-link .header-actions .theme-toggle .menu-btn .drawer .site-footer
+   ========================================================================== */
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 44px; padding: 0 var(--space-5); border: 1px solid var(--accent); border-radius: var(--radius-control);
+  background: var(--accent); color: var(--on-accent); font: 600 var(--fs-label)/1 var(--font-sans); letter-spacing: 0.005em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--paper2); border-color: var(--ink); color: var(--ink); }
+.btn-lg { min-height: 52px; padding: 0 var(--space-6); font-size: 16px; }
+
+/* ---------- type atoms ---------- */
+.mono { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: -0.01em; }
+.cite {
+  font-family: var(--font-mono); font-size: 0.86em; letter-spacing: -0.01em; white-space: nowrap;
+  padding: 0.05em 0.35em; border-radius: var(--radius-label); background: var(--paper2); color: var(--ink2);
+}
+.tag {
+  display: inline-block; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius-label);
+  font: 500 var(--fs-meta)/1.5 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2);
+}
+.tag-bad { color: var(--bad); border-color: var(--bad); }
+.tag-good { color: var(--good); border-color: var(--good); }
+.tag-accent { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- price ---------- */
+.price { display: flex; flex-direction: column; gap: var(--space-1); }
+.price-label { font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.price-amount { font: 600 clamp(36px, 4vw, 52px)/1 var(--font-mono); letter-spacing: -0.04em; color: var(--ink); }
+.price-was { font-family: var(--font-mono); color: var(--muted); text-decoration: line-through; }
+.price-note { font-size: var(--fs-label); color: var(--muted); }
+
+/* ---------- numbered hairline list ---------- */
+.rule-list { list-style: none; padding: 0; margin: 0 0 1.5em; counter-reset: rule; border-top: 1px solid var(--line); }
+.rule-list > li {
+  counter-increment: rule; position: relative; padding: var(--space-5) 0 var(--space-5) 3.25rem; border-bottom: 1px solid var(--line);
+}
+.rule-list > li::before {
+  content: counter(rule, decimal-leading-zero); position: absolute; left: 0; top: var(--space-5);
+  font: 500 var(--fs-meta)/1.9 var(--font-mono); color: var(--rubric); letter-spacing: 0.04em;
+}
+.rule-list > li > strong { display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.2em; }
+
+/* ---------- spec table ---------- */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.spec-table { width: 100%; border-collapse: collapse; font-size: var(--fs-copy); line-height: 1.5; }
+.spec-table caption { text-align: left; padding-bottom: var(--space-3); font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.spec-table th, .spec-table td { text-align: left; vertical-align: top; padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.spec-table thead th { border-bottom: 1px solid var(--line-strong); font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.spec-table tbody th { font-weight: 600; color: var(--ink); }
+@media (max-width: 719px) {
+  .spec-table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .spec-table.stack, .spec-table.stack tbody, .spec-table.stack tr, .spec-table.stack th, .spec-table.stack td { display: block; width: 100%; }
+  .spec-table.stack tr { padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .spec-table.stack th, .spec-table.stack td { border: 0; padding: var(--space-1) 0; }
+  .spec-table.stack td[data-label]::before { content: attr(data-label); display: block; font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+}
+
+/* ---------- FAQ ---------- */
+details.faq { border-bottom: 1px solid var(--line); }
+details.faq:first-of-type { border-top: 1px solid var(--line); }
+details.faq > summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--space-5); align-items: baseline;
+  padding: var(--space-5) 0; font: 600 20px/1.3 var(--font-serif); letter-spacing: -0.01em; color: var(--ink);
+}
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq > summary::after { content: '+'; flex: none; font: 400 24px/1 var(--font-mono); color: var(--rubric); transition: transform var(--dur-2) var(--ease-out); }
+details.faq[open] > summary::after { content: '\2212'; }
+details.faq > summary:hover { color: var(--accent); }
+details.faq > :not(summary) { max-width: var(--measure); }
+details.faq[open] > :not(summary) { animation: faq-in var(--dur-3) var(--ease-out); }
+details.faq > :last-child { margin-bottom: var(--space-5); }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- callout ---------- */
+.callout { margin: 0 0 1.5em; padding: var(--space-4) var(--space-5); border-left: 3px solid var(--accent); background: var(--paper2); color: var(--ink2); border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout-bad { border-left-color: var(--bad); }
+.callout-good { border-left-color: var(--good); }
+
+/* ---------- stage: dark obsidian island ---------- */
+.stage {
+  position: relative; color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
+  background-color: var(--stage-void); box-shadow: var(--elev-stage); overflow: hidden;
+  background-image:
+    linear-gradient(var(--stage-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px;
+}
+.stage-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); background: rgba(11, 14, 18, 0.88);
+}
+.stage-label { font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stage-body { padding: var(--space-5); }
+.stage-caption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); font: 400 var(--fs-meta)/1.5 var(--font-mono); color: var(--muted); background: rgba(11, 14, 18, 0.88); }
+.figure { background: transparent; color: var(--ink); }
+
+/* ---------- segmented control ---------- */
+.seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--paper2); }
+.seg > button {
+  min-height: 36px; padding: 0 var(--space-4); border: 0; border-radius: calc(var(--radius-control) - 2px); background: transparent;
+  color: var(--muted); font: 600 var(--fs-label)/1 var(--font-sans); transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.seg > button:hover { color: var(--ink); }
+.seg > button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.seg > button:focus-visible { outline-offset: 1px; }
+.stage .seg { background: rgba(255, 255, 255, 0.04); }
+@media (max-width: 479px) { .seg > button { padding: 0 var(--space-3); } }
+
+@media print {
+  .stage { box-shadow: none; }
+}

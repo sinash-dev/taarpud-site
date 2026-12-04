@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { Layout } from './App';
 import { setServerPath } from './lib/util';
 import { CrashTest } from './pages/CrashTest';
+import { DeScopingSprint } from './pages/DeScopingSprint';
 import { DealUnblocker } from './pages/DealUnblocker';
 import { Home } from './pages/Home';
 import { Legal } from './pages/Legal';
@@ -12,6 +13,7 @@ import { ShadowAI } from './pages/ShadowAI';
 
 const PAGES: Record<string, ComponentType> = {
   '/': Home,
+  '/de-scoping-sprint': DeScopingSprint,
   '/deal-unblocker': DealUnblocker,
   '/crash-test': CrashTest,
   '/shadow-ai': ShadowAI,

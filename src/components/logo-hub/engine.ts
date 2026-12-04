@@ -42,6 +42,11 @@ export interface Engine {
   pick(clientX: number, clientY: number): number;
   /** highlight anchor i (lift, full edges, others dim); -1 clears */
   setHot(i: number): void;
+  /**
+   * Fly the camera into anchor cube i: 750 ms easeInOutCubic to a top-down close-up whose top face covers the
+   * viewport, while the other cubes fade out. Resolves when the flight is over. A second call returns the same promise.
+   */
+  flyTo(i: number): Promise<void>;
   dispose(): void;
 }
 
@@ -57,6 +62,9 @@ const PITCH = (50 * Math.PI) / 180;
 const MAX_YAW = (3 * Math.PI) / 180;
 const MAX_PITCH = (1.5 * Math.PI) / 180;
 const LAYER_STEP = 0.12;
+const FLY_MS = 750;
+const FLY_FADE = 0.5; // share of the flight in which the other cubes fade out
+const PITCH_TOP = Math.PI / 2 - 0.02; // top-down, short of the pole so lookAt keeps a stable up vector
 const PIVOT = new Vector3(0, 0.6, 0);
 
 const COL_TOP = '#0d3482';
@@ -64,6 +72,8 @@ const COL_Z = '#06183f';
 const COL_X = '#030b22';
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 interface Item {
   cube: Cube;
@@ -173,6 +183,11 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   let assembled = reduced;
   let visible = true, tabHidden = document.hidden, disposed = false;
   let raf = 0, last = 0, lastRender = 0;
+  /* fly-in: e is the eased progress, fo the fade of the non-target cubes, both 0 outside a flight */
+  let fly: { it: Item; t0: number; promise: Promise<void>; done: () => void } | null = null;
+  let flyE = 0, flyFo = 0, flyLnZ = 0;
+  const flyTarget = new Vector3();
+  const tgt = new Vector3();
   const startedAt = performance.now();
 
   const v = new Vector3();
@@ -180,17 +195,24 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   const ndc = new Vector2();
 
   function placeCamera() {
-    const yaw = YAW + cx * MAX_YAW;
-    const pitch = PITCH + cy * MAX_PITCH;
+    const e = flyE;
+    const yaw = mix(YAW + cx * MAX_YAW, 0, e);
+    const pitch = mix(PITCH + cy * MAX_PITCH, PITCH_TOP, e);
     const D = 60;
+    const zoom = e > 0 ? Math.exp(flyLnZ * e) : 1;
+    // pan so the cube's screen offset from the centre shrinks linearly while the zoom grows (a plain lerp overshoots off-screen)
+    const pan = e > 0 ? 1 - (1 - e) / zoom : 0;
+    tgt.copy(PIVOT);
+    if (e > 0) tgt.lerp(flyTarget, pan);
     camera.position.set(
-      PIVOT.x + Math.sin(yaw) * Math.cos(pitch) * D,
-      PIVOT.y + Math.sin(pitch) * D,
-      PIVOT.z + Math.cos(yaw) * Math.cos(pitch) * D,
+      tgt.x + Math.sin(yaw) * Math.cos(pitch) * D,
+      tgt.y + Math.sin(pitch) * D,
+      tgt.z + Math.cos(yaw) * Math.cos(pitch) * D,
     );
-    camera.lookAt(PIVOT);
-    camera.translateX(shiftX);
-    camera.translateY(shiftY);
+    camera.lookAt(tgt);
+    camera.translateX(shiftX * (1 - pan));
+    camera.translateY(shiftY * (1 - pan));
+    if (camera.zoom !== zoom) { camera.zoom = zoom; camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld(true);
   }
 
@@ -201,7 +223,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   }
 
   function resize() {
-    if (disposed) return;
+    if (disposed || fly) return; // the flight owns the camera
     const host = canvas.parentElement ?? canvas;
     width = Math.max(1, host.clientWidth);
     height = Math.max(1, host.clientHeight);
@@ -246,6 +268,15 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   /** advance the per-cube state; returns true while anything is still moving */
   function step(dt: number, now: number): boolean {
     let moving = false;
+    if (fly) {
+      const t = clamp01((now - fly.t0) / FLY_MS);
+      flyE = easeInOutCubic(t);
+      flyFo = easeInOutCubic(clamp01(t / FLY_FADE));
+      const it = fly.it;
+      flyTarget.set(it.cube.x, it.group.position.y + it.cube.height + root.position.y, it.cube.z);
+      moving = true;
+      if (t >= 1) fly.done();
+    }
     if (!assembled) {
       tAssemble = reduced ? ASSEMBLE_MS : now - t0;
       if (tAssemble >= ASSEMBLE_MS) assembled = true;
@@ -266,7 +297,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
         it.lift = tLift; it.dim = tDim; it.boost = tBoost;
       } else moving = true;
     }
-    if (parallaxOn) {
+    if (parallaxOn && !fly) {
       const kk = 1 - Math.pow(1 - 0.06, dt * 60);
       cx += (px - cx) * kk;
       cy += (py - cy) * kk;
@@ -279,7 +310,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   function apply(now: number) {
     root.position.y = reduced ? 0 : BOB_AMP * Math.sin((2 * Math.PI * (now - startedAt)) / 1000 / BOB_PERIOD);
     for (const it of items) {
-      const o = it.p * it.dim;
+      const target = !!fly && it === fly.it;
+      const o = it.p * it.dim * (fly && !target ? 1 - flyFo : 1);
       it.group.visible = it.p > 0.001;
       it.group.position.y = (1 - it.p) * DROP + it.lift;
       it.mats.top.opacity = 0.9 * o;
@@ -289,7 +321,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
       const edge = anchor ? 0.95 + 0.05 * it.boost : 0.45;
       it.edgeMat.opacity = edge * o;
       if (it.layerMat) it.layerMat.opacity = (0.18 + 0.12 * it.boost) * o;
-      if (it.dotMat) it.dotMat.opacity = o;
+      if (it.dotMat) it.dotMat.opacity = o * (target ? 1 - flyFo : 1);
     }
   }
 
@@ -355,7 +387,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   return {
     resize,
     setPointer(x, y) {
-      if (!parallaxOn || disposed) return;
+      if (!parallaxOn || disposed || fly) return;
       px = Math.max(-1, Math.min(1, x));
       py = Math.max(-1, Math.min(1, y));
       pendingMotion = true;
@@ -380,9 +412,37 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
       if (reduced) invalidate();
       else { last = performance.now(); schedule(); }
     },
+    flyTo(i) {
+      if (fly) return fly.promise;
+      const it = anchors[i];
+      if (disposed || !it) return Promise.resolve();
+      hot = i; // lifts the cube as it is entered
+      const scaleNow = scale;
+      flyLnZ = Math.log(Math.max(1, (1.06 * Math.max(width, height)) / (FOOT * scaleNow)));
+      let resolve!: () => void;
+      const promise = new Promise<void>((r) => { resolve = r; });
+      let timer = 0;
+      const done = () => { clearTimeout(timer); resolve(); };
+      fly = { it, t0: performance.now(), promise, done };
+      // a hidden tab never runs frames: do not hang the navigation
+      timer = window.setTimeout(done, FLY_MS + 120);
+      pendingMotion = true;
+      last = performance.now();
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      const f = (now: number) => {
+        raf = 0;
+        if (disposed) return;
+        render(now, Math.min(0.1, (now - last) / 1000 || 0.016));
+        last = now;
+        if (!disposed) raf = requestAnimationFrame(f);
+      };
+      raf = requestAnimationFrame(f);
+      return promise;
+    },
     dispose() {
       if (disposed) return;
       disposed = true;
+      fly?.done();
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
       ro.disconnect();

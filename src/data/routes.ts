@@ -3,9 +3,16 @@ export type RouteMeta = { path: string; title: string; description: string; og: 
 export const ROUTES: RouteMeta[] = [
   {
     path: '/',
+    title: 'Taarpud — EU AI Act engineering sprints',
+    description: 'Fixed-price engineering sprints that make EU AI Act obligations smaller: de-scoping, buyer questionnaires, agent crash-tests and shadow-AI discovery.',
+    og: 'home',
+    cta: 'Free scope check',
+  },
+  {
+    path: '/de-scoping-sprint',
     title: 'Taarpud — 1-Week EU AI Act High-Risk De-Scoping Sprint',
     description: 'A fixed-price, five-day engineering sprint that re-scopes one high-risk AI system so fewer EU AI Act obligations apply, with the reasoning for each cut.',
-    og: 'home',
+    og: 'de-scoping-sprint',
     cta: 'Free scope check',
   },
   {

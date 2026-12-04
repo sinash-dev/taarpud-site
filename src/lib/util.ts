@@ -75,3 +75,9 @@ export function navigate(to: string, opts: { replace?: boolean } = {}) {
   if (hashIdx < 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   else setTimeout(() => document.getElementById(target.slice(hashIdx + 1))?.scrollIntoView({ behavior: 'smooth' }), 120);
 }
+
+/** Navigate once an exit animation has finished (or failed: the visitor still goes where they clicked). */
+export function navigateAfter(done: Promise<unknown>, to: string, opts: { replace?: boolean } = {}): Promise<void> {
+  const go = () => navigate(to, opts);
+  return done.then(go, go);
+}

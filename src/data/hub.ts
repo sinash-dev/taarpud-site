@@ -2,9 +2,9 @@
 import { PRICES, fmtEur } from './site';
 
 export const HUB = {
-  h1: 'Taarpud is an EU AI Act engineering studio, interested in what you can stop doing.',
-  h1Muted: 'We re-architect high-risk AI systems so fewer obligations apply.',
-  topRight: ['EU AI Act engineering', 'Fixed-price sprints, EU-wide'] as const,
+  h1: 'Consultants get paid to add AI compliance.',
+  h1Muted: 'We get paid to delete it.',
+  topRight: ['EU AI Act engineering @ Taarpud', 'Fixed-price sprints, EU-wide'] as const,
   cta: 'Free scope check',
   scroll: 'Scroll',
   navLabel: 'Services',
@@ -36,7 +36,7 @@ export const HUB_LABELS: readonly HubLabel[] = [
   {
     id: 'sprint', title: 'DE-SCOPING SPRINT',
     lines: ['Fewer high-risk obligations.', 'Five days, fixed price.'],
-    href: '/#sprint', anchor: { row: 3, col: 3 }, side: 'left', slot: 'upper',
+    href: '/de-scoping-sprint/', anchor: { row: 3, col: 3 }, side: 'left', slot: 'upper',
   },
   {
     id: 'deal', title: 'DEAL UNBLOCKER',

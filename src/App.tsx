@@ -1,10 +1,10 @@
 import { Suspense, lazy, useEffect, type ComponentType, type ReactNode } from 'react';
-import { Footer } from './components/Footer';
-import { Header } from './components/Header';
 import { ROUTES } from './data/routes';
 import { setDocumentMeta } from './lib/meta';
 import { loadPage, loaded, pageKey } from './pages/registry';
-import { BASE, navigate, routeParts, useRoute } from './lib/util';
+import { navigateWithTransition } from './lib/pageTransition';
+import { scrollToId, startSmoothScroll } from './lib/scroll';
+import { BASE, routeParts, useRoute } from './lib/util';
 
 const lazies = new Map<string, ComponentType>();
 /** A page chunk that is loaded already renders directly; otherwise it is loaded behind Suspense. */
@@ -33,7 +33,7 @@ function useLinkInterception() {
       if (u.origin !== location.origin || !u.pathname.startsWith(BASE)) return;
       if (/\.[a-z0-9]{2,5}$/i.test(u.pathname)) return; // files such as images or PDFs
       e.preventDefault();
-      navigate('/' + routeParts(u.pathname).join('/') + u.search + u.hash);
+      navigateWithTransition('/' + routeParts(u.pathname).join('/') + u.search + u.hash);
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -45,9 +45,8 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header />
+      {/* no global header or footer: the hub has its own corners; sales pages and SimplePage bring PageNav + ContactFooter */}
       <Suspense fallback={null}>{children}</Suspense>
-      <Footer />
     </>
   );
 }
@@ -65,8 +64,12 @@ export default function App() {
   // a hash link to an element on the same page (e.g. after a back/forward step)
   useEffect(() => {
     if (!hash) return;
-    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    scrollToId(hash.slice(1));
   }, [path, hash]);
+
+  // Lenis smooth scrolling on sub-pages only (never the hub); a no-op under reduced motion and on touch devices
+  const hub = path === '/';
+  useEffect(() => (hub ? undefined : startSmoothScroll()), [hub]);
 
   useLinkInterception();
 

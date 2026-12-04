@@ -9,6 +9,7 @@ export const SHADOW: SprintPage = {
   route: '/shadow-ai',
   eyebrow: '1-week sprint · For CIOs, enterprise architects and AI governance leads',
   title: 'Your AI register lists what you built. The AI you bought is missing.',
+  opening: { muted: '1-Week Shadow AI & LeanIX Register Discovery', white: 'Your AI register lists what you built. The AI you bought is missing.' },
   lead:
     'Vendors switch AI features on inside tools you already license. We read your LeanIX, ServiceNow or Excel application inventory, check every application against vendor documentation, and return a register-ready file: what the AI is, which EU AI Act rule applies, what to do first.',
   proof: [

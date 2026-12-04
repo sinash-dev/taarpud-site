@@ -228,6 +228,14 @@ interface Card {
 const CARDS: Card[] = [
   {
     slug: 'home',
+    kicker: 'EU AI ACT ENGINEERING · FIXED-PRICE SPRINTS',
+    headline: ['Consultants get paid', 'to add AI compliance.', 'We get paid to', 'delete it.'],
+    sub: ['Fixed-price engineering sprints that make', 'EU AI Act obligations smaller.'],
+    motif: motifHome,
+    size: 62,
+  },
+  {
+    slug: 'de-scoping-sprint',
     kicker: `1-WEEK SPRINT · ${fmtEur(PRICES.descopeFounding)} FIXED`,
     headline: ['Consultants get paid', 'to add AI compliance.', 'We get paid to', 'delete it.'],
     sub: ['A fixed-price sprint that re-scopes one', 'high-risk AI system under the EU AI Act.'],

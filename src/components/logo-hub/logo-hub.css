@@ -85,9 +85,11 @@
 @keyframes hub-cue { 0%, 100% { transform: scaleY(0.35); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hub-scroll { display: none; } }
 
-/* white wash before a sub-page navigation */
-.hub-fade { position: fixed; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; transition: opacity 450ms ease; }
-.hub[data-leaving='true'] .hub-fade { opacity: 1; pointer-events: auto; }
+/* flying into a block: everything but the canvas fades out; the blue veil is a <body> layer made by LogoHub.tsx */
+.hub[data-flying='true'] { pointer-events: none; }
+.hub[data-flying='true'] .hub-h1, .hub[data-flying='true'] .hub-tr, .hub[data-flying='true'] .hub-nav,
+.hub[data-flying='true'] .hub-leaders, .hub[data-flying='true'] .hub-status, .hub[data-flying='true'] .hub-cta,
+.hub[data-flying='true'] .hub-scroll { opacity: 0; transition: opacity 300ms ease; }
 
 /* mobile: cluster on top, 2x2 links below, no leader lines, no status line */
 @media (max-width: 719px) {

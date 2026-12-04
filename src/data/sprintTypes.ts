@@ -2,7 +2,9 @@
 export interface SprintPage {
   route: string;                 // '/crash-test'
   eyebrow: string;               // mono line above H1, e.g. '1-week sprint · For engineering leads shipping AI agents'
-  title: string;                 // H1 (serif, sharp hook)
+  title: string;                 // page title (document title, nav); the on-page h1 is `opening`
+  /** two-tone h1 of the Opening: a muted line, then the full-white line */
+  opening: { muted: string; white: string };
   lead: string;
   proof: string[];               // micro-proof bar items, joined by hairline separators
   freeOffer: { label: string; note: string }; // e.g. 'Book a free 30-min threat review'

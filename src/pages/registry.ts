@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 /** Page chunks, loaded on demand. Keys are route paths; "/404" is the not-found page. */
 const LOADERS: Record<string, () => Promise<ComponentType>> = {
   '/': () => import('./Home').then((m) => m.Home),
+  '/de-scoping-sprint': () => import('./DeScopingSprint').then((m) => m.DeScopingSprint),
   '/deal-unblocker': () => import('./DealUnblocker').then((m) => m.DealUnblocker),
   '/crash-test': () => import('./CrashTest').then((m) => m.CrashTest),
   '/shadow-ai': () => import('./ShadowAI').then((m) => m.ShadowAI),

@@ -36,7 +36,7 @@ type ManifestEntry = { file: string; imports?: string[]; isEntry?: boolean };
 const manifestPath = join(DIST, '.vite', 'manifest.json');
 const manifest: Record<string, ManifestEntry> = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
 /** route segment -> page source file (keys of the manifest are source paths) */
-const PAGE_FILE: Record<string, string> = { '': 'Home', 'deal-unblocker': 'DealUnblocker', 'crash-test': 'CrashTest', 'shadow-ai': 'ShadowAI', legal: 'Legal', '404': 'NotFound' };
+const PAGE_FILE: Record<string, string> = { '': 'Home', 'de-scoping-sprint': 'DeScopingSprint', 'deal-unblocker': 'DealUnblocker', 'crash-test': 'CrashTest', 'shadow-ai': 'ShadowAI', legal: 'Legal', '404': 'NotFound' };
 const entryChunks = new Set<string>(Object.values(manifest).filter((e) => e.isEntry).flatMap((e) => [e.file, ...(e.imports ?? []).map((k) => manifest[k]?.file)]));
 function chunksFor(src: string, out = new Set<string>()) {
   const e = manifest[src];

@@ -11,12 +11,15 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { HUB, HUB_LABELS, HUB_STATUS } from '../data/hub';
 import { ctaHref } from '../data/site';
-import { navigate, prefersReducedMotion, url } from '../lib/util';
+import { navigateAfter, prefersReducedMotion, url } from '../lib/util';
 import type { Engine, HubFrame } from './logo-hub/engine';
 import './logo-hub/logo-hub.css';
 
 const TICK_MS = 3200;
-const FADE_MS = 450;
+const FLY_MS = 750;
+const VEIL_AT_MS = 600; // the last 150 ms of the flight cross-fade to the blue veil
+const VEIL_REDUCED_MS = 200;
+const VEIL_COLOR = '#0040a1';
 const MOBILE_Q = '(max-width: 719px)';
 
 function hasWebGL(): boolean {
@@ -59,6 +62,23 @@ function Ticker() {
   );
 }
 
+/** Full-screen blue layer on <body>: it outlives the hub, so the route change never flashes the new page unpainted. */
+function makeVeil(): HTMLDivElement {
+  const v = document.createElement('div');
+  v.setAttribute('aria-hidden', 'true');
+  v.style.cssText = `position:fixed;inset:0;z-index:1000;background:${VEIL_COLOR};opacity:0;pointer-events:auto;`;
+  document.body.appendChild(v);
+  return v;
+}
+function releaseVeil(v: HTMLDivElement) {
+  // two frames for the new page to paint, then fade the veil out over its own (identically blue) opening
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    v.style.transition = 'opacity 250ms ease';
+    v.style.opacity = '0';
+    window.setTimeout(() => v.remove(), 300);
+  }));
+}
+
 interface Slot { xIn: number; xOut: number; ly: number; side: 'left' | 'right' }
 
 export function LogoHub() {
@@ -70,7 +90,8 @@ export function LogoHub() {
   const engineRef = useRef<Engine | null>(null);
   const hotRef = useRef(-1);
   const hotFromCube = useRef(false);
-  const leaveTimer = useRef(0);
+  const flyingRef = useRef(false);
+  const veilRef = useRef<HTMLDivElement | null>(null);
   const href = ctaHref();
   const external = /^https?:/.test(href);
 
@@ -212,7 +233,12 @@ export function LogoHub() {
     };
   }, []);
 
-  useEffect(() => () => clearTimeout(leaveTimer.current), []);
+  // a hub that unmounts mid-flight (Back, or the route changing) must not leave the veil behind
+  useEffect(() => () => {
+    flyingRef.current = false;
+    const v = veilRef.current;
+    if (v) { veilRef.current = null; releaseVeil(v); }
+  }, []);
 
   /* pointer: parallax, raycast hover (mouse and pen only), click on a cube */
   const onPointerMove = (e: React.PointerEvent) => {
@@ -242,23 +268,38 @@ export function LogoHub() {
   };
   const onHubClick = (e: ReactMouseEvent) => {
     const eng = engineRef.current;
-    if (!eng || (e.target as Element).closest('a, button')) return;
+    if (!eng || flyingRef.current || (e.target as Element).closest('a, button')) return;
     const i = eng.pick(e.clientX, e.clientY);
     if (i >= 0) linkRefs.current[i]?.click(); // one navigation path: the link's own handler
   };
 
-  /** sub-page links wash the hub white, then navigate; "#sprint" is left to the default smooth scroll */
-  const onLink = (e: ReactMouseEvent<HTMLAnchorElement>, to: string) => {
-    if (to.includes('#') || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (prefersReducedMotion()) return;
+  /** sub-page links fly the camera into their cube (or, without the engine / with reduced motion, fade to blue), then navigate */
+  const onLink = (e: ReactMouseEvent<HTMLAnchorElement>, to: string, index: number) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    if (flyingRef.current) return;
     const hub = hubRef.current;
-    if (hub) hub.dataset.leaving = 'true';
-    clearTimeout(leaveTimer.current);
-    leaveTimer.current = window.setTimeout(() => {
-      navigate(to);
-      if (hub) delete hub.dataset.leaving;
-    }, FADE_MS);
+    if (!hub) return;
+    flyingRef.current = true;
+    hub.dataset.flying = 'true';
+    const veil = makeVeil();
+    veilRef.current = veil;
+    const eng = engineRef.current;
+    let done: Promise<unknown>;
+    if (eng && !prefersReducedMotion()) {
+      window.setTimeout(() => {
+        veil.style.transition = `opacity ${FLY_MS - VEIL_AT_MS}ms linear`;
+        veil.style.opacity = '1';
+      }, VEIL_AT_MS);
+      done = eng.flyTo(index);
+    } else {
+      requestAnimationFrame(() => {
+        veil.style.transition = `opacity ${VEIL_REDUCED_MS}ms linear`;
+        veil.style.opacity = '1';
+      });
+      done = new Promise((r) => window.setTimeout(r, VEIL_REDUCED_MS));
+    }
+    void navigateAfter(done, to);
   };
 
   return (
@@ -300,7 +341,7 @@ export function LogoHub() {
               <a
                 ref={(el) => { linkRefs.current[i] = el; }}
                 href={url(l.href)}
-                onClick={(e) => onLink(e, l.href)}
+                onClick={(e) => onLink(e, l.href, i)}
                 onMouseEnter={() => { hotFromCube.current = false; setHot(i); }}
                 onMouseLeave={() => setHot(-1)}
                 onFocus={() => { hotFromCube.current = false; setHot(i); }}
@@ -324,11 +365,6 @@ export function LogoHub() {
         {HUB.cta}
         {external && <span className="sr-only"> (opens in a new tab)</span>}
       </a>
-      <p className="hub-scroll" aria-hidden="true">
-        <span>{HUB.scroll}</span>
-        <span className="hub-scroll-line" />
-      </p>
-      <div className="hub-fade" aria-hidden="true" />
     </section>
   );
 }

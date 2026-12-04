@@ -6,6 +6,7 @@ export const DEAL: SprintPage = {
   route: '/deal-unblocker',
   eyebrow: '5-day sprint · For B2B AI SaaS vendors with a stalled EU enterprise deal',
   title: 'Stalled in procurement review? Five days to a questionnaire answered with evidence.',
+  opening: { muted: '5-Day Enterprise AI Deal Unblocker', white: 'Stalled in procurement review? Five days to a questionnaire answered with evidence.' },
   lead:
     'EU enterprise buyers send 100 to 200 questions covering AI Act role, GDPR, model provenance, security and oversight. Engineers answer from memory, legal hedges, and the deal waits. We work out the real answers from your architecture, write them with evidence references, and hand you a pack you reuse for the next buyer.',
   proof: [

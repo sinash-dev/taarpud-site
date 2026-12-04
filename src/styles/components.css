@@ -29,7 +29,7 @@
    Misc
    .callout         left-ruled note;  .callout-bad / .callout-good colour the rule
    .tag             small mono label; .tag-bad .tag-good .tag-accent
-   Shell (shell.css): .site-header .brand .nav .nav-link .header-actions .menu-btn .drawer .site-footer
+   Shell (shell.css): Lenis and view-transition rules only; the page chrome lives in components/page/page.css
    ========================================================================== */
 
 /* ---------- buttons ---------- */

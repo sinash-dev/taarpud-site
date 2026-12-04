@@ -1,4 +1,12 @@
-/* Obligation Compression Engine: stage figure. Uses tokens only; the .stage is a light panel (light-only site). */
+/* Obligation Compression Engine: stage figure. Blueprint white panel: hairline frame, 2px radius, no shadow, no glow. */
+.ss { border-radius: var(--radius-panel); box-shadow: none; }
+.ss .stage-label { font: 700 var(--fs-meta)/1.4 var(--font-sans); letter-spacing: -0.01em; text-transform: uppercase; color: var(--blue); }
+/* segmented control as in the figures: outlined blue buttons, the selected one solid blue */
+.ss .seg { padding: 0; gap: 8px; border: 0; background: transparent; }
+.ss .seg > button { border: 1px solid var(--blue); border-radius: var(--radius-control); background: transparent; color: var(--blue); font-weight: 700; }
+.ss .seg > button:hover:not([aria-pressed='true']) { background: var(--blue-soft); color: var(--blue); }
+.ss .seg > button[aria-pressed='true'] { background: var(--blue); color: var(--on-accent); }
+.ss .stage-caption { font: 500 var(--fs-meta)/1.5 var(--font-sans); color: var(--muted); }
 .ss .stage-body.ss-body { padding: 0; }
 .ss-box {
   position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 440px; overflow: hidden;
@@ -24,30 +32,29 @@
 }
 
 /* HUD */
-.ss-hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-mono); }
+.ss-hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-sans); }
 .ss-count { position: absolute; left: var(--space-5); bottom: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
 .ss-count-row { display: inline-flex; align-items: baseline; gap: var(--space-3); }
 .ss-count-n {
-  font: 500 clamp(44px, 6vw, 72px)/1 var(--font-mono); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--ink);
+  font: 800 clamp(44px, 6vw, 72px)/1 var(--font-sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink);
   min-width: 1.2ch;
 }
 .ss-count-row[data-done='true'] .ss-count-n { color: var(--good); }
-.ss-count-unit { font: 500 var(--fs-meta)/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
-.ss-count-sub { font: 400 var(--fs-meta)/1.4 var(--font-mono); color: var(--muted); }
+.ss-count-unit { font: 700 var(--fs-meta)/1.2 var(--font-sans); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink2); }
+.ss-count-sub { font: 500 var(--fs-meta)/1.4 var(--font-sans); color: var(--muted); }
 
 .ss-legend {
   position: absolute; right: var(--space-5); bottom: var(--space-5); margin: 0; padding: 0; list-style: none;
   display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
-  font: 400 12px/1.2 var(--font-mono); letter-spacing: 0.04em; color: var(--muted);
+  font: 600 12px/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted);
 }
 .ss-legend li { display: flex; align-items: center; gap: 8px; }
 .ss-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .ss-dot-bad { background: var(--bad); }
-.ss-dot-amber { background: var(--amber-fill); }
+.ss-dot-amber { background: var(--amber); }
 .ss-dot-good { background: var(--good); }
 .ss-dot-accent { background: var(--accent); }
-.ss-dot-pair { margin-left: -4px; }
-.ss-dot-ghost { background: transparent; border: 1px dashed var(--muted); }
+.ss-dot-ghost { background: var(--line-strong); }
 .ss-legend-ghost { opacity: 0; transition: opacity var(--dur-3) var(--ease-out); }
 .ss[data-mode='after'] .ss-legend-ghost { opacity: 1; }
 

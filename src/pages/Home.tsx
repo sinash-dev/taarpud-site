@@ -30,7 +30,7 @@ function Side({ side, mode, active }: { side: CaseSide; mode: ScopeMode; active:
       <ul className="case-items">
         {side.items.map((it) => <li key={it}>{it}</li>)}
       </ul>
-      {side.note && <p className="case-note mono">{side.note}</p>}
+      {side.note && <p className="case-note">{side.note}</p>}
     </div>
   );
 }
@@ -51,12 +51,12 @@ export function Home() {
       <LogoHub />
 
       {/* De-scoping sprint: the old hero offer, now below the 3D hub (one h1 per page, the hub's) */}
-      <section className="section hero" id="sprint" aria-labelledby="hero-h">
-        <div className="wrap hero-grid">
-          <div className="hero-main">
+      <section className="section offer hero" id="sprint" aria-labelledby="hero-h">
+        <div className="wrap offer-grid">
+          <div className="offer-main">
             <h2 id="hero-h">{HERO.h1}</h2>
             <p className="lead">{HERO.lead}</p>
-            <div className="hero-actions">
+            <div className="offer-actions">
               <a className="btn btn-lg" href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 {HERO.cta}
               </a>
@@ -66,7 +66,7 @@ export function Home() {
               </a>
             </div>
           </div>
-          <ul className="proof mono" aria-label="Offer at a glance">
+          <ul className="proof" aria-label="Offer at a glance">
             <li><span className="proof-v">{founding}</span> {HERO.proof[0]}</li>
             <li><span className="proof-v">{HERO.proof[1]}</span></li>
             <li><span className="proof-v">{HERO.proof[2]}</span></li>
@@ -86,7 +86,7 @@ export function Home() {
               </div>
             </div>
             <div>
-              <p className="side-label mono">What an engineer can do</p>
+              <p className="side-label">What an engineer can do</p>
               <ol className="rule-list">
                 {PROBLEM.points.map((p) => (
                   <li key={p.title}><strong>{p.title}</strong>{p.text}</li>
@@ -106,7 +106,7 @@ export function Home() {
 
           <div className="case">
             <div className="case-bar">
-              <p className="side-label mono" id="case-label">Two worked cases</p>
+              <p className="side-label" id="case-label">Two worked cases</p>
               <div className="seg" role="group" aria-labelledby="case-label">
                 {CASES.map((c) => (
                   <button key={c.id} type="button" aria-pressed={c.id === caseId} onClick={() => setCaseId(c.id)}>
@@ -118,7 +118,7 @@ export function Home() {
             <div className="case-panel" key={study.id}>
               <div className="case-head">
                 <h3>{study.title}</h3>
-                <p className="mono case-annex">{study.annex}</p>
+                <p className="case-annex">{study.annex}</p>
               </div>
               <div className="case-cols">
                 <Side side={study.before} mode="before" active={mode === 'before'} />
@@ -148,7 +148,7 @@ export function Home() {
           <ol className="timeline">
             {PROCESS.steps.map((s) => (
               <li key={s.day}>
-                <span className="timeline-day mono">{s.day}</span>
+                <span className="timeline-day">{s.day}</span>
                 <div>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
@@ -167,7 +167,7 @@ export function Home() {
           <ol className="deliv">
             {DELIVERABLES.items.map((d, i) => (
               <li key={d.title}>
-                <span className="deliv-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className="deliv-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{d.title}</h3>
                 <p>{d.text}</p>
               </li>
@@ -189,11 +189,11 @@ export function Home() {
               <span className="price-label">{PRICING.founding}, {PRICING.per}</span>
               <span className="price-amount">{founding}</span>
               <p className="price-note">
-                <span className="mono">{PRICING.standardLabel}: </span>
+                <span className="price-k">{PRICING.standardLabel}: </span>
                 <span className="price-was">{fmtEur(PRICES.descopeStandard)}</span>
               </p>
-              <p className="price-note"><span className="mono">{PRICING.additionalLabel}: </span>{fmtEur(PRICES.descopeAdditional)}</p>
-              <ul className="terms mono">
+              <p className="price-note"><span className="price-k">{PRICING.additionalLabel}: </span>{fmtEur(PRICES.descopeAdditional)}</p>
+              <ul className="terms">
                 {PRICING.terms.map((t) => <li key={t}>{t}</li>)}
               </ul>
             </div>
@@ -237,7 +237,7 @@ export function Home() {
           {noLink ? (
             <>
               {emailSet && (
-                <p className="final-mail mono">
+                <p className="final-mail">
                   {emailLive ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : CONTACT_EMAIL}
                 </p>
               )}
@@ -250,7 +250,7 @@ export function Home() {
                   {CONTACT.cta}
                 </a>
               </p>
-              {emailLive && <p className="final-mail mono"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
+              {emailLive && <p className="final-mail"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
             </>
           )}
         </div>

@@ -29,7 +29,6 @@ const { render } = (await import(pathToFileURL(resolve(ssrEntry)).href)) as { re
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 const assets = readdirSync(join(DIST, 'assets'));
 const manrope = assets.find((f) => /^manrope-latin-wght-normal-.*\.woff2$/.test(f));
-const serif = assets.find((f) => /^source-serif-4-latin-wght-normal-.*\.woff2$/.test(f));
 const base = template.match(/src="([^"]*)assets\//)?.[1] ?? CONFIG.base;
 
 /* ---- per-route modulepreload of the page chunk ---- */
@@ -58,7 +57,6 @@ function page(r: RouteMeta, opts: { noindex?: boolean; title?: string; bare?: bo
   const head = [
     `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png" />`,
     manrope ? `<link rel="preload" href="${base}assets/${manrope}" as="font" type="font/woff2" crossorigin />` : '',
-    serif ? `<link rel="preload" href="${base}assets/${serif}" as="font" type="font/woff2" crossorigin />` : '',
     ...headTags(r, { noindex: opts.noindex, title, bare: opts.bare }),
     ...preloadsFor(r.path),
   ].filter(Boolean).join('\n    ');

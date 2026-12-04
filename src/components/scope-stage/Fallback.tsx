@@ -13,7 +13,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
   const G = nodes.map((n) => project([n.before[0] + n.drift[0] * 0.7, n.before[1] + n.drift[1] * 0.7, n.before[2] + n.drift[2] * 0.7], 135));
 
   const order = nodes.map((_, i) => i).sort((a, b) => P[a].z - P[b].z);
-  const fill = (i: number) => (nodes[i].beforeKind === 'amber' ? 'var(--amber-fill)' : 'var(--bad)');
+  const fill = (i: number) => (nodes[i].beforeKind === 'amber' ? 'var(--amber)' : 'var(--bad)');
   const rad = (i: number, p: { s: number }) => nodes[i].r * 135 * 0.72 * p.s;
 
   // bounding box of the Before cluster (node discs included), so CSS can scale it to fill a portrait stage
@@ -41,8 +41,8 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
             <line
               key={k}
               x1={P[l.a].x} y1={P[l.a].y} x2={P[l.b].x} y2={P[l.b].y}
-              stroke="var(--ink)"
-              strokeOpacity={0.12 + 0.14 * ((P[l.a].z + P[l.b].z) / 2 + 2.2) / 4.4}
+              stroke="#0040a1"
+              strokeOpacity={0.16 + 0.2 * ((P[l.a].z + P[l.b].z) / 2 + 2.2) / 4.4}
             />
           ))}
         </g>
@@ -57,7 +57,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
         <g className="ss-ghosts">
         {nodes.map((n, i) => i >= N_AFTER && (
           <g key={i}>
-            <circle cx={G[i].x} cy={G[i].y} r={(rad(i, G[i]) * 0.8).toFixed(1)} fill="none" stroke="var(--muted)" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="2 3" />
+            <circle cx={G[i].x} cy={G[i].y} r={(rad(i, G[i]) * 0.8).toFixed(1)} fill="none" stroke="#c5ccd8" strokeWidth="1.2" strokeDasharray="2 3" />
           </g>
         ))}
         </g>
@@ -65,16 +65,9 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
         <g strokeWidth="1.4" strokeLinecap="round">
           {links.filter((l) => l.keep).map((l, k) => {
             const a = C[l.a]!, b = C[l.b]!;
-            const gid = `ss-g-${l.a}-${l.b}`;
             return (
               <g key={k}>
-                <defs>
-                  <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={a.x} y1={a.y} x2={b.x} y2={b.y}>
-                    <stop offset="0" stopColor={`var(--${nodes[l.a].afterKind})`} />
-                    <stop offset="1" stopColor={`var(--${nodes[l.b].afterKind})`} />
-                  </linearGradient>
-                </defs>
-                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={`url(#${gid})`} strokeOpacity={0.45 + 0.45 * ((a.z + b.z) / 2 + 1.5) / 3} />
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#0040a1" strokeOpacity={0.55 + 0.4 * ((a.z + b.z) / 2 + 1.5) / 3} />
               </g>
             );
           })}
@@ -83,8 +76,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
           const c = C[i]!;
           return (
             <g key={i}>
-              <circle cx={c.x} cy={c.y} r={(n.rAfter * 128 * 0.95 * c.s).toFixed(1)} fill={`var(--${n.afterKind})`} />
-              <circle cx={c.x} cy={c.y} r={(n.rAfter * 128 * 1.5 * c.s).toFixed(1)} fill="none" stroke={`var(--${n.afterKind})`} strokeOpacity="0.4" />
+              <circle cx={c.x} cy={c.y} r={(n.rAfter * 128 * 0.95 * c.s).toFixed(1)} fill="#0040a1" />
             </g>
           );
         })}

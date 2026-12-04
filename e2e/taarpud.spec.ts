@@ -105,3 +105,11 @@ test.describe('prerendered HTML (no JavaScript)', () => {
     });
   }
 });
+
+test('built index.html does not modulepreload the 3D vendor chunk', async ({ request }) => {
+  const res = await request.get('');
+  const html = await res.text();
+  const pre = [...html.matchAll(/<link[^>]+rel="modulepreload"[^>]*>/g)].map((m) => m[0]);
+  expect(pre.length).toBeGreaterThan(0);
+  expect(pre.filter((l) => /vendor-3d|engine/.test(l))).toEqual([]);
+});

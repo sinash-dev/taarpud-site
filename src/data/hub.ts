@@ -3,7 +3,7 @@ import { PRICES, fmtEur } from './site';
 
 export const HUB = {
   h1: 'Taarpud is an EU AI Act engineering studio, interested in what you can stop doing.',
-  h1Muted: 'Consultants get paid to add AI compliance. We get paid to delete it.',
+  h1Muted: 'We re-architect high-risk AI systems so fewer obligations apply.',
   topRight: ['EU AI Act engineering', 'Fixed-price sprints, EU-wide'] as const,
   cta: 'Free scope check',
   scroll: 'Scroll',

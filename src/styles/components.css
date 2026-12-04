@@ -53,7 +53,7 @@
 }
 .tag {
   display: inline-block; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius-label);
-  font: 500 var(--fs-meta)/1.5 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2); background: var(--paper);
+  font: 700 12px/1.5 var(--font-sans); letter-spacing: 0; text-transform: uppercase; color: var(--ink2); background: var(--paper);
 }
 .tag-bad { color: var(--bad); border-color: var(--bad); }
 .tag-good { color: var(--good); border-color: var(--good); }

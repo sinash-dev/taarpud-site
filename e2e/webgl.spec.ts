@@ -13,13 +13,15 @@ test('WebGL engine loads lazily, toggles, and disposes cleanly', async ({ page }
 
   await page.goto('');
   await page.waitForLoadState('networkidle');
-  expect(urls.filter((u) => u.includes('vendor-3d')), 'three.js must not load before the stage is near').toEqual([]);
 
-  const stage = page.locator('.stage').first();
+  // the home hub boots the engine on load, so vendor-3d is expected there; the scope stage below loads on approach
+  await expect(page.locator('#hub')).toHaveAttribute('data-renderer', 'webgl', { timeout: 15_000 });
+  const stage = page.locator('#example .stage').first();
   await page.locator('#example').scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-renderer', 'webgl', { timeout: 10_000 });
   await expect(stage.locator('canvas')).toHaveCount(1);
   expect(urls.some((u) => u.includes('vendor-3d'))).toBe(true);
+  await expect(page.locator('#hub canvas')).toHaveCount(1);
 
   await stage.getByRole('button', { name: /After/ }).first().click();
   await expect(stage).toHaveAttribute('data-mode', 'after');

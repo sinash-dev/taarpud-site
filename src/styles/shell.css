@@ -19,7 +19,7 @@
 .drawer { display: none; }
 
 /* Home: the header overlays the hub (sticky, pulled up by its own height so the hub starts at y=0).
-   data-over-hero is true in the SSR output for "/" and flips to false once #hub has scrolled out of view. */
+   data-over-hero is true in the SSR output for "/" and flips to false after 24px of scroll. */
 .site-header[data-home='true'] { margin-bottom: calc(var(--header-h) * -1); }
 .site-header[data-over-hero='true'] { background: transparent; border-bottom-color: transparent; }
 .site-header[data-over-hero='true'] .brand,

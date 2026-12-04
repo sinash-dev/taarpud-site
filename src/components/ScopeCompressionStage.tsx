@@ -226,7 +226,7 @@ export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeComp
             <ul className="ss-legend">
               <li><i className="ss-dot ss-dot-bad" />Obligation</li>
               <li><i className="ss-dot ss-dot-amber" />Dependent duty</li>
-              <li><i className="ss-dot ss-dot-good" /><i className="ss-dot ss-dot-accent ss-dot-pair" />Retained control</li>
+              <li><i className="ss-dot ss-dot-accent" />Retained control</li>
               <li className="ss-legend-ghost"><i className="ss-dot ss-dot-ghost" />Pruned</li>
             </ul>
           </div>

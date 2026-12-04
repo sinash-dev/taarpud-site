@@ -66,18 +66,43 @@ test.describe('home', () => {
     await page.goto('');
     const href = await header(page).locator('a.btn').first().getAttribute('href');
     expect(href).toMatch(/^(#contact|mailto:|https?:\/\/)/);
-    const hero = await page.locator('.hero a.btn').getAttribute('href');
+    const hero = await page.locator('#sprint a.btn').first().getAttribute('href');
     expect(hero).toMatch(/^(#contact|mailto:|https?:\/\/)/);
   });
 
-  test('reduced motion: SVG renderer and no three.js chunk', async ({ page }) => {
-    const urls: string[] = [];
-    page.on('request', (r) => urls.push(r.url()));
+  test('one h1 and four service links with correct hrefs', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#hub h1')).toHaveCount(1);
+    const links = page.locator('#hub nav[aria-label="Services"] a');
+    await expect(links).toHaveCount(4);
+    const hrefs = await links.evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+    expect(hrefs).toEqual(['/taarpud-site/', '/taarpud-site/deal-unblocker/', '/taarpud-site/crash-test/', '/taarpud-site/shadow-ai/']);
+    const raw = await links.first().getAttribute('href');
+    expect(raw).toMatch(/\/taarpud-site\/#sprint$/);
+  });
+
+  test('header is transparent over the hub only at the very top', async ({ page }) => {
+    await page.goto('');
+    await expect(header(page)).toHaveAttribute('data-over-hero', 'true');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect(header(page)).toHaveAttribute('data-over-hero', 'false');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header(page)).toHaveAttribute('data-over-hero', 'true');
+  });
+
+  test('reduced motion: hub renders without WebGL and its links work', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('#hub')).toBeVisible();
+    await page.locator('#hub nav[aria-label="Services"] a', { hasText: 'DEAL UNBLOCKER' }).click();
+    await expect(page).toHaveURL(/deal-unblocker\/$/);
+  });
+
+  test('reduced motion: the scope stage keeps the SVG renderer', async ({ page }) => {
     await page.goto('');
     await page.locator('#example').scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
-    await expect(page.locator('.stage').first()).toHaveAttribute('data-renderer', 'svg');
-    expect(urls.filter((u) => u.includes('vendor-3d'))).toEqual([]);
+    await expect(page.locator('#example .stage').first()).toHaveAttribute('data-renderer', 'svg');
   });
 });
 

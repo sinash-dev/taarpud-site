@@ -15,6 +15,38 @@ function Kicker({ n, text }: { n: number; text: string }) {
   );
 }
 
+/* decorative isometric wireframe blocks, echoes the home hub. Hidden under 900px by CSS. */
+function HeroArt() {
+  const top = (cx: number, cy: number, w: number) => `${cx},${cy - w / 2} ${cx + w},${cy} ${cx},${cy + w / 2} ${cx - w},${cy}`;
+  const block = (cx: number, cy: number, w: number, h: number, layers: number) => {
+    const l = `M${cx - w},${cy} V${cy + h} L${cx},${cy + h + w / 2} V${cy + w / 2}`;
+    const r = `M${cx + w},${cy} V${cy + h} L${cx},${cy + h + w / 2} V${cy + w / 2}`;
+    const lines: string[] = [];
+    for (let i = 1; i <= layers; i++) {
+      const y = (h / (layers + 1)) * i;
+      lines.push(`M${cx - w},${cy + y} L${cx},${cy + w / 2 + y} L${cx + w},${cy + y}`);
+    }
+    return (
+      <g key={`${cx}-${cy}`}>
+        <polygon points={top(cx, cy, w)} />
+        <path d={l} />
+        <path d={r} />
+        <path d={lines.join(' ')} opacity="0.35" />
+      </g>
+    );
+  };
+  return (
+    <svg className="sprint-hero-art" viewBox="0 0 320 300" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1" strokeLinejoin="round">
+      {block(160, 40, 56, 40, 4)}
+      {block(104, 98, 56, 70, 8)}
+      {block(216, 98, 56, 24, 3)}
+      {block(160, 156, 56, 56, 6)}
+      <circle cx="160" cy="40" r="2.5" fill="currentColor" />
+      <path d="M160 40 L160 14 H214" strokeOpacity="0.7" />
+    </svg>
+  );
+}
+
 export function SprintLayout({ page, figure }: { page: SprintPage; figure: ReactNode }) {
   const href = ctaHref();
   const cta = href !== '#contact';
@@ -26,7 +58,8 @@ export function SprintLayout({ page, figure }: { page: SprintPage; figure: React
     <main id="main" className="sprint">
       {/* hero */}
       <header className="sprint-hero">
-        <div className="wrap">
+        <div className="wrap sprint-hero-grid">
+          <div className="sprint-hero-text">
           <p className="sprint-eyebrow">{page.eyebrow}</p>
           <h1 className="sprint-title">{page.title}</h1>
           <p className="lead sprint-lead">{page.lead}</p>
@@ -37,6 +70,10 @@ export function SprintLayout({ page, figure }: { page: SprintPage; figure: React
             </a>
             <p className="sprint-cta-note">{page.freeOffer.note}</p>
           </div>
+          </div>
+          <HeroArt />
+        </div>
+        <div className="wrap">
           <ul className="sprint-proof" aria-label="At a glance">
             {page.proof.map((p) => (
               <li key={p}>{p}</li>

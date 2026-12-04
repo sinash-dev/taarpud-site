@@ -4,9 +4,9 @@
  * or (capped at ~30fps) for the slow idle rotation while the canvas is on screen and the tab is visible.
  */
 import {
-  BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, DynamicDrawUsage, Fog,
-  Group, HemisphereLight, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial,
-  MeshLambertMaterial, Object3D, PerspectiveCamera, Scene, WebGLRenderer,
+  BufferAttribute, BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Fog,
+  Group, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial,
+  Object3D, PerspectiveCamera, Scene, WebGLRenderer,
 } from 'three';
 import { N_AFTER, N_BEFORE, STAGGER, easeOut, getLayout } from './layout';
 
@@ -46,23 +46,28 @@ const CORE_FACES: [number, number, number][] = [
   [0, 2, 4], [4, 2, 1], [1, 2, 5], [5, 2, 0], [4, 3, 0], [1, 3, 4], [5, 3, 1], [0, 3, 5],
 ];
 
-function readPalette(host: Element | null) {
-  const cs = host ? getComputedStyle(host) : null;
-  const get = (name: string, fallback: string) => cs?.getPropertyValue(name).trim() || fallback;
+/** Blueprint palette: flat colours, no lighting, no glow. Edges and retained controls are the site blue. */
+const PALETTE = {
+  bad: '#a63a34',
+  amber: '#8a5a00',
+  blue: '#0040a1',
+  ghost: '#c5ccd8',
+  void: '#ffffff',
+};
+function readPalette() {
   return {
-    bad: new Color(get('--bad', '#a63a34')),
-    amber: new Color(get('--amber-fill', '#d99a2b')),
-    good: new Color(get('--good', '#17695a')),
-    accent: new Color(get('--accent', '#1c39bb')),
-    ink: new Color(get('--ink', '#0f1115')),
-    void: new Color(get('--stage-void', '#fafbfc')),
+    bad: new Color(PALETTE.bad),
+    amber: new Color(PALETTE.amber),
+    blue: new Color(PALETTE.blue),
+    ghost: new Color(PALETTE.ghost),
+    void: new Color(PALETTE.void),
   };
 }
 
 export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): Engine {
   const layout = getLayout();
   const { nodes, links } = layout;
-  const pal = readPalette(canvas.closest('.stage') ?? canvas.parentElement);
+  const pal = readPalette();
 
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -76,15 +81,9 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   world.rotation.y = 0.5;
   scene.add(world);
 
-  /* soft daylight for a white panel: sky/ground hemisphere fill plus one gentle key from upper left */
-  scene.add(new HemisphereLight(0xffffff, 0xaeb4c0, 2.1));
-  const key = new DirectionalLight(0xffffff, 1.5);
-  key.position.set(-3.5, 5, 6);
-  scene.add(key);
-
   /* nodes */
   const nodeGeo = new IcosahedronGeometry(1, 1);
-  const nodeMat = new MeshLambertMaterial({ color: 0xffffff, flatShading: true });
+  const nodeMat = new MeshBasicMaterial({ color: 0xffffff });
   const mesh = new InstancedMesh(nodeGeo, nodeMat, N_BEFORE);
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
   mesh.frustumCulled = false;
@@ -110,7 +109,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   const facePosAttr = new BufferAttribute(facePos, 3).setUsage(DynamicDrawUsage);
   faceGeo.setAttribute('position', facePosAttr);
   const faceMat = new MeshBasicMaterial({
-    color: pal.accent, transparent: true, opacity: 0, depthWrite: false, side: DoubleSide, fog: false,
+    color: pal.blue, transparent: true, opacity: 0, depthWrite: false, side: DoubleSide, fog: false,
   });
   const faces = new Mesh(faceGeo, faceMat);
   faces.frustumCulled = false;
@@ -131,7 +130,6 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
 
   const dummy = new Object3D();
   const col = new Color();
-  const tmp = new Color();
 
   function updateScene() {
     // node transforms and colours
@@ -144,13 +142,13 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
         y = n.before[1] + (n.after[1] - n.before[1]) * ui;
         z = n.before[2] + (n.after[2] - n.before[2]) * ui;
         s = n.r + (n.rAfter - n.r) * ui;
-        col.copy(n.beforeKind === 'amber' ? pal.amber : pal.bad).lerp(tmp.copy(pal[n.afterKind!]), ui);
+        col.copy(n.beforeKind === 'amber' ? pal.amber : pal.bad).lerp(pal.blue, ui);
       } else {
         x = n.before[0] + n.drift[0] * ui;
         y = n.before[1] + n.drift[1] * ui;
         z = n.before[2] + n.drift[2] * ui;
         s = ui > 0.995 ? 0 : n.r * (1 - ui);
-        col.copy(n.beforeKind === 'amber' ? pal.amber : pal.bad).lerp(pal.void, Math.min(1, ui * 1.15) * 0.9);
+        col.copy(n.beforeKind === 'amber' ? pal.amber : pal.bad).lerp(pal.ghost, Math.min(1, ui * 1.15));
       }
       cur[i * 3] = x; cur[i * 3 + 1] = y; cur[i * 3 + 2] = z;
       dummy.position.set(x, y, z);
@@ -197,12 +195,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
       linePos[o + 3] = bx; linePos[o + 4] = by; linePos[o + 5] = bz;
       const c = k * 8;
       for (let e = 0; e < 2; e++) {
-        const i = e === 0 ? a : b;
-        const nd = nodes[i];
-        const ui = u[i];
-        if (nd.after) col.copy(nd.beforeKind === 'amber' ? pal.amber : pal.bad).lerp(tmp.copy(pal[nd.afterKind!]), ui);
-        else col.copy(nd.beforeKind === 'amber' ? pal.amber : pal.bad);
-        col.lerp(pal.ink, 0.55);
+        col.copy(pal.blue);
         lineCol[c + e * 4] = col.r; lineCol[c + e * 4 + 1] = col.g; lineCol[c + e * 4 + 2] = col.b; lineCol[c + e * 4 + 3] = alpha;
       }
     }

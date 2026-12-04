@@ -43,8 +43,8 @@ export interface Engine {
   /** highlight anchor i (lift, full edges, others dim); -1 clears */
   setHot(i: number): void;
   /**
-   * Fly the camera into anchor cube i: 750 ms easeInOutCubic to a top-down close-up whose top face covers the
-   * viewport, while the other cubes fade out. Resolves when the flight is over. A second call returns the same promise.
+   * Fly the camera into anchor cube i over 750 ms: the target is centred fast (first 35 %), the zoom grows
+   * exponentially until the top face covers the viewport, and the other cubes fade out between 45 % and 80 %. Resolves when the flight is over. A second call returns the same promise.
    */
   flyTo(i: number): Promise<void>;
   dispose(): void;
@@ -63,7 +63,12 @@ const MAX_YAW = (3 * Math.PI) / 180;
 const MAX_PITCH = (1.5 * Math.PI) / 180;
 const LAYER_STEP = 0.12;
 const FLY_MS = 750;
-const FLY_FADE = 0.5; // share of the flight in which the other cubes fade out
+const FLY_PAN = 0.35; // the camera target reaches the cube within this share of the flight (easeOutCubic)
+const FLY_FADE_FROM = 0.45; // the other cubes start to fade here ...
+const FLY_FADE_TO = 0.8; // ... and are gone here, so neighbours visibly fly past the edges first
+const FLY_ZOOM_K = 3; // exponential ease-in of the zoom factor: slow start, fast dive
+const FLY_ZOOM_END = 0.85; // the zoom has reached its full factor at this share of the flight
+const FLY_COVER = 0.85; // the target's top face spans this share of the larger viewport side at the end
 const PITCH_TOP = Math.PI / 2 - 0.02; // top-down, short of the pole so lookAt keeps a stable up vector
 const PIVOT = new Vector3(0, 0.6, 0);
 
@@ -185,7 +190,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   let raf = 0, last = 0, lastRender = 0;
   /* fly-in: e is the eased progress, fo the fade of the non-target cubes, both 0 outside a flight */
   let fly: { it: Item; t0: number; promise: Promise<void>; done: () => void } | null = null;
-  let flyE = 0, flyFo = 0, flyLnZ = 0;
+  let flyE = 0, flyPan = 0, flyZ = 0, flyFo = 0, flyMaxZ = 1;
   const flyTarget = new Vector3();
   const tgt = new Vector3();
   const startedAt = performance.now();
@@ -199,9 +204,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     const yaw = mix(YAW + cx * MAX_YAW, 0, e);
     const pitch = mix(PITCH + cy * MAX_PITCH, PITCH_TOP, e);
     const D = 60;
-    const zoom = e > 0 ? Math.exp(flyLnZ * e) : 1;
-    // pan so the cube's screen offset from the centre shrinks linearly while the zoom grows (a plain lerp overshoots off-screen)
-    const pan = e > 0 ? 1 - (1 - e) / zoom : 0;
+    const zoom = 1 + (flyMaxZ - 1) * flyZ;
+    const pan = flyPan;
     tgt.copy(PIVOT);
     if (e > 0) tgt.lerp(flyTarget, pan);
     camera.position.set(
@@ -271,7 +275,10 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     if (fly) {
       const t = clamp01((now - fly.t0) / FLY_MS);
       flyE = easeInOutCubic(t);
-      flyFo = easeInOutCubic(clamp01(t / FLY_FADE));
+      flyPan = easeOutCubic(clamp01(t / FLY_PAN));
+      flyZ = (Math.exp(FLY_ZOOM_K * clamp01(t / FLY_ZOOM_END)) - 1) / (Math.exp(FLY_ZOOM_K) - 1);
+      const f = clamp01((t - FLY_FADE_FROM) / (FLY_FADE_TO - FLY_FADE_FROM));
+      flyFo = f * f * (3 - 2 * f);
       const it = fly.it;
       flyTarget.set(it.cube.x, it.group.position.y + it.cube.height + root.position.y, it.cube.z);
       moving = true;
@@ -318,7 +325,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
       it.mats.z.opacity = o;
       it.mats.x.opacity = o;
       const anchor = it.anchor >= 0;
-      const edge = anchor ? 0.95 + 0.05 * it.boost : 0.45;
+      const edge = target ? 1 : anchor ? 0.95 + 0.05 * it.boost : 0.45; // the entered cube's edges stay crisp white
       it.edgeMat.opacity = edge * o;
       if (it.layerMat) it.layerMat.opacity = (0.18 + 0.12 * it.boost) * o;
       if (it.dotMat) it.dotMat.opacity = o * (target ? 1 - flyFo : 1);
@@ -418,7 +425,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
       if (disposed || !it) return Promise.resolve();
       hot = i; // lifts the cube as it is entered
       const scaleNow = scale;
-      flyLnZ = Math.log(Math.max(1, (1.06 * Math.max(width, height)) / (FOOT * scaleNow)));
+      flyMaxZ = Math.max(1, (FLY_COVER * Math.max(width, height)) / (FOOT * scaleNow));
       let resolve!: () => void;
       const promise = new Promise<void>((r) => { resolve = r; });
       let timer = 0;

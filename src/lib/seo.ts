@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, LINKEDIN_URL, PRICES, SITE, isPlaceholderEmail } from '.
 
 /** Full <title>: "Page · Taarpud". The home page uses its own title as it is. */
 export function pageTitle(r: Pick<RouteMeta, 'path' | 'title'>): string {
-  return r.path === '/' ? r.title : `${r.title} · ${SITE.name}`;
+  return r.path === '/' || r.title.includes(SITE.name) ? r.title : `${r.title} · ${SITE.name}`;
 }
 
 /** Absolute canonical URL of a route: "/crash-test" -> "https://…/crash-test/". */

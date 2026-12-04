@@ -12,7 +12,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROUTES, type RouteMeta } from '../src/data/routes';
 import { CUSTOM_DOMAIN } from '../src/data/site';
-import { escAttr, headTags, routeUrl } from '../src/lib/seo';
+import { escAttr, headTags, pageTitle, routeUrl } from '../src/lib/seo';
 import { legacyRedirectScript, siteConfig } from '../src/lib/siteConfig';
 import { renderOgImages } from './og';
 
@@ -60,7 +60,7 @@ function page(r: RouteMeta, opts: { noindex?: boolean; title?: string; bare?: bo
     ...headTags(r, { noindex: opts.noindex, title, bare: opts.bare }),
     ...preloadsFor(r.path),
   ].filter(Boolean).join('\n    ');
-  const fullTitle = title ?? (r.path === '/' ? r.title : `${r.title} · Taarpud`);
+  const fullTitle = title ?? pageTitle(r);
   const out = template
     .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(fullTitle)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escAttr(r.description)}" />`)

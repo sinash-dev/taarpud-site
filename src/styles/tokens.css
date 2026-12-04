@@ -1,52 +1,57 @@
-/* Design tokens. One light palette: crisp white editorial. No dark theme, no colour-scheme media rules.
-   .stage and .figure are light panels on the same palette. */
+/* Design tokens. Blueprint language: white pages, royal blue accent, hairlines, sharp 2px corners.
+   No dark theme, no colour-scheme media rules (the home hub gradient is its own full-bleed scene).
+   .stage and .figure are white panels on the same palette. */
 :root {
   color-scheme: light;
-  --bg: #ffffff; --paper: #ffffff; --paper2: #f5f6f7;
-  --ink: #0f1115; --ink2: #23272e; --muted: #4b515b;
-  --line: #e3e5e8; --line-strong: #c9cdd3;
-  --accent: #1c39bb; --focus: #1c39bb; --rubric: #a3301c; --good: #17695a; --bad: #a63a34;
+  --blue: #0040a1; --blue-hover: #00307a; --blue-soft: rgba(0, 64, 161, 0.06);
+  --hub-top: #0040a1; --hub-bottom: #000000;
+  --bg: #ffffff; --paper: #ffffff; --paper2: #f3f7fb;
+  --ink: #0a0f1c; --ink2: #1b2333; --muted: #4a5468;
+  --line: #e3e7ee; --line-strong: #c5ccd8;
+  --accent: var(--blue); --accent-hover: var(--blue-hover); --focus: var(--blue); --on-accent: #ffffff;
+  --accent-soft: var(--blue-soft);
+  --rubric: #a3301c; --good: #17695a; --bad: #a63a34;
   --amber: #8a5a00; --amber-fill: #d99a2b;
-  --accent-soft: rgba(28, 57, 187, 0.07); --accent-hover: #142a8c;
-  --on-accent: #ffffff;
   --header-bg: #ffffff;
-  --elev-stage: 0 1px 2px rgba(15, 17, 21, 0.04), 0 12px 28px -18px rgba(15, 17, 21, 0.16);
-  --elev-pop: 0 2px 6px rgba(15, 17, 21, 0.06), 0 18px 40px -16px rgba(15, 17, 21, 0.22);
+  --elev-stage: none;
+  --elev-pop: 0 1px 2px rgba(10, 15, 28, 0.06);
 }
 
 :root {
-  /* type */
-  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  /* type: Manrope everywhere; IBM Plex Mono only for code and diffs */
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-serif: var(--font-sans); /* alias while files migrate; no serif renders */
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --fs-body: 18px; --lh-body: 1.65;
+  --fs-body: 17px; --lh-body: 1.6;
   --fs-copy: 16px; --fs-meta: 13px; --fs-label: 14px;
   --fs-display: clamp(44px, 6vw, 76px);
   --fs-h2: clamp(32px, 3.6vw, 48px);
   --fs-h3: clamp(22px, 2vw, 26px);
-  --fs-lead: clamp(19px, 1.5vw, 22px);
+  --fs-lead: 20px;
   --measure: 58ch;
   /* space and shape */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
-  --radius-label: 4px; --radius-control: 8px; --radius-panel: 12px;
+  --radius-label: 2px; --radius-control: 2px; --radius-panel: 2px;
   --section-gap: clamp(64px, 9vw, 128px);
   --gutter: clamp(20px, 4vw, 48px);
   --header-h: 64px;
   /* motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms;
-  /* light figure panels */
-  --stage-void: #fafbfc; --stage-grid: rgba(15, 17, 21, 0.045);
+  /* white figure panels */
+  --stage-void: #ffffff; --stage-grid: rgba(0, 64, 161, 0.05);
   --stage-h-figure: clamp(300px, 40vw, 480px);
 }
 
-/* figure panels: light, same palette; re-declared so figure CSS can rely on them inside .stage/.figure */
+/* figure panels: white, same palette; re-declared so figure CSS can rely on them inside .stage/.figure */
 .stage, .figure {
   color-scheme: light;
-  --bg: #fafbfc; --paper: #ffffff; --paper2: #f1f3f5;
-  --ink: #0f1115; --ink2: #23272e; --muted: #4b515b;
-  --line: #e3e5e8; --line-strong: #c9cdd3;
-  --accent: #1c39bb; --focus: #1c39bb; --rubric: #a3301c; --good: #17695a; --bad: #a63a34;
+  --blue: #0040a1; --blue-hover: #00307a; --blue-soft: rgba(0, 64, 161, 0.06);
+  --bg: #ffffff; --paper: #ffffff; --paper2: #f3f7fb;
+  --ink: #0a0f1c; --ink2: #1b2333; --muted: #4a5468;
+  --line: #e3e7ee; --line-strong: #c5ccd8;
+  --accent: #0040a1; --accent-hover: #00307a; --focus: #0040a1; --on-accent: #ffffff;
+  --accent-soft: rgba(0, 64, 161, 0.06);
+  --rubric: #a3301c; --good: #17695a; --bad: #a63a34;
   --amber: #8a5a00; --amber-fill: #d99a2b;
-  --accent-soft: rgba(28, 57, 187, 0.07); --accent-hover: #142a8c; --on-accent: #ffffff;
 }

@@ -4,10 +4,10 @@
 .section-tight { padding-block: calc(var(--section-gap) / 2); }
 .kicker {
   display: flex; align-items: baseline; gap: 0.6em; margin: 0 0 var(--space-5);
-  font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  font: 700 var(--fs-meta)/1.4 var(--font-sans); letter-spacing: -0.01em; text-transform: uppercase; color: var(--blue);
 }
-.kicker-n { color: var(--rubric); font-weight: 500; }
+.kicker-n { color: var(--blue); font-weight: 700; }
 .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 @media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); } }
 .measure { max-width: var(--measure); }
-.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink2); max-width: var(--measure); }
+.lead { font-size: var(--fs-lead); line-height: 1.45; font-weight: 500; color: var(--ink); max-width: var(--measure); }

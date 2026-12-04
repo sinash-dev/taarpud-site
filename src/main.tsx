@@ -1,6 +1,4 @@
 import '@fontsource-variable/manrope';
-// headings (Latin, Latin extended and others load only when the text needs them)
-import '@fontsource-variable/source-serif-4';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import React from 'react';

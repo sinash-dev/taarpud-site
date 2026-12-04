@@ -1,0 +1,109 @@
+/* Home 3D hub (spec section 4). The only dark screen of the site; everything below it is white. */
+.hub {
+  --hub-pad: clamp(20px, 3.2vw, 48px);
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--space-6, 32px);
+  /* leaves room for the ~64px header that overlays the hub */
+  padding: calc(var(--header-h, 64px) + 24px) var(--hub-pad) 32px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(180deg, var(--hub-top, #0040a1), var(--hub-bottom, #000));
+  font-family: var(--font-sans, 'Manrope Variable', system-ui, sans-serif);
+}
+.hub-muted { color: rgba(255, 255, 255, 0.62); }
+
+/* stage: the canvas and the leader lines share one box */
+.hub-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hub-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: none; }
+.hub[data-renderer='webgl'] .hub-leaders { display: block; }
+.hub-leader { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke var(--dur-2, 160ms); }
+.hub-leader[data-hot='true'] { stroke: rgba(255, 255, 255, 0.9); }
+.hub[data-renderer='webgl']:not([data-assembled]) .hub-leaders { opacity: 0; }
+.hub[data-assembled] .hub-leaders { opacity: 1; transition: opacity 400ms ease; }
+
+/* top copy */
+.hub-h1, .hub-tr { position: relative; z-index: 1; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.64px; line-height: 1.1; }
+.hub-h1 { grid-column: 1; grid-row: 1; max-width: 560px; color: #fff; }
+.hub-tr { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; text-align: right; color: #fff; }
+
+/* the four services: a plain 2x2 grid first (SSR and no-WebGL), absolutely placed once WebGL runs */
+.hub-nav { position: relative; z-index: 1; grid-column: 1 / -1; grid-row: 2; align-self: center; justify-self: center; width: min(100%, 760px); padding-block: var(--space-6, 32px); }
+.hub-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hub-label { margin: 0; padding: 0; }
+.hub-label a {
+  display: flex; flex-direction: column; gap: 4px; height: 100%;
+  padding: 18px 20px; color: #fff; text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius-panel, 2px);
+  transition: border-color var(--dur-2, 160ms), background var(--dur-2, 160ms);
+}
+.hub-label a:hover, .hub-label[data-hot='true'] a { border-color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.06); }
+.hub-label-t { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.64px; line-height: 1.2; color: #fff; }
+.hub-label-l { font-size: 13px; font-weight: 500; line-height: 1.35; color: rgba(255, 255, 255, 0.78); transition: color var(--dur-2, 160ms); }
+.hub-label[data-hot='true'] .hub-label-l { color: #fff; }
+.hub a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* WebGL running (desktop): links leave the grid, JS writes their transforms */
+@media (min-width: 720px) {
+  .hub[data-renderer='webgl'] .hub-nav { position: absolute; grid-area: auto; inset: 0; z-index: 1; width: auto; padding: 0; justify-self: stretch; align-self: stretch; pointer-events: none; }
+  .hub[data-renderer='webgl'] .hub-nav ul { display: block; }
+  .hub[data-renderer='webgl'] .hub-label { position: absolute; top: 0; left: 0; width: max-content; will-change: transform; }
+  .hub[data-renderer='webgl'] .hub-label a { display: block; height: auto; padding: 0 0 2px; border: 0; background: none; pointer-events: auto; }
+  .hub[data-renderer='webgl'] .hub-label[data-side='left'] a { text-align: right; }
+  .hub[data-renderer='webgl'] .hub-label[data-side='right'] a { text-align: left; }
+  .hub[data-renderer='webgl'] .hub-label-t, .hub[data-renderer='webgl'] .hub-label-l { display: block; }
+  .hub[data-renderer='webgl'] .hub-label-t { margin-bottom: 6px; }
+  /* labels wait for the blocks to land; no transition on the way out, so the 2x2 grid never flashes */
+  .hub[data-renderer='webgl']:not([data-assembled]) .hub-label { opacity: 0; }
+  .hub[data-assembled] .hub-label { opacity: 1; transition: opacity 400ms ease; }
+}
+
+/* bottom row */
+.hub-status, .hub-cta { position: relative; z-index: 1; grid-row: 3; align-self: end; }
+.hub-status { grid-column: 1; margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; line-height: 1.3; color: #fff; }
+.hub-glyph { flex: none; width: 8px; height: 8px; background: #fff; }
+.hub-status-t { transition: opacity 125ms ease; }
+.hub-status-t[data-out='true'] { opacity: 0; }
+.hub-cta {
+  grid-column: 2; display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.7); border-radius: var(--radius-control, 2px);
+  color: #fff; background: transparent; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
+  transition: background var(--dur-2, 160ms), border-color var(--dur-2, 160ms);
+}
+.hub-cta:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; color: #fff; }
+
+.hub-scroll {
+  position: absolute; z-index: 1; left: 50%; bottom: 28px; transform: translateX(-50%); margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.62); pointer-events: none;
+}
+.hub-scroll-line { display: block; width: 1px; height: 28px; background: rgba(255, 255, 255, 0.62); transform-origin: top; animation: hub-cue 2.4s ease-in-out infinite; }
+@keyframes hub-cue { 0%, 100% { transform: scaleY(0.35); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hub-scroll { display: none; } }
+
+/* white wash before a sub-page navigation */
+.hub-fade { position: fixed; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; transition: opacity 450ms ease; }
+.hub[data-leaving='true'] .hub-fade { opacity: 1; pointer-events: auto; }
+
+/* mobile: cluster on top, 2x2 links below, no leader lines, no status line */
+@media (max-width: 719px) {
+  .hub { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding-bottom: 24px; }
+  .hub-h1, .hub-tr { font-size: 21px; max-width: none; text-align: left; }
+  .hub-tr { margin-top: -4px; }
+  .hub:not([data-renderer]) .hub-stage { display: none; }
+  .hub-stage { position: relative; inset: auto; order: 3; height: min(36svh, 64vw); min-height: 200px; flex: none; margin-inline: calc(var(--hub-pad) * -1); }
+  .hub-h1 { order: 1; }
+  .hub-tr { order: 2; }
+  .hub-nav { order: 4; width: 100%; padding: 0; }
+  .hub-nav ul { gap: 10px; }
+  .hub-label a { padding: 14px; }
+  .hub-label-l { font-size: 12px; }
+  .hub-status { display: none; }
+  .hub-cta { order: 5; align-self: stretch; margin-top: 8px; }
+  .hub-scroll { display: none; }
+  .hub-leaders { display: none !important; }
+}

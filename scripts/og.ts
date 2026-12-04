@@ -54,8 +54,8 @@ export function woffToSfnt(woff: Buffer): Buffer {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FONT_FILES = [
-  '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff',
-  '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff',
+  '@fontsource/manrope/files/manrope-latin-700-normal.woff',
+  '@fontsource/manrope/files/manrope-latin-800-normal.woff',
   '@fontsource/manrope/files/manrope-latin-500-normal.woff',
   '@fontsource/manrope/files/manrope-latin-600-normal.woff',
   '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff',
@@ -82,19 +82,21 @@ function withFonts<T>(fn: (render: (svg: string, width: number) => Buffer) => T)
 }
 
 /* ---------- design ---------- */
-// Light palette, mirrors the .stage tokens in src/styles/tokens.css.
+// White card, royal-blue headline; mirrors the tokens in src/styles/tokens.css.
 const PAPER = '#ffffff';
 
-const LINE = '#e3e5e8';
-const LINE_STRONG = '#c9cdd3';
-const INK = '#0f1115';
-const INK2 = '#23272e';
-const MUTED = '#4b515b';
-const COBALT = '#1c39bb';
+const LINE = '#e3e7ee';
+const LINE_STRONG = '#c5ccd8';
+const INK = '#0a0f1c';
+const INK2 = '#1b2333';
+const MUTED = '#4a5468';
+const COBALT = '#0040a1';
 const EMERALD = '#17695a';
 const TERRA = '#a63a34';
 // The fontsource static files carry the weight in the family name (name ID 1), so the family is what selects the weight.
-const SERIF = 'Source Serif 4 SemiBold';
+// The 700 file is family "Manrope" style Bold, so it is selected by font-weight, not by name.
+const DISPLAY = 'Manrope';
+const BRAND = 'Manrope ExtraBold';
 const SANS = 'Manrope Medium';
 const MONO = 'IBM Plex Mono';
 const MONO_M = 'IBM Plex Mono Medium';
@@ -275,15 +277,15 @@ function cardSvg(c: Card): string {
   const subY = h0 + (c.headline.length - 1) * lh + 58;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="${INK}" stroke-opacity=".045" stroke-width="1"/></pattern>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="${COBALT}" stroke-opacity=".05" stroke-width="1"/></pattern>
   </defs>
   <rect width="1200" height="630" fill="${PAPER}"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
   <rect x="28.5" y="28.5" width="1143" height="573" fill="none" stroke="${LINE_STRONG}" stroke-width="1"/>
-  ${mark(72, 62, 44, INK)}
-  <text x="128" y="94" font-family="${SERIF}" font-size="32" fill="${INK}">Taarpud</text>
+  ${mark(72, 62, 44, COBALT)}
+  <text x="128" y="94" font-family="${BRAND}" font-size="32" letter-spacing="-1" fill="${COBALT}">Taarpud</text>
   <text x="72" y="${kickerY}" font-family="${MONO_M}" font-size="19" letter-spacing="3" fill="${COBALT}">${esc(c.kicker)}</text>
-  ${c.headline.map((l, i) => `<text x="70" y="${h0 + i * lh}" font-family="${SERIF}" font-size="${size}" letter-spacing="-1" fill="${INK}">${esc(l)}</text>`).join('\n  ')}
+  ${c.headline.map((l, i) => `<text x="70" y="${h0 + i * lh}" font-family="${DISPLAY}" font-weight="700" font-size="${size}" letter-spacing="-2.5" fill="${COBALT}">${esc(l)}</text>`).join('\n  ')}
   ${c.sub.map((l, i) => `<text x="72" y="${subY + i * 34}" font-family="${SANS}" font-size="23" fill="${INK2}">${esc(l)}</text>`).join('\n  ')}
   ${c.motif ? c.motif() : ''}
 </svg>`;
@@ -292,7 +294,7 @@ function cardSvg(c: Card): string {
 /** Square mark on white, for the JSON-LD logo (512) and the apple-touch-icon (180). */
 function iconSvg(size: number): string {
   const m = size * 0.56;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${PAPER}"/>${mark((size - m) / 2, (size - m) / 2, m, INK, 2)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${PAPER}"/>${mark((size - m) / 2, (size - m) / 2, m, COBALT, 2)}</svg>`;
 }
 
 /**

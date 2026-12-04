@@ -19,16 +19,31 @@ const lum = (hex: string) => {
 };
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const root = block(':root');
-const stage = block('.stage, .figure');
+/** resolve `var(--x)` aliases against the same block */
+function resolve(map: Record<string, string>) {
+  const out = { ...map };
+  for (const k of Object.keys(out)) {
+    const m = out[k].match(/^var\(--([a-z0-9-]+)\)$/);
+    if (m) out[k] = map[m[1]];
+  }
+  return out;
+}
+const root = resolve(block(':root'));
+const stage = resolve(block('.stage, .figure'));
 const stageVoid = css.match(/--stage-void:\s*(#[0-9a-f]{6})/i)![1];
-const TEXT = ['ink', 'ink2', 'muted', 'accent', 'rubric', 'good', 'bad', 'amber'];
+const TEXT = ['ink', 'ink2', 'muted', 'blue', 'blue-hover', 'accent', 'rubric', 'good', 'bad', 'amber'];
 const SURFACES = ['bg', 'paper', 'paper2'];
 
 describe('light palette: WCAG contrast', () => {
   it('page background is pure white', () => {
     expect(root.bg).toBe('#ffffff');
     expect(root.paper).toBe('#ffffff');
+  });
+  it('uses the blueprint tokens', () => {
+    expect(root.blue).toBe('#0040a1');
+    expect(root.accent).toBe('#0040a1');
+    expect(root['hub-top']).toBe('#0040a1');
+    expect(root['hub-bottom']).toBe('#000000');
   });
   it('has no dark theme or colour-scheme media rules', () => {
     expect(css).not.toMatch(/data-theme/);
@@ -47,4 +62,23 @@ describe('light palette: WCAG contrast', () => {
   it('ink2 on white >= 12', () => expect(ratio(root.ink2, '#ffffff')).toBeGreaterThanOrEqual(12));
   it('button text on accent >= 4.5', () => expect(ratio(root['on-accent'], root.accent)).toBeGreaterThanOrEqual(4.5));
   it('button text on accent-hover >= 4.5', () => expect(ratio(root['on-accent'], root['accent-hover'])).toBeGreaterThanOrEqual(4.5));
+});
+
+describe('home hub (white text on the royal-blue to black gradient)', () => {
+  const BLUE = root['hub-top'];
+  /** composite white at `alpha` over a hex background */
+  const over = (alpha: number, bg: string) => {
+    const n = parseInt(bg.slice(1), 16);
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(255 * alpha + v * (1 - alpha)));
+    return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+  };
+  it('white on #0040a1 >= 7 (hub-top, the lightest point of the gradient)', () => expect(ratio('#ffffff', BLUE)).toBeGreaterThanOrEqual(7));
+  it('white on hub-bottom >= 7', () => expect(ratio('#ffffff', root['hub-bottom'])).toBeGreaterThanOrEqual(7));
+  // 24px bold counts as large text (3:1); the muted second sentence is white at 0.62
+  it('white at 0.62 on #0040a1, 24px bold, >= 3', () => expect(ratio(over(0.62, BLUE), BLUE)).toBeGreaterThanOrEqual(3));
+  it('white at 0.62 on hub-bottom, 24px bold, >= 3', () => expect(ratio(over(0.62, root['hub-bottom']), root['hub-bottom'])).toBeGreaterThanOrEqual(3));
+  // small hub text: label lines (13px) are white at 0.78, so they need the normal 4.5:1 threshold
+  it('white at 0.78 on #0040a1 (13px labels) >= 4.5', () => expect(ratio(over(0.78, BLUE), BLUE)).toBeGreaterThanOrEqual(4.5));
+  // white-page header over the hero: outlined CTA text is full white
+  it('over-hero header text (white) on #0040a1 >= 4.5', () => expect(ratio('#ffffff', BLUE)).toBeGreaterThanOrEqual(4.5));
 });

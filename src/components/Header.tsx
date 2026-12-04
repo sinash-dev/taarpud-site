@@ -19,6 +19,20 @@ export function Header() {
   const sales = SALES.has(path);
   const prefix = sales ? '' : url('/');
   const cta = route?.cta ?? 'Free scope check';
+  const home = path === '/';
+  // True in the SSR output for "/" (no white flash); after hydration an observer on #hub clears it once the hub has scrolled away.
+  const [hubVisible, setHubVisible] = useState(true);
+  const overHero = home && hubVisible;
+
+  useEffect(() => {
+    if (!home) return;
+    const hub = document.getElementById('hub');
+    if (!hub || typeof IntersectionObserver === 'undefined') return;
+    // The header (64px) is over the hub's top; it turns solid once the hub no longer reaches under it.
+    const io = new IntersectionObserver(([e]) => setHubVisible(e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' });
+    io.observe(hub);
+    return () => io.disconnect();
+  }, [home]);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
@@ -33,7 +47,7 @@ export function Header() {
   const close = () => { setOpen(false); btn.current?.focus(); };
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-home={home ? 'true' : undefined} data-over-hero={overHero ? 'true' : 'false'}>
       <div className="wrap">
         <a className="brand" href={url('/')} aria-label="Taarpud, home">
           <BrandMark />

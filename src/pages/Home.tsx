@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LogoHub } from '../components/LogoHub';
 import { ScopeCompressionStage, NODES_AFTER, NODES_BEFORE, type ScopeMode } from '../components/ScopeCompressionStage';
 import {
   CASES, CONTACT, DELIVERABLES, FAQ, HERO, PRICING, PROBLEM, PROCESS, STAGE,
@@ -47,11 +48,13 @@ export function Home() {
 
   return (
     <main id="main" className="home">
-      {/* Hero */}
-      <section className="section hero" aria-labelledby="hero-h">
+      <LogoHub />
+
+      {/* De-scoping sprint: the old hero offer, now below the 3D hub (one h1 per page, the hub's) */}
+      <section className="section hero" id="sprint" aria-labelledby="hero-h">
         <div className="wrap hero-grid">
           <div className="hero-main">
-            <h1 id="hero-h">{HERO.h1}</h1>
+            <h2 id="hero-h">{HERO.h1}</h2>
             <p className="lead">{HERO.lead}</p>
             <div className="hero-actions">
               <a className="btn btn-lg" href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>

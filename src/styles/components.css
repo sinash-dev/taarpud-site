@@ -8,7 +8,7 @@
    .split           asymmetric 7/5 grid, stacks under 900px
    .measure         constrains to 58ch;  .lead  larger intro paragraph
    Buttons
-   .btn             primary button/link (accent fill); .btn-ghost hairline variant; .btn-lg larger
+   .btn             primary button/link (solid blue); .btn-ghost outlined secondary; .btn-lg larger
    Light panel ("stage"), same palette as the page
    .stage           light panel with a faint grid and hairline border; children:
    .stage-bar       header strip: <span class="stage-label">…</span> + control slot (put .seg inside)
@@ -35,16 +35,15 @@
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  min-height: 44px; padding: 0 var(--space-5); border: 1px solid var(--accent); border-radius: var(--radius-control);
-  background: var(--accent); color: var(--on-accent); font: 600 var(--fs-label)/1 var(--font-sans); letter-spacing: 0.005em;
+  min-height: 44px; padding: 12px 28px; border: 1px solid var(--blue); border-radius: var(--radius-control);
+  background: var(--blue); color: var(--on-accent); font: 700 16px/1.2 var(--font-sans); letter-spacing: -0.01em;
   text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
+  transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
 }
-.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
-.btn:active { transform: translateY(1px); }
-.btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--line-strong); }
-.btn-ghost:hover { background: var(--paper2); border-color: var(--ink); color: var(--ink); }
-.btn-lg { min-height: 52px; padding: 0 var(--space-6); font-size: 16px; }
+.btn:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: var(--on-accent); text-decoration: none; }
+.btn-ghost { background: transparent; color: var(--blue); border-color: var(--blue); }
+.btn-ghost:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+.btn-lg { min-height: 52px; padding: 14px 32px; font-size: 16px; }
 
 /* ---------- type atoms ---------- */
 .mono { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: -0.01em; }
@@ -74,9 +73,9 @@
 }
 .rule-list > li::before {
   content: counter(rule, decimal-leading-zero); position: absolute; left: 0; top: var(--space-5);
-  font: 500 var(--fs-meta)/1.9 var(--font-mono); color: var(--rubric); letter-spacing: 0.04em;
+  font: 500 var(--fs-meta)/1.9 var(--font-mono); color: var(--blue); letter-spacing: 0.04em;
 }
-.rule-list > li > strong { display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.2em; }
+.rule-list > li > strong { display: block; font-family: var(--font-sans); font-size: 20px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.2em; }
 
 /* ---------- spec table ---------- */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -98,10 +97,10 @@ details.faq { border-bottom: 1px solid var(--line); }
 details.faq:first-of-type { border-top: 1px solid var(--line); }
 details.faq > summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--space-5); align-items: baseline;
-  padding: var(--space-5) 0; font: 600 20px/1.3 var(--font-serif); letter-spacing: -0.01em; color: var(--ink);
+  padding: var(--space-5) 0; font: 700 20px/1.3 var(--font-sans); letter-spacing: -0.03em; color: var(--ink);
 }
 details.faq > summary::-webkit-details-marker { display: none; }
-details.faq > summary::after { content: '+'; flex: none; font: 400 24px/1 var(--font-mono); color: var(--rubric); transition: transform var(--dur-2) var(--ease-out); }
+details.faq > summary::after { content: '+'; flex: none; font: 400 24px/1 var(--font-sans); color: var(--blue); transition: transform var(--dur-2) var(--ease-out); }
 details.faq[open] > summary::after { content: '\2212'; }
 details.faq > summary:hover { color: var(--accent); }
 details.faq > p { color: var(--ink2); }
@@ -138,7 +137,7 @@ details.faq > :last-child { margin-bottom: var(--space-5); }
 .seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--paper); }
 .seg > button {
   min-height: 36px; padding: 0 var(--space-4); border: 0; border-radius: calc(var(--radius-control) - 2px); background: transparent;
-  color: var(--ink2); font: 600 var(--fs-label)/1 var(--font-sans); transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+  color: var(--ink2); font: 700 var(--fs-label)/1 var(--font-sans); transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
 .seg > button:hover:not([aria-pressed='true']) { color: var(--ink); background: var(--paper2); }
 .seg > button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }

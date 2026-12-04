@@ -32,6 +32,16 @@ function subscribe(cb: () => void) {
 }
 const snapshot = () => window.location.pathname + window.location.search + window.location.hash;
 
+/** Location used when rendering on the server (prerender); set it before each render. */
+let serverLoc = BASE;
+export function setServerPath(path: string) {
+  const p = path.replace(/^\/+|\/+$/g, '');
+  serverLoc = BASE + (p ? p + '/' : '');
+}
+// On the server this is the path being rendered. In the browser it is the real location, which is also what hydration
+// compares against: the prerendered HTML for a URL always belongs to that URL.
+const serverSnapshot = () => (typeof window === 'undefined' ? serverLoc : snapshot());
+
 /** Split a site path ("/crash-test/") into parts relative to BASE. */
 export function routeParts(pathname: string) {
   const rel = pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname.replace(/^\//, '');
@@ -40,7 +50,7 @@ export function routeParts(pathname: string) {
 
 /** Current route: path is "/" or "/crash-test" (no trailing slash); hash is the URL fragment ("" or "#faq"). */
 export function useRoute() {
-  const loc = useSyncExternalStore(subscribe, snapshot, () => '/');
+  const loc = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const i = loc.search(/[?#]/);
   const pathname = i < 0 ? loc : loc.slice(0, i);
   const hi = loc.indexOf('#');

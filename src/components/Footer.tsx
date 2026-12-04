@@ -41,7 +41,7 @@ export function Footer() {
         </div>
         <div className="footer-legal">
           <p>Tarpud provides engineering governance analysis, not legal advice. Where a decision needs a lawyer, we say so and work with your counsel.</p>
-          <p>© {new Date().getFullYear()} Tarpud</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Tarpud</p>
         </div>
       </div>
     </footer>

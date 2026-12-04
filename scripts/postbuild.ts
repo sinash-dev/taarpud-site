@@ -1,22 +1,30 @@
 /**
- * Runs after `vite build`.
- * - writes dist/<route>/index.html for every route (root for "/"), with route title, description, canonical and Open Graph tags
- * - writes 404.html, sitemap.xml, robots.txt, and renders Open Graph images to dist/og/*.png
+ * Runs after `vite build && vite build --ssr` (npm "postbuild" hook).
+ * - prerenders every route with the SSR bundle (dist-ssr/entry-server.js) into dist/<route>/index.html (root for "/"),
+ *   with the route's title, description, canonical, Open Graph, Twitter and JSON-LD tags
+ * - writes 404.html (prerendered not-found page, noindex), sitemap.xml, robots.txt, CNAME (custom domain only)
+ * - renders the Open Graph cards, logo and apple-touch-icon with resvg
  * - preloads the page chunk of each route (never the three.js chunk)
+ * - removes dist-ssr and the build manifest
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROUTES, type RouteMeta } from '../src/data/routes';
-import { CUSTOM_DOMAIN, SITE } from '../src/data/site';
-import { pageTitle } from '../src/lib/meta';
+import { CUSTOM_DOMAIN } from '../src/data/site';
+import { escAttr, headTags, routeUrl, THEME_COLORS } from '../src/lib/seo';
 import { legacyRedirectScript, siteConfig } from '../src/lib/siteConfig';
 import { renderOgImages } from './og';
 
 const DIST = 'dist';
+const SSR = 'dist-ssr';
 const CONFIG = siteConfig(CUSTOM_DOMAIN, process.env.BASE_PATH);
 const SITE_URL = CONFIG.origin; // ends with '/'
 const TODAY = new Date().toISOString().slice(0, 10);
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const ssrEntry = join(SSR, 'entry-server.js');
+if (!existsSync(ssrEntry)) throw new Error(`${ssrEntry} is missing: run "npm run build" (it builds the SSR bundle first)`);
+const { render } = (await import(pathToFileURL(resolve(ssrEntry)).href)) as { render: (path: string) => string };
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 const assets = readdirSync(join(DIST, 'assets'));
@@ -29,7 +37,7 @@ type ManifestEntry = { file: string; imports?: string[]; isEntry?: boolean };
 const manifestPath = join(DIST, '.vite', 'manifest.json');
 const manifest: Record<string, ManifestEntry> = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
 /** route segment -> page source file (keys of the manifest are source paths) */
-const PAGE_FILE: Record<string, string> = { '': 'Home', 'deal-unblocker': 'DealUnblocker', 'crash-test': 'CrashTest', 'shadow-ai': 'ShadowAI', legal: 'Legal' };
+const PAGE_FILE: Record<string, string> = { '': 'Home', 'deal-unblocker': 'DealUnblocker', 'crash-test': 'CrashTest', 'shadow-ai': 'ShadowAI', legal: 'Legal', '404': 'NotFound' };
 const entryChunks = new Set<string>(Object.values(manifest).filter((e) => e.isEntry).flatMap((e) => [e.file, ...(e.imports ?? []).map((k) => manifest[k]?.file)]));
 function chunksFor(src: string, out = new Set<string>()) {
   const e = manifest[src];
@@ -39,56 +47,45 @@ function chunksFor(src: string, out = new Set<string>()) {
   return out;
 }
 function preloadsFor(path: string) {
-  const seg = path.replace(/^\//, '');
-  const pf = PAGE_FILE[seg];
+  const pf = PAGE_FILE[path.replace(/^\//, '')];
   if (!pf) return [];
   const files = chunksFor(`src/pages/${pf}.tsx`);
   return [...files].filter((f) => f.endsWith('.js') && !entryChunks.has(f) && !/vendor-3d/.test(f)).map((f) => `<link rel="modulepreload" crossorigin href="${base}${f}" />`);
 }
 
-const routeUrl = (p: string) => SITE_URL + (p === '/' ? '' : p.replace(/^\//, '') + '/');
-
-function page(r: RouteMeta, opts: { noindex?: boolean; title?: string } = {}) {
-  const title = opts.title ?? pageTitle(r);
-  const u = routeUrl(r.path);
-  const img = `${SITE_URL}og/${r.og}.png`;
+function page(r: RouteMeta, opts: { noindex?: boolean; title?: string; bare?: boolean } = {}) {
+  const title = opts.title ?? undefined;
   const head = [
-    `<link rel="canonical" href="${u}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${SITE.name}" />`,
-    `<meta property="og:title" content="${esc(title)}" />`,
-    `<meta property="og:description" content="${esc(r.description)}" />`,
-    `<meta property="og:url" content="${u}" />`,
-    `<meta property="og:image" content="${img}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png" />`,
     manrope ? `<link rel="preload" href="${base}assets/${manrope}" as="font" type="font/woff2" crossorigin />` : '',
     serif ? `<link rel="preload" href="${base}assets/${serif}" as="font" type="font/woff2" crossorigin />` : '',
-    opts.noindex ? `<meta name="robots" content="noindex" />` : '',
+    ...headTags(r, { noindex: opts.noindex, title, bare: opts.bare }),
     ...preloadsFor(r.path),
   ].filter(Boolean).join('\n    ');
-  return template
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(r.description)}" />`)
-    .replace('</head>', `    ${head}\n  </head>`)
-    // a static first paint (brand, title); React replaces it when it starts
-    .replace('<div id="root"></div>', `<div id="root"><div class="shell"><div class="header"><div class="wrap header-in"><span class="brand">Tarpud</span></div></div><div class="wrap shell-main"><h1>${esc(r.title)}</h1></div></div></div>\n    <noscript><p style="padding:16px">This site needs JavaScript to show its pages.</p></noscript>`);
+  const themeColors = `<meta name="theme-color" content="${THEME_COLORS.light}" media="(prefers-color-scheme: light)" />\n    <meta name="theme-color" content="${THEME_COLORS.dark}" media="(prefers-color-scheme: dark)" />`;
+  const fullTitle = title ?? (r.path === '/' ? r.title : `${r.title} · Tarpud`);
+  const out = template
+    .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(fullTitle)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escAttr(r.description)}" />`)
+    .replace(/<meta name="theme-color" content="[^"]*" \/>/, themeColors)
+    .replace('  </head>', () => `  ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${render(r.path)}</div>`);
+  if (!out.includes('<div id="root"><')) throw new Error(`prerender of ${r.path} produced no HTML`);
+  return out;
 }
 
+// The template is read before this loop, so writing the home page last-or-first is safe.
 for (const r of ROUTES) {
-  if (r.path === '/') continue;
-  const file = join(DIST, r.path.slice(1), 'index.html');
+  const file = r.path === '/' ? join(DIST, 'index.html') : join(DIST, r.path.slice(1), 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, page(r));
 }
-// the home page overwrites the template last, so the template is read before this point
-writeFileSync(join(DIST, 'index.html'), page(ROUTES[0]));
 
-// With a custom domain, old github.io links arrive as /tarpud-site/<path>; 404.html sends them to /<path>.
-const notFound = page({ path: '/404', title: 'Page not found', description: 'This page does not exist. Start again from the home page.', og: 'default' }, { noindex: true, title: 'Page not found · Tarpud' });
-writeFileSync(join(DIST, '404.html'), CONFIG.cname ? notFound.replace('<head>', `<head>
-    <script>${legacyRedirectScript()}</script>`) : notFound);
+// 404.html: prerendered not-found page. With a custom domain, old github.io links arrive as /tarpud-site/<path>;
+// the inline script sends them to /<path>. It only exists when CNAME is set, and does nothing for other URLs.
+const NOT_FOUND: RouteMeta = { path: '/404', title: 'Page not found', description: 'This page does not exist. Start again from the home page.', og: 'default', cta: 'Free scope check' };
+const notFound = page(NOT_FOUND, { noindex: true, bare: true, title: 'Page not found · Tarpud' });
+writeFileSync(join(DIST, '404.html'), CONFIG.cname ? notFound.replace('<head>', `<head>\n    <script>${legacyRedirectScript()}</script>`) : notFound);
 if (CONFIG.cname) writeFileSync(join(DIST, 'CNAME'), CONFIG.cname + '\n');
 
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -100,4 +97,5 @@ writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SIT
 
 const n = await renderOgImages(ROUTES, join(DIST, 'og'));
 rmSync(join(DIST, '.vite'), { recursive: true, force: true }); // build manifest is not published
-console.log(`postbuild: ${ROUTES.length} route pages, 404, sitemap, robots, ${n} OG images`);
+rmSync(SSR, { recursive: true, force: true });
+console.log(`postbuild: ${ROUTES.length} prerendered routes, 404, sitemap, robots, ${n} images`);

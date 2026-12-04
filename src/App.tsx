@@ -1,26 +1,23 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, type ComponentType, type ReactNode } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ROUTES } from './data/routes';
 import { setDocumentMeta } from './lib/meta';
+import { loadPage, loaded, pageKey } from './pages/registry';
 import { BASE, navigate, routeParts, useRoute } from './lib/util';
 
-const Home = lazy(() => import('./pages/Home').then((m) => ({ default: m.Home })));
-const DealUnblocker = lazy(() => import('./pages/DealUnblocker').then((m) => ({ default: m.DealUnblocker })));
-const CrashTest = lazy(() => import('./pages/CrashTest').then((m) => ({ default: m.CrashTest })));
-const ShadowAI = lazy(() => import('./pages/ShadowAI').then((m) => ({ default: m.ShadowAI })));
-const Legal = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Legal })));
-const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
-
-function PageFor({ path }: { path: string }) {
-  switch (path) {
-    case '/': return <Home />;
-    case '/deal-unblocker': return <DealUnblocker />;
-    case '/crash-test': return <CrashTest />;
-    case '/shadow-ai': return <ShadowAI />;
-    case '/legal': return <Legal />;
-    default: return <NotFound />;
-  }
+const lazies = new Map<string, ComponentType>();
+/** A page chunk that is loaded already renders directly; otherwise it is loaded behind Suspense. */
+function pageFor(path: string): ComponentType {
+  const key = pageKey(path);
+  // once a lazy wrapper exists it stays in use, so the page is not remounted when its chunk arrives
+  let c = lazies.get(key);
+  if (c) return c;
+  const hit = loaded.get(key);
+  if (hit) return hit;
+  c = lazy(() => loadPage(key).then((component) => ({ default: component })));
+  lazies.set(key, c);
+  return c;
 }
 
 /** Turn clicks on internal links into client-side navigation. */
@@ -43,9 +40,22 @@ function useLinkInterception() {
   }, []);
 }
 
+/** Page frame. The prerender (src/entry-server.tsx) and the browser render the same tree, so hydration matches. */
+export function Layout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+      <Suspense fallback={null}>{children}</Suspense>
+      <Footer />
+    </>
+  );
+}
+
 export default function App() {
   const { path, hash } = useRoute();
   const meta = ROUTES.find((r) => r.path === path);
+  const Page = pageFor(path);
 
   useEffect(() => {
     if (meta) setDocumentMeta(meta);
@@ -61,13 +71,8 @@ export default function App() {
   useLinkInterception();
 
   return (
-    <>
-      <a className="skip" href="#main">Skip to content</a>
-      <Header />
-      <Suspense fallback={null}>
-        <PageFor path={path} />
-      </Suspense>
-      <Footer />
-    </>
+    <Layout>
+      <Page />
+    </Layout>
   );
 }

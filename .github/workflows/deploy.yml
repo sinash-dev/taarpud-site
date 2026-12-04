@@ -1,4 +1,13 @@
-name: Deploy to GitHub Pages
+# Deploy tarpud-site to GitHub Pages.
+#
+# Base path: the site is built under `/tarpud-site/` by default (project Pages URL).
+# For a custom domain, set CUSTOM_DOMAIN in src/data/site.ts; the build then emits
+# a CNAME file and uses `/` as the base path.
+#
+# One-time repo setup: Settings -> Pages -> Build and deployment -> Source must be
+# set to "GitHub Actions".
+
+name: Deploy tarpud-site to GitHub Pages
 
 on:
   push:
@@ -10,24 +19,44 @@ permissions:
   pages: write
   id-token: write
 
+# Do not cancel an in-flight deploy; a queued run waits for it to finish.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
       - run: npm ci
+
+      # Typecheck + unit tests + build.
       - run: npm run check
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm run e2e
+
+      # Keep the Playwright output (traces, screenshots, reports) when e2e fails.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: test-results/
+
+      - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest

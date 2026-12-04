@@ -12,7 +12,8 @@ const current = (): Theme => (document.documentElement.dataset.theme === 'dark' 
 
 function apply(t: Theme) {
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META[t]);
+  // both media-query variants: once the visitor picks a theme in the page, it wins over the OS setting
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', META[t]));
   window.dispatchEvent(new Event('tarpud-theme'));
 }
 
@@ -22,7 +23,7 @@ export function setTheme(t: Theme) {
 }
 
 export function useTheme() {
-  const [t, setT] = useState<Theme>(() => (typeof document === 'undefined' ? 'light' : current()));
+  const [t, setT] = useState<Theme>('light'); // matches the prerendered HTML; the effect below picks up the real theme
   useEffect(() => {
     const h = () => setT(current());
     window.addEventListener('tarpud-theme', h);

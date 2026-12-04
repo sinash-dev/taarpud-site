@@ -121,7 +121,7 @@ test.describe('Deal Unblocker', () => {
     await page.goto('deal-unblocker/');
     const fig = page.locator('.rm');
     await expect(fig).toHaveAttribute('data-state', 'before');
-    await fig.getByRole('button', { name: 'Tarpud 5-day evidence pack' }).click();
+    await fig.getByRole('button', { name: 'Taarpud 5-day evidence pack' }).click();
     await expect(fig).toHaveAttribute('data-state', 'after');
     await expect(fig.locator('.rm-counts')).toContainText('145 / 145');
     await fig.getByRole('button', { name: 'Unanswered spreadsheet' }).click();
@@ -154,7 +154,7 @@ test.describe('Deal Unblocker', () => {
     await page.goto('deal-unblocker/');
     const box = page.locator('.rm-bom');
     await box.scrollIntoViewIfNeeded();
-    await page.getByRole('button', { name: 'Tarpud 5-day evidence pack' }).click();
+    await page.getByRole('button', { name: 'Taarpud 5-day evidence pack' }).click();
     const m = await page.evaluate(() => {
       const pre = document.querySelector('.rm-code') as HTMLElement;
       const box = (document.querySelector('.rm-bom') as HTMLElement).getBoundingClientRect();

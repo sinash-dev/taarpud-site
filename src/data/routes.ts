@@ -3,7 +3,7 @@ export type RouteMeta = { path: string; title: string; description: string; og: 
 export const ROUTES: RouteMeta[] = [
   {
     path: '/',
-    title: 'Tarpud — 1-Week EU AI Act High-Risk De-Scoping Sprint',
+    title: 'Taarpud — 1-Week EU AI Act High-Risk De-Scoping Sprint',
     description: 'A fixed-price, five-day engineering sprint that re-scopes one high-risk AI system so fewer EU AI Act obligations apply, with the reasoning for each cut.',
     og: 'home',
     cta: 'Free scope check',
@@ -32,7 +32,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/legal',
     title: 'Impressum & Privacy',
-    description: 'Legal notice (Impressum), contact details and privacy policy for the Tarpud website, including how personal data is handled.',
+    description: 'Legal notice (Impressum), contact details and privacy policy for the Taarpud website, including how personal data is handled.',
     og: 'legal',
     cta: 'Free scope check',
   },

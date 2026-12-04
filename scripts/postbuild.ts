@@ -62,7 +62,7 @@ function page(r: RouteMeta, opts: { noindex?: boolean; title?: string; bare?: bo
     ...headTags(r, { noindex: opts.noindex, title, bare: opts.bare }),
     ...preloadsFor(r.path),
   ].filter(Boolean).join('\n    ');
-  const fullTitle = title ?? (r.path === '/' ? r.title : `${r.title} · Tarpud`);
+  const fullTitle = title ?? (r.path === '/' ? r.title : `${r.title} · Taarpud`);
   const out = template
     .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(fullTitle)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escAttr(r.description)}" />`)
@@ -79,10 +79,10 @@ for (const r of ROUTES) {
   writeFileSync(file, page(r));
 }
 
-// 404.html: prerendered not-found page. With a custom domain, old github.io links arrive as /tarpud-site/<path>;
+// 404.html: prerendered not-found page. With a custom domain, old github.io links arrive as /taarpud-site/<path>;
 // the inline script sends them to /<path>. It only exists when CNAME is set, and does nothing for other URLs.
 const NOT_FOUND: RouteMeta = { path: '/404', title: 'Page not found', description: 'This page does not exist. Start again from the home page.', og: 'default', cta: 'Free scope check' };
-const notFound = page(NOT_FOUND, { noindex: true, bare: true, title: 'Page not found · Tarpud' });
+const notFound = page(NOT_FOUND, { noindex: true, bare: true, title: 'Page not found · Taarpud' });
 writeFileSync(join(DIST, '404.html'), CONFIG.cname ? notFound.replace('<head>', `<head>\n    <script>${legacyRedirectScript()}</script>`) : notFound);
 if (CONFIG.cname) writeFileSync(join(DIST, 'CNAME'), CONFIG.cname + '\n');
 

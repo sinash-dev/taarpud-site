@@ -1,13 +1,13 @@
-# Deploy tarpud-site to GitHub Pages.
+# Deploy taarpud-site to GitHub Pages.
 #
-# Base path: the site is built under `/tarpud-site/` by default (project Pages URL).
+# Base path: the site is built under `/taarpud-site/` by default (project Pages URL).
 # For a custom domain, set CUSTOM_DOMAIN in src/data/site.ts; the build then emits
 # a CNAME file and uses `/` as the base path.
 #
 # One-time repo setup: Settings -> Pages -> Build and deployment -> Source must be
 # set to "GitHub Actions".
 
-name: Deploy tarpud-site to GitHub Pages
+name: Deploy taarpud-site to GitHub Pages
 
 on:
   push:

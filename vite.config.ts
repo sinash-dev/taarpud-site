@@ -5,7 +5,7 @@ import { siteConfig } from './src/lib/siteConfig';
 
 export default defineConfig({
   plugins: [react()],
-  // GitHub Pages serves the site under /tarpud-site/. With CUSTOM_DOMAIN set the base is /. BASE_PATH always wins.
+  // GitHub Pages serves the site under /taarpud-site/. With CUSTOM_DOMAIN set the base is /. BASE_PATH always wins.
   base: siteConfig(CUSTOM_DOMAIN, process.env.BASE_PATH).base,
   build: {
     // manifest lets postbuild preload each route's page chunk

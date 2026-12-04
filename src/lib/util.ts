@@ -19,7 +19,7 @@ export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- path router ---------- */
-/** Base path of the site, always ending in "/" (e.g. "/tarpud-site/"). */
+/** Base path of the site, always ending in "/" (e.g. "/taarpud-site/"). */
 export const BASE: string = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
 
 function subscribe(cb: () => void) {
@@ -59,7 +59,7 @@ export function useRoute() {
 }
 
 
-/** Full URL for a site path: url('/crash-test') -> '/tarpud-site/crash-test/'; url('/') -> BASE. Keeps query and hash. */
+/** Full URL for a site path: url('/crash-test') -> '/taarpud-site/crash-test/'; url('/') -> BASE. Keeps query and hash. */
 export function url(to: string) {
   const m = to.match(/^([^?#]*)(.*)$/)!;
   const path = m[1].replace(/^\/+|\/+$/g, '');

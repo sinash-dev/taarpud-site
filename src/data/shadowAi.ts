@@ -51,7 +51,7 @@ export const SHADOW: SprintPage = {
     intro:
       'A fictional portfolio, plotted the way the sprint reads it: the inner rings hold what needs a decision, the outer ring holds applications with no AI feature found. Filter it, then read the table beside it.',
     note:
-      'Illustrative only; every application, vendor product and finding on this page is fictional. LeanIX and ServiceNow are trademarks of their respective owners. Tarpud is not affiliated with them.',
+      'Illustrative only; every application, vendor product and finding on this page is fictional. LeanIX and ServiceNow are trademarks of their respective owners. Taarpud is not affiliated with them.',
     lab: { href: observatoryLink(''), label: 'Browse AI use cases in AI Risk Explorer' },
   },
 

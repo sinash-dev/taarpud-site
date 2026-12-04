@@ -1,12 +1,12 @@
 /**
- * Single business config for the Tarpud site. Edit here; every page reads from this file.
+ * Single business config for the Taarpud site. Edit here; every page reads from this file.
  * Every placeholder is marked `TODO: replace before launch`.
  */
 import { siteConfig } from '../lib/siteConfig';
 
-export const COMPANY_NAME = 'Tarpud';
+export const COMPANY_NAME = 'Taarpud';
 
-/** Custom domain without protocol, e.g. "tarpud.eu". Empty keeps GitHub Pages. */
+/** Custom domain without protocol, e.g. "taarpud.eu". Empty keeps GitHub Pages. */
 // TODO: replace before launch
 export const CUSTOM_DOMAIN: string = '';
 
@@ -22,7 +22,7 @@ export const BOOKING_URL: string = '';
 
 /** Address for enquiries. */
 // TODO: replace before launch
-export const CONTACT_EMAIL: string = 'hello@tarpud.example';
+export const CONTACT_EMAIL: string = 'hello@taarpud.example';
 /** Addresses under the reserved .example ending can never receive mail, so they count as not set. */
 export const isPlaceholderEmail = (email: string) => /\.example$/i.test(email.trim());
 
@@ -37,7 +37,7 @@ export const observatoryLink = (path = '') => OBSERVATORY_URL + path.replace(/^\
 /** Legal notice (Impressum, section 5 DDG). All values are placeholders until the company is registered. */
 export const IMPRESSUM = {
   // TODO: replace before launch
-  legalName: 'Tarpud [legal name]',
+  legalName: 'Taarpud [legal name]',
   // TODO: replace before launch
   legalForm: '[legal form, e.g. UG (haftungsbeschränkt) or GmbH]',
   // TODO: replace before launch
@@ -65,7 +65,7 @@ export const IMPRESSUM = {
 
 export const PRIVACY = {
   // TODO: replace before launch
-  controller: 'Tarpud [legal name]',
+  controller: 'Taarpud [legal name]',
   lastUpdated: '2026-12-04',
   host: 'GitHub Pages (GitHub, Inc., USA)',
 };
@@ -97,4 +97,4 @@ export function ctaHref(): string {
 
 /** Founder block on the home page. The name renders only when set. */
 // TODO: replace before launch
-export const FOUNDER = { name: '', role: 'Founder, Tarpud', linkedin: '' };
+export const FOUNDER = { name: '', role: 'Founder, Taarpud', linkedin: '' };

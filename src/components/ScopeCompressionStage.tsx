@@ -43,11 +43,11 @@ const DESCRIPTION: Record<ScopeMode, string> = {
   before:
     'Default high-risk architecture. 46 EU AI Act obligations apply, drawn as a dense, entangled cluster of nodes joined by many cross-links.',
   after:
-    'Tarpud de-scoped architecture. 40 of the 46 obligations no longer apply. 6 controls remain, drawn as a compact crystalline core.',
+    'Taarpud de-scoped architecture. 40 of the 46 obligations no longer apply. 6 controls remain, drawn as a compact crystalline core.',
 };
 const ANNOUNCE: Record<ScopeMode, string> = {
   before: 'Showing the default high-risk state: 46 obligations.',
-  after: 'Showing the Tarpud de-scoped state: 40 obligations removed, 6 controls remain.',
+  after: 'Showing the Taarpud de-scoped state: 40 obligations removed, 6 controls remain.',
 };
 
 export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeCompressionStageProps) {
@@ -203,7 +203,7 @@ export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeComp
             <span className="ss-short">Before</span>
           </button>
           <button type="button" aria-pressed={mode === 'after'} onClick={pick('after')}>
-            <span className="ss-long">After · Tarpud de-scoped</span>
+            <span className="ss-long">After · Taarpud de-scoped</span>
             <span className="ss-short">After</span>
           </button>
         </div>

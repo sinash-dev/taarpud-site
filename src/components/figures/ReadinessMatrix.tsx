@@ -83,7 +83,7 @@ export function ReadinessMatrix() {
         <span className="stage-label">AI-BOM &amp; {TOTAL}-question readiness matrix</span>
         <div className="seg" role="group" aria-label="Questionnaire state">
           <button type="button" aria-pressed={state === 'before'} onClick={() => setState('before')}>Unanswered spreadsheet</button>
-          <button type="button" aria-pressed={state === 'after'} onClick={() => setState('after')}>Tarpud 5-day evidence pack</button>
+          <button type="button" aria-pressed={state === 'after'} onClick={() => setState('after')}>Taarpud 5-day evidence pack</button>
         </div>
       </div>
 

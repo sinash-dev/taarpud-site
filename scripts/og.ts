@@ -63,7 +63,7 @@ const FONT_FILES = [
 ];
 /** resvg-js (2.6) takes font files by path, so the converted fonts go to a temp folder for the length of a render. */
 function withFonts<T>(fn: (render: (svg: string, width: number) => Buffer) => T): T {
-  const dir = mkdtempSync(join(tmpdir(), 'tarpud-fonts-'));
+  const dir = mkdtempSync(join(tmpdir(), 'taarpud-fonts-'));
   try {
     const fontFiles = FONT_FILES.map((f, i) => {
       const p = join(dir, `${i}.ttf`);
@@ -257,7 +257,7 @@ const CARDS: Card[] = [
     slug: 'legal',
     kicker: 'LEGAL · IMPRESSUM & PRIVACY',
     headline: ['Impressum', '& Privacy'],
-    sub: ['Company details and privacy policy', 'for the Tarpud website.'],
+    sub: ['Company details and privacy policy', 'for the Taarpud website.'],
   },
   {
     slug: 'default',
@@ -281,7 +281,7 @@ function cardSvg(c: Card): string {
   <rect width="1200" height="630" fill="url(#grid)"/>
   <rect x="28.5" y="28.5" width="1143" height="573" fill="none" stroke="${LINE_STRONG}" stroke-width="1"/>
   ${mark(72, 62, 44, INK)}
-  <text x="128" y="94" font-family="${SERIF}" font-size="32" fill="${INK}">Tarpud</text>
+  <text x="128" y="94" font-family="${SERIF}" font-size="32" fill="${INK}">Taarpud</text>
   <text x="72" y="${kickerY}" font-family="${MONO_M}" font-size="19" letter-spacing="3" fill="${COBALT}">${esc(c.kicker)}</text>
   ${c.headline.map((l, i) => `<text x="70" y="${h0 + i * lh}" font-family="${SERIF}" font-size="${size}" letter-spacing="-1" fill="${INK}">${esc(l)}</text>`).join('\n  ')}
   ${c.sub.map((l, i) => `<text x="72" y="${subY + i * 34}" font-family="${SANS}" font-size="23" fill="${INK2}">${esc(l)}</text>`).join('\n  ')}

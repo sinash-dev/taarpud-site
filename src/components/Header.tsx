@@ -35,9 +35,9 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="wrap">
-        <a className="brand" href={url('/')} aria-label="Tarpud, home">
+        <a className="brand" href={url('/')} aria-label="Taarpud, home">
           <BrandMark />
-          <span>Tarpud</span>
+          <span>Taarpud</span>
         </a>
         <nav className="nav" aria-label="Page sections">
           {LINKS.map((l) => (

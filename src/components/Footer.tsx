@@ -16,8 +16,8 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <div className="footer-brand"><BrandMark /><span>Tarpud</span></div>
-            <p className="footer-about">Tarpud — engineering-led AI governance. We cut EU AI Act scope instead of adding paperwork.</p>
+            <div className="footer-brand"><BrandMark /><span>Taarpud</span></div>
+            <p className="footer-about">Taarpud — engineering-led AI governance. We cut EU AI Act scope instead of adding paperwork.</p>
             <p>
               {isPlaceholderEmail(CONTACT_EMAIL) ? <span className="mono">{CONTACT_EMAIL}</span> : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
               {LINKEDIN_URL && <> · <a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn&nbsp;↗</a></>}
@@ -40,8 +40,8 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-legal">
-          <p>Tarpud provides engineering governance analysis, not legal advice. Where a decision needs a lawyer, we say so and work with your counsel.</p>
-          <p suppressHydrationWarning>© {new Date().getFullYear()} Tarpud</p>
+          <p>Taarpud provides engineering governance analysis, not legal advice. Where a decision needs a lawyer, we say so and work with your counsel.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Taarpud</p>
         </div>
       </div>
     </footer>

@@ -59,7 +59,7 @@ export default function App() {
 
   useEffect(() => {
     if (meta) setDocumentMeta(meta);
-    else document.title = 'Page not found · Tarpud';
+    else document.title = 'Page not found · Taarpud';
   }, [meta]);
 
   // a hash link to an element on the same page (e.g. after a back/forward step)

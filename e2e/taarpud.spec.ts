@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs';
 
 const ROUTES = ['', 'deal-unblocker/', 'crash-test/', 'shadow-ai/', 'legal/'];
 const ORIGIN = 'http://localhost:4173';
-const BASE = '/tarpud-site/';
+const BASE = '/taarpud-site/';
 const SHOTS = 'e2e/screenshots';
 const slug = (r: string) => r.replace(/\/$/, '') || 'home';
 

@@ -5,7 +5,7 @@
 import type { RouteMeta } from '../data/routes';
 import { CONTACT_EMAIL, LINKEDIN_URL, PRICES, SITE, isPlaceholderEmail } from '../data/site';
 
-/** Full <title>: "Page · Tarpud". The home page uses its own title as it is. */
+/** Full <title>: "Page · Taarpud". The home page uses its own title as it is. */
 export function pageTitle(r: Pick<RouteMeta, 'path' | 'title'>): string {
   return r.path === '/' ? r.title : `${r.title} · ${SITE.name}`;
 }

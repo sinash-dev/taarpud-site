@@ -1,11 +1,154 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const header = (p: Page) => p.locator('header.site-header');
+const SALES = [
+  { path: 'de-scoping-sprint/', title: 'De-Scoping Sprint' },
+  { path: 'deal-unblocker/', title: 'Deal Unblocker' },
+  { path: 'crash-test/', title: 'Crash Test' },
+  { path: 'shadow-ai/', title: 'Shadow AI' },
+];
+const BASE = '/taarpud-site/';
+const pathOf = (page: Page) => new URL(page.url()).pathname;
 
-test.describe('home', () => {
-  test('stage toggle changes mode and counter', async ({ page }) => {
+test.describe('hub', () => {
+  test('/ is the hub only: one h1, four service links, no sales sections', async ({ page }) => {
     await page.goto('');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#hub, .hub').first()).toBeVisible();
+    const links = page.locator('nav[aria-label="Services"] a');
+    await expect(links).toHaveCount(4);
+    const hrefs = await links.evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+    expect(hrefs).toEqual(SALES.map((s) => BASE + s.path));
+    await expect(page.locator('#sprint, .stage, .case-panel, .bp-nav, .bp-contact')).toHaveCount(0);
+  });
+
+  test('the old global header and footer are gone', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('header.site-header, footer.site-footer')).toHaveCount(0);
+  });
+
+  test('reduced motion: hub links navigate without WebGL', async ({ page }) => {
+    await page.goto('');
+    await page.locator('nav[aria-label="Services"] a', { hasText: 'DEAL UNBLOCKER' }).click();
+    await expect(page).toHaveURL(/deal-unblocker\/$/);
+    await expect(page.locator('h1')).toHaveCount(1);
+  });
+});
+
+test.describe('sales page template', () => {
+  for (const [i, s] of SALES.entries()) {
+    const next = SALES[(i + 1) % SALES.length];
+
+    test(`${s.title}: PageNav Next goes to ${next.title}, Home goes to /`, async ({ page }) => {
+      await page.goto(s.path);
+      const nav = page.locator('header.bp-nav');
+      await expect(nav).toBeVisible();
+      await expect(nav.locator('.bp-nav-next')).toContainText(next.title);
+      await nav.locator('.bp-nav-next').click();
+      await expect(page).toHaveURL(new RegExp(`${next.path}$`));
+      await expect(page.locator('h1')).toHaveCount(1);
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`${s.path}$`));
+      await page.locator('header.bp-nav .bp-nav-home').click();
+      await expect.poll(() => pathOf(page)).toBe(BASE);
+    });
+
+    test(`${s.title}: nav mark goes home, FAQ and cards are accordion rows`, async ({ page }) => {
+      await page.goto(s.path);
+      await page.locator('header.bp-nav .bp-nav-mark').click();
+      await expect.poll(() => pathOf(page)).toBe(BASE);
+      await page.goto(s.path);
+      const rows = page.locator('details.bp-acc-row');
+      const n = await rows.count();
+      expect(n).toBeGreaterThan(2);
+      const closed = page.locator('.bp-faq details.bp-acc-row').first();
+      await closed.locator('summary').scrollIntoViewIfNeeded();
+      await closed.locator('summary').click();
+      await expect(closed).toHaveJSProperty('open', true);
+      await closed.locator('summary').click();
+      await expect(closed).toHaveJSProperty('open', false);
+    });
+
+    test(`${s.title}: opening has the blue background, one h1 and a pricing link`, async ({ page }) => {
+      await page.goto(s.path);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('.bp-opening')).toHaveCSS('background-color', 'rgb(0, 64, 161)');
+      await expect(page.locator('.bp-poster, .bp-open-panel')).toHaveCount(0);
+      const cta = await page.locator('.bp-opening a.bp-btn-solid').getAttribute('href');
+      expect(cta).toMatch(/^(#contact|mailto:|https?:\/\/)/);
+      await page.locator('.bp-opening a.bp-btn-line').click();
+      await expect.poll(async () => page.locator('#pricing').evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight * 0.6 && r.bottom > 0;
+      })).toBe(true);
+    });
+
+    test(`${s.title}: reduced motion shows every step at full strength`, async ({ page }, info) => {
+      test.skip(info.project.name === 'desktop-gl', 'reduced motion only');
+      await page.goto(s.path);
+      const steps = page.locator('.bp-step');
+      const n = await steps.count();
+      expect(n).toBeGreaterThanOrEqual(4);
+      for (let i = 0; i < n; i++) {
+        const st = steps.nth(i);
+        await st.scrollIntoViewIfNeeded();
+        await expect(st).toBeVisible();
+        for (const sel of ['.bp-step-title', '.bp-step-body']) {
+          await expect(st.locator(sel)).toHaveCSS('color', 'rgb(255, 255, 255)');
+          await expect(st.locator(sel)).toHaveCSS('opacity', '1');
+        }
+      }
+    });
+
+    test(`${s.title}: Copy email shows Copied, by mouse and keyboard`, async ({ page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => undefined);
+      await page.goto(s.path);
+      const btn = page.locator('.bp-contact-cta button');
+      await btn.scrollIntoViewIfNeeded();
+      await expect(btn).toHaveText('Copy email');
+      await btn.click();
+      await expect(btn).toHaveText('Copied');
+      await expect(btn).toHaveText('Copy email', { timeout: 4000 });
+      await btn.focus();
+      await page.keyboard.press('Enter');
+      await expect(btn).toHaveText('Copied');
+      await expect(btn).toBeFocused();
+    });
+  }
+
+  test('Legal: Next goes to the Sprint, contact footer is present', async ({ page }) => {
+    await page.goto('legal/');
+    await expect(page.locator('.bp-nav-next')).toContainText('De-Scoping Sprint');
+    await expect(page.locator('footer.bp-contact')).toHaveCount(1);
+    await page.locator('.bp-nav-next').click();
+    await expect(page).toHaveURL(/de-scoping-sprint\/$/);
+  });
+
+  test('footer Legal link, then Copy email on a simple page', async ({ page }) => {
+    await page.goto('de-scoping-sprint/');
+    await page.locator('.bp-contact').getByRole('link', { name: 'Legal' }).click();
+    await expect(page).toHaveURL(/legal\/$/);
+    const btn = page.locator('.bp-contact-cta button');
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
+    await expect(btn).toHaveText('Copied');
+  });
+
+  test('page links navigate client-side (no full reload)', async ({ page }) => {
+    await page.goto('de-scoping-sprint/');
+    await page.evaluate(() => { (window as unknown as { __m: number }).__m = 1; });
+    for (const s of SALES.slice(1)) {
+      await page.locator('.bp-nav-next').click();
+      await expect(page).toHaveURL(new RegExp(`${s.path}$`));
+      expect(await page.evaluate(() => (window as unknown as { __m?: number }).__m), 'full reload happened').toBe(1);
+    }
+  });
+});
+
+test.describe('De-Scoping Sprint figures', () => {
+  test('stage toggle changes mode and counter', async ({ page }) => {
+    await page.goto('de-scoping-sprint/');
     const stage = page.locator('.stage').first();
+    await stage.scrollIntoViewIfNeeded();
     await expect(stage).toHaveAttribute('data-mode', 'before');
     await expect(stage.locator('.ss-count-n')).toHaveText('46');
     await stage.getByRole('button', { name: /After/ }).first().click();
@@ -16,9 +159,17 @@ test.describe('home', () => {
     await expect(stage.locator('.ss-count-n')).toHaveText('46', { timeout: 5000 });
   });
 
-  test('case selector switches the case panel', async ({ page }) => {
-    await page.goto('');
+  test('reduced motion: the scope stage keeps the SVG renderer', async ({ page }) => {
+    await page.goto('de-scoping-sprint/');
+    await page.locator('.stage').first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await expect(page.locator('.stage').first()).toHaveAttribute('data-renderer', 'svg');
+  });
+
+  test('worked-case selector switches the case panel', async ({ page }) => {
+    await page.goto('de-scoping-sprint/');
     const panel = page.locator('.case-panel');
+    await panel.scrollIntoViewIfNeeded();
     await expect(panel.locator('h3')).toContainText(/CV|screening|recruit/i);
     const before = await panel.locator('h3').textContent();
     await page.getByRole('button', { name: 'Life & health insurance' }).click();
@@ -29,115 +180,12 @@ test.describe('home', () => {
     await expect(panel.locator('h3')).toHaveText(before!);
   });
 
-  test('every FAQ item opens and closes', async ({ page }) => {
-    await page.goto('');
-    const items = page.locator('details.faq');
-    const n = await items.count();
-    expect(n).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) {
-      const d = items.nth(i);
-      await d.locator('summary').scrollIntoViewIfNeeded();
-      await d.locator('summary').click();
-      await expect(d).toHaveJSProperty('open', true);
-      await d.locator('summary').click();
-      await expect(d).toHaveJSProperty('open', false);
-    }
-  });
-
-  for (const id of ['example', 'process', 'pricing']) {
-    test(`header anchor #${id} scrolls to its section`, async ({ page }) => {
-      await page.goto('');
-      const menu = header(page).locator('.menu-btn');
-      if (await menu.isVisible()) {
-        await menu.click();
-        await header(page).locator('#site-drawer').getByRole('link', { name: new RegExp(`^${id}$`, 'i') }).click();
-      } else {
-        await header(page).locator('nav').getByRole('link', { name: new RegExp(`^${id}$`, 'i') }).click();
-      }
-      await expect(page).toHaveURL(new RegExp(`#${id}$`));
-      await expect.poll(async () => page.locator(`#${id}`).evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top < window.innerHeight * 0.5 && r.bottom > 0;
-      })).toBe(true);
-    });
-  }
-
-  test('CTA points to #contact, a booking page or mailto', async ({ page }) => {
-    await page.goto('');
-    const href = await header(page).locator('a.btn').first().getAttribute('href');
+  test('pricing section has a price and the free-offer CTA', async ({ page }) => {
+    await page.goto('de-scoping-sprint/');
+    await expect(page.locator('#pricing')).toBeVisible();
+    await expect(page.locator('#pricing')).toContainText('€');
+    const href = await page.locator('#pricing a.bp-btn').first().getAttribute('href');
     expect(href).toMatch(/^(#contact|mailto:|https?:\/\/)/);
-    const hero = await page.locator('#sprint a.btn').first().getAttribute('href');
-    expect(hero).toMatch(/^(#contact|mailto:|https?:\/\/)/);
-  });
-
-  test('one h1 and four service links with correct hrefs', async ({ page }) => {
-    await page.goto('');
-    await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('#hub h1')).toHaveCount(1);
-    const links = page.locator('#hub nav[aria-label="Services"] a');
-    await expect(links).toHaveCount(4);
-    const hrefs = await links.evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
-    expect(hrefs).toEqual(['/taarpud-site/', '/taarpud-site/deal-unblocker/', '/taarpud-site/crash-test/', '/taarpud-site/shadow-ai/']);
-    const raw = await links.first().getAttribute('href');
-    expect(raw).toMatch(/\/taarpud-site\/#sprint$/);
-  });
-
-  test('header is transparent over the hub only at the very top', async ({ page }) => {
-    await page.goto('');
-    await expect(header(page)).toHaveAttribute('data-over-hero', 'true');
-    await page.evaluate(() => window.scrollTo(0, 600));
-    await expect(header(page)).toHaveAttribute('data-over-hero', 'false');
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(header(page)).toHaveAttribute('data-over-hero', 'true');
-  });
-
-  test('reduced motion: hub renders without WebGL and its links work', async ({ page }) => {
-    await page.goto('');
-    await expect(page.locator('#hub')).toBeVisible();
-    await page.locator('#hub nav[aria-label="Services"] a', { hasText: 'DEAL UNBLOCKER' }).click();
-    await expect(page).toHaveURL(/deal-unblocker\/$/);
-  });
-
-  test('reduced motion: the scope stage keeps the SVG renderer', async ({ page }) => {
-    await page.goto('');
-    await page.locator('#example').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(800);
-    await expect(page.locator('#example .stage').first()).toHaveAttribute('data-renderer', 'svg');
-  });
-});
-
-test.describe('navigation', () => {
-  test('mobile menu: opens, Escape closes and returns focus', async ({ page }, info) => {
-    test.skip(info.project.name !== 'mobile', 'drawer only exists on narrow screens');
-    await page.goto('');
-    const btn = header(page).locator('.menu-btn');
-    await expect(btn).toHaveAttribute('aria-expanded', 'false');
-    await btn.click();
-    await expect(btn).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#site-drawer')).toHaveAttribute('data-open', 'true');
-    await page.keyboard.press('Escape');
-    await expect(btn).toHaveAttribute('aria-expanded', 'false');
-    await expect(btn).toBeFocused();
-  });
-
-  test('footer sprint links navigate client-side and update the title', async ({ page }) => {
-    await page.goto('');
-    const t0 = await page.title();
-    await page.evaluate(() => { (window as unknown as { __m: number }).__m = 1; });
-    const targets: [string, RegExp][] = [
-      ['Enterprise Deal Unblocker', /deal-unblocker\/$/],
-      ['Crash-Test', /crash-test\/$/],
-      ['Shadow AI', /shadow-ai\/$/],
-    ];
-    let last = t0;
-    for (const [name, re] of targets) {
-      await page.locator('footer').getByRole('link', { name: new RegExp(name) }).click();
-      await expect(page).toHaveURL(re);
-      await expect(page.locator('h1')).toHaveCount(1);
-      await expect.poll(() => page.title()).not.toBe(last);
-      last = await page.title();
-      expect(await page.evaluate(() => (window as unknown as { __m?: number }).__m), 'full reload happened').toBe(1);
-    }
   });
 });
 

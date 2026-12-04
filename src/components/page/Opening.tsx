@@ -4,23 +4,7 @@ import { ctaHref } from '../../data/site';
 import { scrollToId, useScrollProgress } from '../../lib/scroll';
 import { extProps } from './util';
 
-/** Static stand-in for the page figure (the live figure sits in the Steps). Decorative, so hidden from assistive tech. */
-function Poster({ page }: { page: SprintPage }) {
-  return (
-    <div className="bp-poster" aria-hidden="true">
-      <div className="bp-poster-bar">
-        <span className="bp-poster-dots"><i /><i /><i /></span>
-        <span className="bp-poster-label">{page.example.kicker}</span>
-      </div>
-      <div className="bp-poster-body">
-        <p className="bp-poster-h">{page.example.heading}</p>
-        <div className="bp-poster-lines"><i /><i /><i /><i /></div>
-      </div>
-    </div>
-  );
-}
-
-/** 100svh royal-blue opening: the page's only h1 (two-tone), the lead, two buttons, and the figure panel peeking from the bottom. */
+/** 100svh royal-blue opening: the page's only h1 (two-tone), the lead, two buttons, and a scroll cue. The live figure sits in the Steps. */
 export function Opening({ page }: { page: SprintPage }) {
   const ref = useRef<HTMLElement>(null);
   useScrollProgress(ref, { mode: 'pin' });
@@ -43,9 +27,7 @@ export function Opening({ page }: { page: SprintPage }) {
             </a>
           </div>
         </div>
-        <div className="bp-open-panel">
-          <Poster page={page} />
-        </div>
+        <div className="bp-scroll-cue" aria-hidden="true"><span>Scroll</span><i /></div>
       </div>
     </section>
   );

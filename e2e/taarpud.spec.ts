@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync } from 'node:fs';
 
-const ROUTES = ['', 'deal-unblocker/', 'crash-test/', 'shadow-ai/', 'legal/'];
+const ROUTES = ['', 'de-scoping-sprint/', 'deal-unblocker/', 'crash-test/', 'shadow-ai/', 'legal/'];
 const ORIGIN = 'http://localhost:4173';
 const BASE = '/taarpud-site/';
 const SHOTS = 'e2e/screenshots';
@@ -102,6 +102,20 @@ test.describe('prerendered HTML (no JavaScript)', () => {
       const raw = m![1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
       expect(raw).toBe(h1);
       expect(h1.length).toBeGreaterThan(5);
+    });
+  }
+});
+
+test.describe('axe with motion allowed', () => {
+  for (const route of ROUTES) {
+    test(`no serious axe issues with animations on: ${slug(route)}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(route);
+      await page.waitForLoadState('networkidle');
+      await page.waitForTimeout(1200); // entrance animations settle
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      const bad = axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+      expect(bad.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
   }
 });

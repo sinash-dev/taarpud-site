@@ -38,9 +38,9 @@
 .bp-btn-blue:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; text-decoration: none; }
 
 /* ---------- opening ---------- */
-.bp-opening { position: relative; background: var(--bp-blue); color: #fff; --panel-h: min(60svh, 540px); }
-.bp-open-stage { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: calc(var(--header-h) + 24px) var(--gutter) 56px; }
-.bp-open-copy { margin-block: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bp-opening { position: relative; background: var(--bp-blue); color: #fff; }
+.bp-open-stage { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 100svh; justify-content: center; padding: calc(var(--header-h) + 24px) var(--gutter) 72px; }
+.bp-open-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .bp-eyebrow { margin: 0 0 20px; font: 700 13px/1.4 var(--font-sans); letter-spacing: -0.01em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
 .bp-h1 { margin: 0 0 24px; max-width: 28ch; color: #fff; font: 700 clamp(36px, 4.6vw, 60px)/1.06 var(--font-sans); letter-spacing: -0.04em; text-wrap: balance; }
 .bp-h1 > span { display: block; }
@@ -48,18 +48,10 @@
 .bp-h1-white { color: #fff; }
 .bp-open-lead { margin: 0 0 32px; max-width: 56ch; font: 400 18px/1.5 var(--font-sans); color: rgba(255, 255, 255, 0.82); }
 .bp-open-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.bp-open-panel { width: min(1080px, 100%); height: var(--panel-h); margin-top: 48px; }
-/* the figure poster: a white panel */
-.bp-poster { height: 100%; background: #fff; color: var(--ink); border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.5); overflow: hidden; display: flex; flex-direction: column; text-align: left; }
-.bp-poster-bar { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--line-strong); background: var(--paper2); }
-.bp-poster-dots { display: inline-flex; gap: 6px; }
-.bp-poster-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line-strong); }
-.bp-poster-label { font: 700 13px/1 var(--font-sans); letter-spacing: -0.01em; text-transform: uppercase; color: var(--blue); }
-.bp-poster-body { padding: clamp(18px, 3vw, 36px); }
-.bp-poster-h { margin: 0 0 24px; max-width: 24ch; font: 700 clamp(22px, 3vw, 36px)/1.1 var(--font-sans); letter-spacing: -0.03em; color: var(--ink); }
-.bp-poster-lines { display: grid; gap: 14px; }
-.bp-poster-lines i { display: block; height: 10px; border-radius: 2px; background: var(--line); }
-.bp-poster-lines i:nth-child(1) { width: 92%; } .bp-poster-lines i:nth-child(2) { width: 78%; background: var(--blue-soft); } .bp-poster-lines i:nth-child(3) { width: 85%; } .bp-poster-lines i:nth-child(4) { width: 52%; background: var(--blue-soft); }
+.bp-scroll-cue { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 13px/1 var(--font-sans); color: rgba(255, 255, 255, 0.62); pointer-events: none; }
+.bp-scroll-cue i { display: block; width: 1px; height: 32px; background: rgba(255, 255, 255, 0.62); transform-origin: top; }
+
+@media (prefers-reduced-motion: reduce) { .bp-scroll-cue { display: none; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .bp-rise { animation: bp-rise 600ms var(--ease-out) both; }
@@ -67,16 +59,14 @@
   .bp-open-lead.bp-rise { animation-delay: 80ms; }
   @keyframes bp-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-  /* scrubbed: 200svh of scroll, the stage pinned. The headline fades and lifts, the panel rises to centre and scales up. */
+  .bp-scroll-cue i { animation: bp-cue 1.8s var(--ease-out) infinite; }
+  @keyframes bp-cue { 0% { transform: scaleY(0); opacity: 0; } 40% { opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* scrubbed: 200svh of scroll, the stage pinned. The headline fades and lifts. */
   .bp-opening[data-scrub='on'] { height: 200svh; }
-  .bp-opening[data-scrub='on'] .bp-open-stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; padding-bottom: 150px; }
+  .bp-opening[data-scrub='on'] .bp-open-stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; }
   .bp-opening[data-scrub='on'] .bp-open-copy { opacity: clamp(0, calc(1 - var(--p, 0) * 1.8), 1); transform: translateY(calc(var(--p, 0) * -40px)); will-change: opacity, transform; }
-  .bp-opening[data-scrub='on'] .bp-open-panel {
-    position: absolute; left: 50%; top: calc(100svh - 120px); margin: 0; width: min(1080px, calc(100% - 2 * var(--gutter)));
-    transform-origin: 50% 0;
-    transform: translate(-50%, calc(var(--p, 0) * (120px - 50svh - var(--panel-h) / 2))) scale(calc(0.92 + 0.08 * var(--p, 0)));
-    will-change: transform;
-  }
+  .bp-opening[data-scrub='on'] .bp-scroll-cue { opacity: clamp(0, calc(1 - var(--p, 0) * 4), 1); }
 }
 
 @media (max-width: 719px) {
@@ -85,7 +75,6 @@
   .bp-open-lead { font-size: 16px; line-height: 1.45; margin-bottom: 24px; }
   .bp-open-cta { width: 100%; flex-direction: column; }
   .bp-open-cta .bp-btn { width: 100%; white-space: normal; text-align: center; }
-  .bp-opening[data-scrub='on'] .bp-open-stage { padding-bottom: 136px; }
 }
 
 /* ---------- cards ---------- */

@@ -13,7 +13,7 @@ import './page.css';
 
 /**
  * The sales-page template (docs/blueprint-spec-v2.md): PageNav, Opening, Cards, Steps (+ figure), Extras, Table, Pricing, Faq, ContactFooter.
- * `figure` is the live demo, pinned in the Steps; the Opening shows a static poster. `extras` renders in the Extras section (page-specific blocks).
+ * `figure` is the live demo, pinned in the Steps; the Opening has only the headline and a scroll cue. `extras` renders in the Extras section (page-specific blocks).
  */
 export function SalesPage({ data, figure, extras }: { data: SprintPage; figure: ReactNode; extras?: ReactNode }) {
   return (

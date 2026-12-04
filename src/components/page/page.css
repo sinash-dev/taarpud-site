@@ -1,13 +1,13 @@
-/* Sales-page template (docs/blueprint-spec-v2.md). Everything lives under .bp. Blue #0040a1, hairlines, 2px corners, no shadows.
+/* Sales-page template (docs/blueprint-spec-v2.md). Everything lives under .bp. Blue #1C39BB, hairlines, 2px corners, no shadows.
    Scroll effects read --p (0..1), written by useScrollProgress. Without JS or under reduced motion, every section is static and visible. */
-.bp { --bp-blue: #0040a1; --bp-pad: clamp(72px, 10vw, 128px); color: #fff; background: #fff; }
+.bp { --bp-blue: #1C39BB; --bp-pad: clamp(72px, 10vw, 128px); color: #fff; background: #fff; }
 .bp-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
 .bp-narrow { max-width: 860px; }
 .bp-center { text-align: center; justify-content: center; }
 .bp [data-tone='blue'] :focus-visible, .bp [data-tone='black'] :focus-visible, .bp-nav[data-tone='blue'] :focus-visible, .bp-nav[data-tone='black'] :focus-visible { outline-color: #fff; }
 
 /* ---------- nav ---------- */
-.bp-nav { position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--header-h); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding-inline: var(--gutter); background: #0040a1; color: #fff; border-bottom: 1px solid transparent; transition: color 220ms var(--ease-out), background-color 220ms var(--ease-out); }
+.bp-nav { position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--header-h); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding-inline: var(--gutter); background: #1C39BB; color: #fff; border-bottom: 1px solid transparent; transition: color 220ms var(--ease-out), background-color 220ms var(--ease-out); }
 .bp-nav[data-tone='black'] { background: #000; }
 .bp-nav[data-tone='white'] { background: #fff; color: var(--blue); border-bottom-color: var(--line-strong); }
 .bp-nav-link { color: inherit; font: 700 16px/1 var(--font-sans); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; padding-block: 12px; }
@@ -48,8 +48,8 @@
 .bp-h1-white { color: #fff; }
 .bp-open-lead { margin: 0 0 32px; max-width: 56ch; font: 400 18px/1.5 var(--font-sans); color: rgba(255, 255, 255, 0.82); }
 .bp-open-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.bp-scroll-cue { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 13px/1 var(--font-sans); color: rgba(255, 255, 255, 0.62); pointer-events: none; }
-.bp-scroll-cue i { display: block; width: 1px; height: 32px; background: rgba(255, 255, 255, 0.62); transform-origin: top; }
+.bp-scroll-cue { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 13px/1 var(--font-sans); color: rgba(255, 255, 255, 0.78); pointer-events: none; }
+.bp-scroll-cue i { display: block; width: 1px; height: 32px; background: rgba(255, 255, 255, 0.78); transform-origin: top; }
 
 @media (prefers-reduced-motion: reduce) { .bp-scroll-cue { display: none; } }
 
@@ -101,7 +101,7 @@
 .bp-faq .bp-acc-row summary:hover .bp-acc-title { color: var(--blue); }
 
 /* ---------- steps ---------- */
-.bp-steps { background: linear-gradient(180deg, var(--bp-blue) 0%, #000 100%); color: #fff; padding-block: var(--bp-pad); }
+.bp-steps { background: linear-gradient(180deg, var(--bp-blue) 0%, #12267F 55%, #000 100%); color: #fff; padding-block: var(--bp-pad); }
 .bp-steps-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: var(--space-7); }
 .bp-steps-list { list-style: none; margin: 0; padding: 0; }
 .bp-step { min-height: 64svh; display: flex; flex-direction: column; justify-content: center; margin: 0; }

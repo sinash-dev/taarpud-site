@@ -72,9 +72,9 @@ const FLY_COVER = 0.85; // the target's top face spans this share of the larger 
 const PITCH_TOP = Math.PI / 2 - 0.02; // top-down, short of the pole so lookAt keeps a stable up vector
 const PIVOT = new Vector3(0, 0.6, 0);
 
-const COL_TOP = '#0d3482';
-const COL_Z = '#06183f';
-const COL_X = '#030b22';
+const COL_TOP = '#1a2f94';
+const COL_Z = '#0f1f66';
+const COL_X = '#0a1547';
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);

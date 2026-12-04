@@ -19,7 +19,7 @@ const TICK_MS = 3200;
 const FLY_MS = 750;
 const VEIL_AT_MS = 600; // the last 150 ms of the flight cross-fade to the blue veil
 const VEIL_REDUCED_MS = 200;
-const VEIL_COLOR = '#0040a1';
+const VEIL_COLOR = '#1C39BB';
 const MOBILE_Q = '(max-width: 719px)';
 
 function hasWebGL(): boolean {

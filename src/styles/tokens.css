@@ -3,8 +3,8 @@
    .stage and .figure are white panels on the same palette. */
 :root {
   color-scheme: light;
-  --blue: #0040a1; --blue-hover: #00307a; --blue-soft: rgba(0, 64, 161, 0.06);
-  --hub-top: #0040a1; --hub-bottom: #000000;
+  --blue: #1C39BB; --blue-hover: #12267F; --blue-soft: rgba(28, 57, 187, 0.06);
+  --hub-top: #1C39BB; --hub-bottom: #000000;
   --bg: #ffffff; --paper: #ffffff; --paper2: #f3f7fb;
   --ink: #0a0f1c; --ink2: #1b2333; --muted: #4a5468;
   --line: #e3e7ee; --line-strong: #c5ccd8;
@@ -39,19 +39,19 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms;
   /* white figure panels */
-  --stage-void: #ffffff; --stage-grid: rgba(0, 64, 161, 0.05);
+  --stage-void: #ffffff; --stage-grid: rgba(28, 57, 187, 0.05);
   --stage-h-figure: clamp(300px, 40vw, 480px);
 }
 
 /* figure panels: white, same palette; re-declared so figure CSS can rely on them inside .stage/.figure */
 .stage, .figure {
   color-scheme: light;
-  --blue: #0040a1; --blue-hover: #00307a; --blue-soft: rgba(0, 64, 161, 0.06);
+  --blue: #1C39BB; --blue-hover: #12267F; --blue-soft: rgba(28, 57, 187, 0.06);
   --bg: #ffffff; --paper: #ffffff; --paper2: #f3f7fb;
   --ink: #0a0f1c; --ink2: #1b2333; --muted: #4a5468;
   --line: #e3e7ee; --line-strong: #c5ccd8;
-  --accent: #0040a1; --accent-hover: #00307a; --focus: #0040a1; --on-accent: #ffffff;
-  --accent-soft: rgba(0, 64, 161, 0.06);
+  --accent: #1C39BB; --accent-hover: #12267F; --focus: #1C39BB; --on-accent: #ffffff;
+  --accent-soft: rgba(28, 57, 187, 0.06);
   --rubric: #a3301c; --good: #17695a; --bad: #a63a34;
   --amber: #8a5a00; --amber-fill: #d99a2b;
 }

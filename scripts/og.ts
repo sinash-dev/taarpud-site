@@ -90,7 +90,7 @@ const LINE_STRONG = '#c5ccd8';
 const INK = '#0a0f1c';
 const INK2 = '#1b2333';
 const MUTED = '#4a5468';
-const COBALT = '#0040a1';
+const COBALT = '#1C39BB';
 const EMERALD = '#17695a';
 const TERRA = '#a63a34';
 // The fontsource static files carry the weight in the family name (name ID 1), so the family is what selects the weight.

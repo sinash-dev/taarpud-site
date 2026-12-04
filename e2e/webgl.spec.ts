@@ -37,7 +37,7 @@ test.describe('hub with WebGL', () => {
       await page.locator('nav[aria-label="Services"] a', { hasText: new RegExp(text, 'i') }).first().click();
       await expect(page).toHaveURL(re, { timeout: 10_000 });
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('.bp-opening')).toHaveCSS('background-color', 'rgb(0, 64, 161)');
+      await expect(page.locator('.bp-opening')).toHaveCSS('background-color', 'rgb(28, 57, 187)');
       // the veil is a body-level fixed full-screen blue div; it must fade out and be removed
       await expect.poll(() => page.evaluate(() =>
         Array.from(document.body.children).filter((el) => {

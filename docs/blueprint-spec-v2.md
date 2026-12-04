@@ -46,7 +46,7 @@ All four sales pages render through one data-driven `<SalesPage data={…} figur
    - **Centre:** the mini mark, an inline SVG of the 11×11 voxel map from `logo-hub/layout.ts`, drawn flat at 28px. It shows the frame and T cells as tiny squares, with the current page's anchor cell filled solid. Clicking it goes home.
    - **Right:** "Next title →".
    - **Colour:** follows the section under it. Sections declare `data-tone="blue|black|white"`, and an IntersectionObserver or scroll check sets the nav to white or blue text. Text links are 16px/700.
-2. **`Opening`:** 100svh, `#0040a1` background.
+2. **`Opening`:** 100svh, `#1C39BB` background.
    - The two-tone h1 is centred, 56–72px/700, -0.04em, line-height 1.05, max-width 22ch. Its two lines are spans.
    - Under it: the lead (18px, white at 0.78, max 56ch, centred) and two buttons. The solid white button with blue text is the free offer; the outlined white one is "See pricing ↓".
    - The page figure sits in a white panel peeking about 120px from the bottom edge.
@@ -59,7 +59,7 @@ All four sales pages render through one data-driven `<SalesPage data={…} figur
 4. **`Steps`:** `process.steps` (normalised to the 5 days).
    - **Desktop:** sticky two columns. Left: steps marked "1/5"…"5/5", with the marker as a small label, the title at 32px/700 and the body. Right: the pinned figure (the same component instance as the opening, moved by layout, not cloned). If moving it is awkward, the opening shows a static poster version and the live figure lives here.
    - **Active step:** set by scroll position. It's full white and the others are white at 0.35.
-   - **Background:** the section fades from `#0040a1` to `#000` across its height.
+   - **Background:** the section fades from `#1C39BB` to `#000` across its height.
    - **Mobile:** stacked steps, then the figure, with no pinning.
 5. **`Table`:** deliverables as a hairline table on white, with columns "Deliverable | What it is". Headings are blue. Rows reveal with a 12px fade-up as they enter.
 6. **`Pricing`:** white. A centred two-tone statement (`pricing.heading`).
@@ -86,7 +86,7 @@ All four sales pages render through one data-driven `<SalesPage data={…} figur
 - **Hub → page:**
   - On choosing a destination, the engine animates the camera over 750 ms (easeInOutCubic) to a top-down close-up of that anchor cube.
   - The cube's top face fills the viewport while the other cubes and labels fade out.
-  - The last 150 ms cross-fades to a solid `#0040a1` overlay, then navigation happens.
+  - The last 150 ms cross-fades to a solid `#1C39BB` overlay, then navigation happens.
   - The new page's Opening is the same blue, so the cut is invisible.
   - Under reduced motion, or with no WebGL, use a 200 ms blue overlay fade.
   - **Back from a page to the hub:** with the View Transitions API where supported, a quick fade; the hub then re-assembles as it does on load.

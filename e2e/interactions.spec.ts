@@ -71,7 +71,7 @@ test.describe('sales page template', () => {
     test(`${s.title}: opening has the blue background, one h1 and a pricing link`, async ({ page }) => {
       await page.goto(s.path);
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('.bp-opening')).toHaveCSS('background-color', 'rgb(0, 64, 161)');
+      await expect(page.locator('.bp-opening')).toHaveCSS('background-color', 'rgb(28, 57, 187)');
       await expect(page.locator('.bp-poster, .bp-open-panel')).toHaveCount(0);
       const cta = await page.locator('.bp-opening a.bp-btn-solid').getAttribute('href');
       expect(cta).toMatch(/^(#contact|mailto:|https?:\/\/)/);

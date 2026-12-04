@@ -11,7 +11,7 @@
   padding: calc(var(--header-h, 64px) + 24px) var(--hub-pad) 32px;
   overflow: hidden;
   color: #fff;
-  background: linear-gradient(180deg, var(--hub-top, #0040a1), var(--hub-bottom, #000));
+  background: linear-gradient(180deg, var(--hub-top, #1C39BB) 0%, #12267F 50%, var(--hub-bottom, #000) 100%);
   font-family: var(--font-sans, 'Manrope Variable', system-ui, sans-serif);
 }
 .hub-muted { color: rgba(255, 255, 255, 0.62); }

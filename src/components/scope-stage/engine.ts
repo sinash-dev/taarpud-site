@@ -50,7 +50,7 @@ const CORE_FACES: [number, number, number][] = [
 const PALETTE = {
   bad: '#a63a34',
   amber: '#8a5a00',
-  blue: '#0040a1',
+  blue: '#1C39BB',
   ghost: '#c5ccd8',
   void: '#ffffff',
 };

@@ -23,17 +23,17 @@ The user's standing preferences still apply:
 ## 1. Tokens (replace `src/styles/tokens.css`)
 
 ```
---blue: #0040a1;            /* accent, headings, links (9.4:1 on white) */
---blue-hover: #00307a;
---blue-soft: rgba(0,64,161,.06);
---hub-top: #0040a1; --hub-bottom: #000000;   /* home hero gradient: linear-gradient(180deg, top, bottom) */
+--blue: #1C39BB;            /* accent, headings, links (9.4:1 on white) */
+--blue-hover: #12267F;
+--blue-soft: rgba(28, 57, 187,.06);
+--hub-top: #1C39BB; --hub-bottom: #000000;   /* home hero gradient: linear-gradient(180deg, top, bottom) */
 --bg: #ffffff; --paper: #ffffff; --paper2: #f3f7fb;   /* paper2 = pale blue panels */
 --ink: #0a0f1c; --ink2: #1b2333; --muted: #4a5468;
 --line: #e3e7ee; --line-strong: #c5ccd8;
 --accent: var(--blue); --accent-hover: var(--blue-hover); --focus: var(--blue); --on-accent: #fff;
 keep: --rubric #a3301c, --good #17695a, --bad #a63a34, --amber #8a5a00, --amber-fill #d99a2b
 --radius-label: 2px; --radius-control: 2px; --radius-panel: 2px;
---stage-void: #ffffff; --stage-grid: rgba(0,64,161,.05);
+--stage-void: #ffffff; --stage-grid: rgba(28, 57, 187,.05);
 ```
 
 Shadows mostly go away. Panels use a 1px `--line-strong` hairline, and the `--elev-*` tokens become `none` or near-none. Keep the remaining spacing, motion and size tokens.
@@ -108,7 +108,7 @@ r\c 0 1 2 3 4 5 6 7 8 9 10
 - **Camera:** orthographic, isometric-ish (yaw 45°, pitch about 35°). Fit the cluster to roughly 46% of the viewport height on desktop and 40% of the width on mobile.
 - **Faces:** solid, so hidden edges are occluded.
   - Top faces `#0a2a6e` at 0.9 opacity.
-  - Side faces darker: `#06183f`, and `#030b22` for the shaded side.
+  - Side faces darker: `#0f1f66`, and `#0a1547` for the shaded side.
   - Faces must not glow. They read as glassy navy slabs.
 - **Edges:** `EdgesGeometry` → `LineSegments`, white at 0.85.
 - **Layer lines:** thin horizontal lines on the two visible side faces, every 0.12 units, white at 0.18. Build them as one merged `LineSegments` per cube type, not per line.

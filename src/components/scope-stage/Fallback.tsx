@@ -41,7 +41,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
             <line
               key={k}
               x1={P[l.a].x} y1={P[l.a].y} x2={P[l.b].x} y2={P[l.b].y}
-              stroke="#0040a1"
+              stroke="#1C39BB"
               strokeOpacity={0.16 + 0.2 * ((P[l.a].z + P[l.b].z) / 2 + 2.2) / 4.4}
             />
           ))}
@@ -67,7 +67,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
             const a = C[l.a]!, b = C[l.b]!;
             return (
               <g key={k}>
-                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#0040a1" strokeOpacity={0.55 + 0.4 * ((a.z + b.z) / 2 + 1.5) / 3} />
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#1C39BB" strokeOpacity={0.55 + 0.4 * ((a.z + b.z) / 2 + 1.5) / 3} />
               </g>
             );
           })}
@@ -76,7 +76,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
           const c = C[i]!;
           return (
             <g key={i}>
-              <circle cx={c.x} cy={c.y} r={(n.rAfter * 128 * 0.95 * c.s).toFixed(1)} fill="#0040a1" />
+              <circle cx={c.x} cy={c.y} r={(n.rAfter * 128 * 0.95 * c.s).toFixed(1)} fill="#1C39BB" />
             </g>
           );
         })}

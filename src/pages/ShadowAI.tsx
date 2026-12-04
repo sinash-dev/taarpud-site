@@ -1,9 +1,7 @@
+import { SprintLayout } from '../components/SprintLayout';
+import { ShadowRadar } from '../components/figures/ShadowRadar';
+import { SHADOW } from '../data/shadowAi';
+
 export function ShadowAI() {
-  return (
-    <main id="main">
-      <div className="wrap">
-        <h1>1-Week Shadow AI &amp; LeanIX Register Discovery</h1>
-      </div>
-    </main>
-  );
+  return <SprintLayout page={SHADOW} figure={<ShadowRadar />} />;
 }

@@ -1,9 +1,7 @@
+import { SprintLayout } from '../components/SprintLayout';
+import { ExploitReplay } from '../components/figures/ExploitReplay';
+import { CRASH } from '../data/crashTest';
+
 export function CrashTest() {
-  return (
-    <main id="main">
-      <div className="wrap">
-        <h1>1-Week AI Agent &amp; GenAI Crash-Test</h1>
-      </div>
-    </main>
-  );
+  return <SprintLayout page={CRASH} figure={<ExploitReplay />} />;
 }

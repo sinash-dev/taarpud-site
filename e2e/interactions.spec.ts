@@ -81,25 +81,7 @@ test.describe('home', () => {
   });
 });
 
-test.describe('theme and navigation', () => {
-  test('theme toggle flips and persists across reload', async ({ page }) => {
-    await page.goto('');
-    const html = page.locator('html');
-    const btn = header(page).locator('.theme-toggle');
-    await expect(html).toHaveAttribute('data-theme', 'light');
-    await expect(btn).toHaveAttribute('aria-pressed', 'false');
-    await btn.click();
-    await expect(html).toHaveAttribute('data-theme', 'dark');
-    await expect(btn).toHaveAttribute('aria-pressed', 'true');
-    expect(await page.evaluate(() => localStorage.getItem('tarpud-theme'))).toBe('dark');
-    await page.reload();
-    await expect(html).toHaveAttribute('data-theme', 'dark');
-    await expect(header(page).locator('.theme-toggle')).toHaveAttribute('aria-pressed', 'true');
-    await header(page).locator('.theme-toggle').click();
-    await expect(html).toHaveAttribute('data-theme', 'light');
-    expect(await page.evaluate(() => localStorage.getItem('tarpud-theme'))).toBe('light');
-  });
-
+test.describe('navigation', () => {
   test('mobile menu: opens, Escape closes and returns focus', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile', 'drawer only exists on narrow screens');
     await page.goto('');

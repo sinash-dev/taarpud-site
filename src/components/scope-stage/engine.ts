@@ -4,9 +4,9 @@
  * or (capped at ~30fps) for the slow idle rotation while the canvas is on screen and the tab is visible.
  */
 import {
-  AmbientLight, BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, DynamicDrawUsage, Fog,
-  Group, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, Object3D, PerspectiveCamera, Scene, WebGLRenderer,
+  BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, DynamicDrawUsage, Fog,
+  Group, HemisphereLight, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial,
+  MeshLambertMaterial, Object3D, PerspectiveCamera, Scene, WebGLRenderer,
 } from 'three';
 import { N_AFTER, N_BEFORE, STAGGER, easeOut, getLayout } from './layout';
 
@@ -50,11 +50,12 @@ function readPalette(host: Element | null) {
   const cs = host ? getComputedStyle(host) : null;
   const get = (name: string, fallback: string) => cs?.getPropertyValue(name).trim() || fallback;
   return {
-    bad: new Color(get('--bad', '#e0716b')),
-    amber: new Color(get('--amber', '#d9a441')),
-    good: new Color(get('--good', '#6cc5b0')),
-    accent: new Color(get('--accent', '#8fadf6')),
-    void: new Color(get('--stage-void', '#0b0e12')),
+    bad: new Color(get('--bad', '#a63a34')),
+    amber: new Color(get('--amber-fill', '#d99a2b')),
+    good: new Color(get('--good', '#17695a')),
+    accent: new Color(get('--accent', '#1c39bb')),
+    ink: new Color(get('--ink', '#0f1115')),
+    void: new Color(get('--stage-void', '#fafbfc')),
   };
 }
 
@@ -75,16 +76,15 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   world.rotation.y = 0.5;
   scene.add(world);
 
-  scene.add(new AmbientLight(0xffffff, 1.55));
-  const key = new DirectionalLight(0xfff4e8, 2.6);
+  /* soft daylight for a white panel: sky/ground hemisphere fill plus one gentle key from upper left */
+  scene.add(new HemisphereLight(0xffffff, 0xaeb4c0, 2.1));
+  const key = new DirectionalLight(0xffffff, 1.5);
   key.position.set(-3.5, 5, 6);
-  const rim = new DirectionalLight(0x9db6ff, 0.9);
-  rim.position.set(5, -2.5, -4);
-  scene.add(key, rim);
+  scene.add(key);
 
   /* nodes */
   const nodeGeo = new IcosahedronGeometry(1, 1);
-  const nodeMat = new MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, metalness: 0, flatShading: true });
+  const nodeMat = new MeshLambertMaterial({ color: 0xffffff, flatShading: true });
   const mesh = new InstancedMesh(nodeGeo, nodeMat, N_BEFORE);
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
   mesh.frustumCulled = false;
@@ -175,8 +175,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
         const grow = existed ? 1 : easeOut(Math.min(1, Math.max(0, (g - 0.3) / 0.7)));
         // the b end retracts toward a while the edge is still growing in
         bx = ax + (bx - ax) * grow; by = ay + (by - ay) * grow; bz = az + (bz - az) * grow;
-        alpha = (existed ? 0.4 : 0) + (0.85 - (existed ? 0.4 : 0)) * g;
-        if (!existed) alpha = 0.85 * grow;
+        alpha = (existed ? 0.3 : 0) + (0.5 - (existed ? 0.3 : 0)) * g;
+        if (!existed) alpha = 0.5 * grow;
       } else {
         const aGone = a >= N_AFTER, bGone = b >= N_AFTER;
         let kk: number;
@@ -190,7 +190,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
           ax += (mx - ax) * r; ay += (my - ay) * r; az += (mz - az) * r;
           bx += (mx - bx) * r; by += (my - by) * r; bz += (mz - bz) * r;
         }
-        alpha = 0.4 * (1 - kk);
+        alpha = 0.3 * (1 - kk);
       }
       const o = k * 6;
       linePos[o] = ax; linePos[o + 1] = ay; linePos[o + 2] = az;
@@ -202,6 +202,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
         const ui = u[i];
         if (nd.after) col.copy(nd.beforeKind === 'amber' ? pal.amber : pal.bad).lerp(tmp.copy(pal[nd.afterKind!]), ui);
         else col.copy(nd.beforeKind === 'amber' ? pal.amber : pal.bad);
+        col.lerp(pal.ink, 0.55);
         lineCol[c + e * 4] = col.r; lineCol[c + e * 4 + 1] = col.g; lineCol[c + e * 4 + 2] = col.b; lineCol[c + e * 4 + 3] = alpha;
       }
     }
@@ -220,7 +221,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
       }
     });
     facePosAttr.needsUpdate = true;
-    faceMat.opacity = 0.075 * Math.max(0, (mean - 0.4) / 0.6);
+    faceMat.opacity = 0.06 * Math.max(0, (mean - 0.4) / 0.6);
     faces.visible = faceMat.opacity > 0.001;
 
     // live counter
@@ -251,8 +252,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     portrait = aspect < 1;
     camDist = portrait ? PORTRAIT_RADIUS / (PORTRAIT_FILL * t * aspect) : FIT_RADIUS / t;
     camera.updateProjectionMatrix();
-    (scene.fog as Fog).near = camDist - 2.6;
-    (scene.fog as Fog).far = camDist + 4.2;
+    (scene.fog as Fog).near = camDist - 2.2;
+    (scene.fog as Fog).far = camDist + 7.5;
     placeCamera();
     invalidate();
   }

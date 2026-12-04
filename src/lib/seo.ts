@@ -16,8 +16,6 @@ export const ogImageUrl = (og: string) => `${SITE.url}og/${og}.png`;
 export const LOGO_URL = `${SITE.url}og/logo.png`;
 export const ORG_ID = `${SITE.url}#org`;
 
-export const THEME_COLORS = { light: '#f5f4f0', dark: '#0f1216' } as const;
-
 /** The four sales pages and the price each one quotes (keys of PRICES, never numbers). */
 const SERVICES: Record<string, { name: string; serviceType: string; price: keyof typeof PRICES }> = {
   '/': { name: '1-Week EU AI Act High-Risk De-Scoping Sprint', serviceType: 'EU AI Act de-scoping', price: 'descopeFounding' },

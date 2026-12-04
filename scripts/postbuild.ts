@@ -12,7 +12,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROUTES, type RouteMeta } from '../src/data/routes';
 import { CUSTOM_DOMAIN } from '../src/data/site';
-import { escAttr, headTags, routeUrl, THEME_COLORS } from '../src/lib/seo';
+import { escAttr, headTags, routeUrl } from '../src/lib/seo';
 import { legacyRedirectScript, siteConfig } from '../src/lib/siteConfig';
 import { renderOgImages } from './og';
 
@@ -62,12 +62,10 @@ function page(r: RouteMeta, opts: { noindex?: boolean; title?: string; bare?: bo
     ...headTags(r, { noindex: opts.noindex, title, bare: opts.bare }),
     ...preloadsFor(r.path),
   ].filter(Boolean).join('\n    ');
-  const themeColors = `<meta name="theme-color" content="${THEME_COLORS.light}" media="(prefers-color-scheme: light)" />\n    <meta name="theme-color" content="${THEME_COLORS.dark}" media="(prefers-color-scheme: dark)" />`;
   const fullTitle = title ?? (r.path === '/' ? r.title : `${r.title} · Tarpud`);
   const out = template
     .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(fullTitle)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escAttr(r.description)}" />`)
-    .replace(/<meta name="theme-color" content="[^"]*" \/>/, themeColors)
     .replace('  </head>', () => `  ${head}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${render(r.path)}</div>`);
   if (!out.includes('<div id="root"><')) throw new Error(`prerender of ${r.path} produced no HTML`);

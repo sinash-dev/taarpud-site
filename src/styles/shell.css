@@ -1,5 +1,5 @@
 /* ---------- header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.2) blur(8px); }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; gap: var(--space-5); height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 22px/1 var(--font-serif); letter-spacing: -0.02em; }
 .brand:hover { color: var(--ink); text-decoration: none; }
@@ -9,12 +9,12 @@
 .nav-link:hover { color: var(--ink); border-bottom-color: var(--ink); text-decoration: none; }
 .header-actions { display: flex; align-items: center; gap: var(--space-3); }
 .header-actions .btn { min-height: 40px; padding: 0 var(--space-4); }
-.theme-toggle, .menu-btn {
+.menu-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-control);
   background: transparent; color: var(--ink);
 }
-.theme-toggle:hover, .menu-btn:hover { background: var(--paper2); border-color: var(--line-strong); }
-.theme-toggle svg, .menu-btn svg { width: 20px; height: 20px; }
+.menu-btn:hover { background: var(--paper2); border-color: var(--line-strong); }
+.menu-btn svg { width: 20px; height: 20px; }
 .menu-btn { display: none; }
 .drawer { display: none; }
 @media (max-width: 899px) {
@@ -29,7 +29,7 @@
 }
 
 /* ---------- footer ---------- */
-.site-footer { border-top: 1px solid var(--line); background: var(--paper); margin-top: var(--section-gap); padding-top: var(--space-8); font-size: var(--fs-copy); }
+.site-footer { border-top: 1px solid var(--line); background: var(--paper2); margin-top: var(--section-gap); padding-top: var(--space-8); font-size: var(--fs-copy); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: clamp(32px, 5vw, 72px); padding-bottom: var(--space-8); }
 .footer-grid h2 { font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--space-4); }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; }

@@ -1,9 +1,8 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync } from 'node:fs';
 
 const ROUTES = ['', 'deal-unblocker/', 'crash-test/', 'shadow-ai/', 'legal/'];
-const THEMES = ['light', 'dark'] as const;
 const ORIGIN = 'http://localhost:4173';
 const BASE = '/tarpud-site/';
 const SHOTS = 'e2e/screenshots';
@@ -12,13 +11,9 @@ const slug = (r: string) => r.replace(/\/$/, '') || 'home';
 // internal links already verified in this worker (dedupe across the run)
 const checked = new Set<string>();
 
-async function setTheme(page: Page, theme: string) {
-  await page.addInitScript((t) => { try { localStorage.setItem('tarpud-theme', t); } catch { /* ignore */ } }, theme);
-}
-
 for (const route of ROUTES) {
-  for (const theme of THEMES) {
-    test(`${slug(route)} / ${theme}`, async ({ page, request }, info) => {
+  {
+    test(`${slug(route)}`, async ({ page, request }, info) => {
       const project = info.project.name;
       const errors: string[] = [];
       const origins = new Set<string>();
@@ -27,14 +22,12 @@ for (const route of ROUTES) {
       page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
       page.on('request', (r) => { if (/^https?:/.test(r.url())) origins.add(new URL(r.url()).origin); });
 
-      await setTheme(page, theme);
       await page.goto(route);
       await page.waitForLoadState('networkidle');
 
       // structure
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('main#main')).toHaveCount(1);
-      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
       // no horizontal overflow, top and bottom
       const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -79,14 +72,14 @@ for (const route of ROUTES) {
       // screenshots
       mkdirSync(SHOTS, { recursive: true });
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.screenshot({ path: `${SHOTS}/${project}-${slug(route)}-${theme}.png`, fullPage: true });
+      await page.screenshot({ path: `${SHOTS}/${project}-${slug(route)}.png`, fullPage: true });
       if (project === 'mobile') {
         const sections = page.locator('main section, main > header');
         const n = await sections.count();
         for (let i = 0; i < n; i++) {
           const s = sections.nth(i);
           await s.scrollIntoViewIfNeeded();
-          await s.screenshot({ path: `${SHOTS}/${project}-${slug(route)}-${theme}-s${i}.png` });
+          await s.screenshot({ path: `${SHOTS}/${project}-${slug(route)}-s${i}.png` });
         }
       }
 

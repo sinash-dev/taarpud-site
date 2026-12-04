@@ -9,12 +9,12 @@
    .measure         constrains to 58ch;  .lead  larger intro paragraph
    Buttons
    .btn             primary button/link (accent fill); .btn-ghost hairline variant; .btn-lg larger
-   Dark island ("stage"), dark in both themes
-   .stage           obsidian panel with grid pattern; children:
+   Light panel ("stage"), same palette as the page
+   .stage           light panel with a faint grid and hairline border; children:
    .stage-bar       header strip: <span class="stage-label">…</span> + control slot (put .seg inside)
    .stage-label     mono label in the bar
    .stage-body      padded content area;  .stage-caption  mono caption under the body
-   .figure          dark palette only (no panel chrome), for SVG/3D figures
+   .figure          light palette, no panel chrome, for SVG/3D figures
    Controls
    .seg             segmented toggle group of <button aria-pressed="true|false">
    Type
@@ -29,7 +29,7 @@
    Misc
    .callout         left-ruled note;  .callout-bad / .callout-good colour the rule
    .tag             small mono label; .tag-bad .tag-good .tag-accent
-   Shell (shell.css): .site-header .brand .nav .nav-link .header-actions .theme-toggle .menu-btn .drawer .site-footer
+   Shell (shell.css): .site-header .brand .nav .nav-link .header-actions .menu-btn .drawer .site-footer
    ========================================================================== */
 
 /* ---------- buttons ---------- */
@@ -42,7 +42,7 @@
 }
 .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
 .btn:active { transform: translateY(1px); }
-.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--line-strong); }
 .btn-ghost:hover { background: var(--paper2); border-color: var(--ink); color: var(--ink); }
 .btn-lg { min-height: 52px; padding: 0 var(--space-6); font-size: 16px; }
 
@@ -50,11 +50,11 @@
 .mono { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: -0.01em; }
 .cite {
   font-family: var(--font-mono); font-size: 0.86em; letter-spacing: -0.01em; white-space: nowrap;
-  padding: 0.05em 0.35em; border-radius: var(--radius-label); background: var(--paper2); color: var(--ink2);
+  padding: 0.05em 0.4em; border: 1px solid var(--line); border-radius: var(--radius-label); background: var(--paper2); color: var(--ink);
 }
 .tag {
   display: inline-block; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius-label);
-  font: 500 var(--fs-meta)/1.5 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2);
+  font: 500 var(--fs-meta)/1.5 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2); background: var(--paper);
 }
 .tag-bad { color: var(--bad); border-color: var(--bad); }
 .tag-good { color: var(--good); border-color: var(--good); }
@@ -104,6 +104,7 @@ details.faq > summary::-webkit-details-marker { display: none; }
 details.faq > summary::after { content: '+'; flex: none; font: 400 24px/1 var(--font-mono); color: var(--rubric); transition: transform var(--dur-2) var(--ease-out); }
 details.faq[open] > summary::after { content: '\2212'; }
 details.faq > summary:hover { color: var(--accent); }
+details.faq > p { color: var(--ink2); }
 details.faq > :not(summary) { max-width: var(--measure); }
 details.faq[open] > :not(summary) { animation: faq-in var(--dur-3) var(--ease-out); }
 details.faq > :last-child { margin-bottom: var(--space-5); }
@@ -115,7 +116,7 @@ details.faq > :last-child { margin-bottom: var(--space-5); }
 .callout-bad { border-left-color: var(--bad); }
 .callout-good { border-left-color: var(--good); }
 
-/* ---------- stage: dark obsidian island ---------- */
+/* ---------- stage: light figure panel ---------- */
 .stage {
   position: relative; color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
   background-color: var(--stage-void); box-shadow: var(--elev-stage); overflow: hidden;
@@ -126,23 +127,22 @@ details.faq > :last-child { margin-bottom: var(--space-5); }
 }
 .stage-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
-  padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); background: rgba(11, 14, 18, 0.88);
+  padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); background: var(--paper);
 }
 .stage-label { font: 500 var(--fs-meta)/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .stage-body { padding: var(--space-5); }
-.stage-caption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); font: 400 var(--fs-meta)/1.5 var(--font-mono); color: var(--muted); background: rgba(11, 14, 18, 0.88); }
+.stage-caption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); font: 400 var(--fs-meta)/1.5 var(--font-mono); color: var(--muted); background: var(--paper); }
 .figure { background: transparent; color: var(--ink); }
 
 /* ---------- segmented control ---------- */
-.seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--paper2); }
+.seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--paper); }
 .seg > button {
   min-height: 36px; padding: 0 var(--space-4); border: 0; border-radius: calc(var(--radius-control) - 2px); background: transparent;
-  color: var(--muted); font: 600 var(--fs-label)/1 var(--font-sans); transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+  color: var(--ink2); font: 600 var(--fs-label)/1 var(--font-sans); transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
-.seg > button:hover { color: var(--ink); }
+.seg > button:hover:not([aria-pressed='true']) { color: var(--ink); background: var(--paper2); }
 .seg > button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
 .seg > button:focus-visible { outline-offset: 1px; }
-.stage .seg { background: rgba(255, 255, 255, 0.04); }
 @media (max-width: 479px) { .seg > button { padding: 0 var(--space-3); } }
 
 @media print {

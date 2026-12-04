@@ -110,10 +110,7 @@ export function Legal() {
             <ul className="legal-list">
               <li>No cookies and no analytics or tracking tools.</li>
               <li>No third-party embeds. Fonts are self-hosted; your browser makes no request to Google Fonts or any font service.</li>
-              <li>
-                Your light or dark theme choice is stored only in your browser&rsquo;s localStorage. It never leaves your
-                device and is never sent to us.
-              </li>
+              <li>Nothing is stored in your browser: no cookies and no localStorage.</li>
             </ul>
 
             <h3>Contacting us by e-mail</h3>

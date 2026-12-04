@@ -1,29 +1,17 @@
-/* Design tokens. Light is the default; dark only when data-theme="dark" (no prefers-color-scheme auto-switch).
-   .stage and .figure are dark islands in BOTH themes. */
-:root,
-:root[data-theme='light'] {
+/* Design tokens. One light palette: crisp white editorial. No dark theme, no colour-scheme media rules.
+   .stage and .figure are light panels on the same palette. */
+:root {
   color-scheme: light;
-  --bg: #f5f4f0; --paper: #ffffff; --paper2: #eeede8;
-  --ink: #16181d; --ink2: #343841; --muted: #565b65;
-  --line: rgba(22, 24, 29, 0.14); --line-strong: #8a8d94;
-  --accent: #1c39bb; --focus: #1c39bb; --rubric: #a3301c; --good: #1b7563; --bad: #b3423b;
-  --accent-soft: rgba(28, 57, 187, 0.08); --accent-hover: #152d94;
+  --bg: #ffffff; --paper: #ffffff; --paper2: #f5f6f7;
+  --ink: #0f1115; --ink2: #23272e; --muted: #4b515b;
+  --line: #e3e5e8; --line-strong: #c9cdd3;
+  --accent: #1c39bb; --focus: #1c39bb; --rubric: #a3301c; --good: #17695a; --bad: #a63a34;
+  --amber: #8a5a00; --amber-fill: #d99a2b;
+  --accent-soft: rgba(28, 57, 187, 0.07); --accent-hover: #142a8c;
   --on-accent: #ffffff;
-  --header-bg: rgba(255, 255, 255, 0.94);
-  --elev-stage: 0 24px 56px -28px rgba(22, 24, 29, 0.45);
-  --elev-pop: 0 2px 6px rgba(22, 24, 29, 0.08), 0 18px 40px -16px rgba(22, 24, 29, 0.35);
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0f1216; --paper: #171b21; --paper2: #1f242c;
-  --ink: #eceef1; --ink2: #c8ccd3; --muted: #a3a9b4;
-  --line: rgba(255, 255, 255, 0.13); --line-strong: #6a717d;
-  --accent: #8fadf6; --focus: #8fadf6; --rubric: #f0937f; --good: #6cc5b0; --bad: #e0716b;
-  --accent-soft: rgba(143, 173, 246, 0.12); --accent-hover: #b0c5f9;
-  --on-accent: #0f1216;
-  --header-bg: rgba(23, 27, 33, 0.94);
-  --elev-stage: 0 24px 56px -28px rgba(0, 0, 0, 0.85);
-  --elev-pop: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 44px -16px rgba(0, 0, 0, 0.85);
+  --header-bg: #ffffff;
+  --elev-stage: 0 1px 2px rgba(15, 17, 21, 0.04), 0 12px 28px -18px rgba(15, 17, 21, 0.16);
+  --elev-pop: 0 2px 6px rgba(15, 17, 21, 0.06), 0 18px 40px -16px rgba(15, 17, 21, 0.22);
 }
 
 :root {
@@ -47,17 +35,18 @@
   /* motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms;
-  /* dark-island depth neutrals */
-  --stage-void: #0b0e12; --stage-grid: rgba(143, 173, 246, 0.1);
+  /* light figure panels */
+  --stage-void: #fafbfc; --stage-grid: rgba(15, 17, 21, 0.045);
   --stage-h-figure: clamp(300px, 40vw, 480px);
 }
 
-/* dark islands: keep the dark palette in both themes */
+/* figure panels: light, same palette; re-declared so figure CSS can rely on them inside .stage/.figure */
 .stage, .figure {
-  color-scheme: dark;
-  --bg: #0f1216; --paper: #171b21; --paper2: #1f242c;
-  --ink: #eceef1; --ink2: #c8ccd3; --muted: #a3a9b4;
-  --line: rgba(255, 255, 255, 0.13); --line-strong: #6a717d;
-  --accent: #8fadf6; --focus: #8fadf6; --rubric: #f0937f; --good: #6cc5b0; --bad: #e0716b;
-  --accent-soft: rgba(143, 173, 246, 0.12); --accent-hover: #b0c5f9; --on-accent: #0f1216;
+  color-scheme: light;
+  --bg: #fafbfc; --paper: #ffffff; --paper2: #f1f3f5;
+  --ink: #0f1115; --ink2: #23272e; --muted: #4b515b;
+  --line: #e3e5e8; --line-strong: #c9cdd3;
+  --accent: #1c39bb; --focus: #1c39bb; --rubric: #a3301c; --good: #17695a; --bad: #a63a34;
+  --amber: #8a5a00; --amber-fill: #d99a2b;
+  --accent-soft: rgba(28, 57, 187, 0.07); --accent-hover: #142a8c; --on-accent: #ffffff;
 }

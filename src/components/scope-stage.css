@@ -1,9 +1,7 @@
-/* Obligation Compression Engine: stage figure. Uses tokens only; .stage stays dark in both themes. */
-.ss { --amber: #d9a441; }
+/* Obligation Compression Engine: stage figure. Uses tokens only; the .stage is a light panel (light-only site). */
 .ss .stage-body.ss-body { padding: 0; }
 .ss-box {
   position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 440px; overflow: hidden;
-  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(143, 173, 246, 0.05), transparent 70%);
 }
 @media (max-width: 700px) { .ss-box { aspect-ratio: 4 / 5; min-height: 360px; } }
 
@@ -45,7 +43,7 @@
 .ss-legend li { display: flex; align-items: center; gap: 8px; }
 .ss-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .ss-dot-bad { background: var(--bad); }
-.ss-dot-amber { background: var(--amber); }
+.ss-dot-amber { background: var(--amber-fill); }
 .ss-dot-good { background: var(--good); }
 .ss-dot-accent { background: var(--accent); }
 .ss-dot-pair { margin-left: -4px; }

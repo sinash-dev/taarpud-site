@@ -19,24 +19,32 @@ const lum = (hex: string) => {
 };
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const themes = {
-  light: block(":root,\n:root[data-theme='light']"),
-  dark: block(":root[data-theme='dark']"),
-};
+const root = block(':root');
 const stage = block('.stage, .figure');
-const INKS = ['ink', 'ink2', 'muted', 'accent', 'rubric', 'good', 'bad'];
+const stageVoid = css.match(/--stage-void:\s*(#[0-9a-f]{6})/i)![1];
+const TEXT = ['ink', 'ink2', 'muted', 'accent', 'rubric', 'good', 'bad', 'amber'];
 const SURFACES = ['bg', 'paper', 'paper2'];
 
-describe('WCAG AA contrast', () => {
-  for (const [name, t] of Object.entries(themes)) {
-    for (const ink of INKS) for (const s of SURFACES) {
-      it(`${name}: ${ink} on ${s} >= 4.5`, () => expect(ratio(t[ink], t[s])).toBeGreaterThanOrEqual(4.5));
+describe('light palette: WCAG contrast', () => {
+  it('page background is pure white', () => {
+    expect(root.bg).toBe('#ffffff');
+    expect(root.paper).toBe('#ffffff');
+  });
+  it('has no dark theme or colour-scheme media rules', () => {
+    expect(css).not.toMatch(/data-theme/);
+    expect(css).not.toMatch(/prefers-color-scheme/);
+  });
+  for (const ink of TEXT) {
+    for (const s of SURFACES) {
+      it(`${ink} on ${s} >= 4.5`, () => expect(ratio(root[ink], root[s])).toBeGreaterThanOrEqual(4.5));
     }
-    it(`${name}: button text on accent >= 4.5`, () => expect(ratio(t['on-accent'], t.accent)).toBeGreaterThanOrEqual(4.5));
-    it(`${name}: button text on accent-hover >= 4.5`, () => expect(ratio(t['on-accent'], t['accent-hover'])).toBeGreaterThanOrEqual(4.5));
+    it(`stage: ${ink} on stage-void >= 4.5`, () => expect(ratio(stage[ink], stageVoid)).toBeGreaterThanOrEqual(4.5));
   }
-  const void_ = css.match(/--stage-void:\s*(#[0-9a-f]{6})/i)![1];
-  for (const ink of ['ink', 'ink2', 'muted', 'accent', 'good', 'bad', 'rubric']) {
-    it(`stage: ${ink} on stage-void >= 4.5`, () => expect(ratio(stage[ink], void_)).toBeGreaterThanOrEqual(4.5));
+  for (const ink of ['ink', 'ink2', 'muted']) {
+    it(`${ink} on white >= 7`, () => expect(ratio(root[ink], '#ffffff')).toBeGreaterThanOrEqual(7));
+    it(`stage: ${ink} on stage-void >= 7`, () => expect(ratio(stage[ink], stageVoid)).toBeGreaterThanOrEqual(7));
   }
+  it('ink2 on white >= 12', () => expect(ratio(root.ink2, '#ffffff')).toBeGreaterThanOrEqual(12));
+  it('button text on accent >= 4.5', () => expect(ratio(root['on-accent'], root.accent)).toBeGreaterThanOrEqual(4.5));
+  it('button text on accent-hover >= 4.5', () => expect(ratio(root['on-accent'], root['accent-hover'])).toBeGreaterThanOrEqual(4.5));
 });

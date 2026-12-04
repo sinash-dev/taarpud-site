@@ -170,18 +170,6 @@ export const PRICING = {
     'This is engineering governance analysis, not legal advice. We work alongside your counsel and flag where they must decide.',
 };
 
-export const FOUNDER_BLOCK = {
-  kicker: 'Who builds this',
-  title: 'An engineer does the work.',
-  facts: [
-    'PhD in AI.',
-    '15+ years in enterprise AI across telecom, automotive and healthcare.',
-    'Leads EU AI Act governance work for GenAI and agentic AI systems.',
-    'Creator of the open-source AI Risk Explorer.',
-  ],
-  linkLabel: 'AI Risk Explorer',
-};
-
 export const FAQ = {
   kicker: 'FAQ',
   title: 'Questions we hear first.',

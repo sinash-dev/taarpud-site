@@ -13,7 +13,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
   const G = nodes.map((n) => project([n.before[0] + n.drift[0] * 0.7, n.before[1] + n.drift[1] * 0.7, n.before[2] + n.drift[2] * 0.7], 135));
 
   const order = nodes.map((_, i) => i).sort((a, b) => P[a].z - P[b].z);
-  const fill = (i: number) => (nodes[i].beforeKind === 'amber' ? 'var(--amber, #d9a441)' : 'var(--bad)');
+  const fill = (i: number) => (nodes[i].beforeKind === 'amber' ? 'var(--amber-fill)' : 'var(--bad)');
   const rad = (i: number, p: { s: number }) => nodes[i].r * 135 * 0.72 * p.s;
 
   // bounding box of the Before cluster (node discs included), so CSS can scale it to fill a portrait stage
@@ -41,8 +41,8 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
             <line
               key={k}
               x1={P[l.a].x} y1={P[l.a].y} x2={P[l.b].x} y2={P[l.b].y}
-              stroke={fill(l.a)}
-              strokeOpacity={0.14 + 0.14 * ((P[l.a].z + P[l.b].z) / 2 + 2.2) / 4.4}
+              stroke="var(--ink)"
+              strokeOpacity={0.12 + 0.14 * ((P[l.a].z + P[l.b].z) / 2 + 2.2) / 4.4}
             />
           ))}
         </g>
@@ -57,7 +57,7 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
         <g className="ss-ghosts">
         {nodes.map((n, i) => i >= N_AFTER && (
           <g key={i}>
-            <circle cx={G[i].x} cy={G[i].y} r={(rad(i, G[i]) * 0.8).toFixed(1)} fill="none" stroke="var(--muted)" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="2 3" />
+            <circle cx={G[i].x} cy={G[i].y} r={(rad(i, G[i]) * 0.8).toFixed(1)} fill="none" stroke="var(--muted)" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="2 3" />
           </g>
         ))}
         </g>

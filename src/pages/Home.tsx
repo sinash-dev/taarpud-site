@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { ScopeCompressionStage, NODES_AFTER, NODES_BEFORE, type ScopeMode } from '../components/ScopeCompressionStage';
 import {
-  CASES, CONTACT, DELIVERABLES, FAQ, FOUNDER_BLOCK, HERO, PRICING, PROBLEM, PROCESS, STAGE,
+  CASES, CONTACT, DELIVERABLES, FAQ, HERO, PRICING, PROBLEM, PROCESS, STAGE,
   type CaseId, type CaseSide,
 } from '../data/home';
 import {
-  BOOKING_URL, CONTACT_EMAIL, FOUNDER, OBSERVATORY_URL, PRICES, ctaHref, fmtEur, isPlaceholderEmail, observatoryLink,
+  BOOKING_URL, CONTACT_EMAIL, OBSERVATORY_URL, PRICES, ctaHref, fmtEur, isPlaceholderEmail, observatoryLink,
 } from '../data/site';
 import './home.css';
 
@@ -208,41 +208,11 @@ export function Home() {
         </div>
       </section>
 
-      {/* 06 founder */}
-      <section className="section" aria-labelledby="founder-h">
-        <div className="wrap split founder">
-          <div>
-            <Kicker n="06">{FOUNDER_BLOCK.kicker}</Kicker>
-            <h2 id="founder-h">{FOUNDER_BLOCK.title}</h2>
-          </div>
-          <div>
-            {FOUNDER.name && (
-              <p className="founder-name">
-                <strong>{FOUNDER.name}</strong>
-                <span className="mono"> {FOUNDER.role}</span>
-                {FOUNDER.linkedin && (
-                  <> <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">{'\u2197'}</span></a></>
-                )}
-              </p>
-            )}
-            <ul className="facts">
-              {FOUNDER_BLOCK.facts.map((f) => <li key={f}>{f}</li>)}
-            </ul>
-            <p>
-              <a href={OBSERVATORY_URL} target="_blank" rel="noopener noreferrer">
-                {FOUNDER_BLOCK.linkLabel} <span aria-hidden="true">{'\u2197'}</span>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 07 faq */}
+      {/* 06 faq */}
       <section className="section" aria-labelledby="faq-h">
         <div className="wrap split faq-wrap">
           <div>
-            <Kicker n="07">{FAQ.kicker}</Kicker>
+            <Kicker n="06">{FAQ.kicker}</Kicker>
             <h2 id="faq-h">{FAQ.title}</h2>
           </div>
           <div>

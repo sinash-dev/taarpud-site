@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Questionnaire (R-02, R-06): one question per screen on /classify/ and in the register.
+   Tokens only, logical properties only. Breakpoints 860 and 1200 px; the page layout below 960 px is the one
+   the wizard always had (summary after the question), so no extra breakpoint is added.
+   ========================================================================== */
+.q { --q-bg: var(--bg); gap: var(--space-5); margin-block-start: var(--space-4); }
+.q--inline { --q-bg: var(--paper); grid-template-columns: minmax(0, 1fr); margin-block-start: 0; gap: var(--space-4); }
+.q .wiz-main { min-width: 0; }
+.q .wiz-progress { block-size: 4px; }
+.q .q-count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-block-start: var(--space-2); }
+.q .q-count { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); }
+
+/* the question: compact serif heading, so long legal wording still fits (the words are unchanged) */
+.q .wiz-step { margin-block-start: var(--space-2); }
+.q .wiz-step legend { margin-block-end: var(--space-1); }
+.q .wiz-q { font-size: var(--fs-h3); line-height: 1.35; max-inline-size: 62ch; overflow-wrap: break-word; }
+.q .wiz-step > p { margin: var(--space-1) 0 0; max-inline-size: 62ch; }
+.q .q-help { margin-block-start: var(--space-2); }
+
+/* answers as ruled rows, two columns when there is room; every row is a 44 px target */
+.q .opts { gap: 0 var(--space-5); margin-block-start: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); border-block-end: 1px solid var(--line); }
+.q .opt { font-size: var(--fs-copy); line-height: var(--lh-copy); border: 0; border-block-start: 1px solid var(--line); border-radius: 0; background: transparent; padding: var(--space-2) var(--space-2); min-block-size: 44px; align-items: center; gap: var(--space-3); grid-template-columns: 24px minmax(0, 1fr); overflow-wrap: break-word; }
+.q .opt:hover { background: var(--wash-1); border-block-start-color: var(--line); }
+.q .opt.on { background: var(--wash-2); border-block-start-color: var(--line); }
+.q .opt input { inline-size: 20px; block-size: 20px; margin: 0; }
+.q .opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+.q .sub { margin-block-start: var(--space-3); padding-block-start: var(--space-2); }
+.q .wiz-hint { margin-block-start: var(--space-2); }
+
+/* Back and Next stay on screen: the bar sticks to the bottom edge while the question is taller than the window */
+.q .q-nav { position: sticky; inset-block-end: 0; z-index: 1; margin-block-start: var(--space-3); padding-block: var(--space-3); background: var(--q-bg); border-block-start: 1px solid var(--line); gap: var(--space-3); }
+.q .q-nav .btn { min-block-size: 44px; }
+
+/* the answer summary */
+.q .wiz-side li button { min-block-size: 32px; }
+.q--inline .wiz-side { position: static; }
+.q--inline .wiz-side ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+
+@media (max-width: 859px) {
+  .q .opts { grid-template-columns: minmax(0, 1fr); }
+  .q .q-nav .btn { flex: 1 1 0; justify-content: center; }
+}
+@media print {
+  .q .q-nav, .q .wiz-progress, .q .q-count { display: none; }
+}

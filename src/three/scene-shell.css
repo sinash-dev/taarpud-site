@@ -1,0 +1,24 @@
+.scene-pause {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  z-index: 40;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.scene-pause:hover { border-color: var(--ink); }
+.scene-pause[aria-pressed='true'] { background: var(--paper2); }
+.scene-pause:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media print { .scene-pause { display: none; } }

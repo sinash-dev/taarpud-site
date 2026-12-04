@@ -1,0 +1,53 @@
+
+.print-only { display: none; }
+@media print { .header, .footer, .no-print { display: none !important; } }
+
+@media (max-width: 960px) {
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .figure { padding: 14px; }
+  .figure div[style*="grid-template-columns"]:not([style*="repeat"]) { grid-template-columns: minmax(0, 1fr) !important; }
+  .figure div[style*="repeat(6"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .req { grid-template-columns: minmax(0, 1fr); }
+  .req-ref { text-align: start; }
+  .grid4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* print: the light palette whatever the theme, and every collapsed panel open */
+@media print {
+  :root, :root[data-theme] {
+    --bg: #ffffff; --paper: #ffffff; --paper2: #f3f2ee; --ink: #16181d; --ink2: #343841; --text: #16181d; --muted: #565b65; --dim: #676c76;
+    --line: rgba(22,24,29,.2); --line2: rgba(22,24,29,.35); --line-strong: #8a8d94; --accent: #1c39bb; --rubric: #a3301c; --on-accent: #ffffff;
+  }
+  details::details-content { content-visibility: visible; display: block; }
+}
+
+/* wide tables fit the page on paper: their minimum widths belong to the sideways-scroll regions on screen */
+@media print {
+  main .g-glance, main .xw-wrap { overflow: visible; }
+  main .g-glance table { min-inline-size: 0; }
+  main .xw-wrap .xw { --xw-first: 17%; min-inline-size: 0; font-size: 7.5pt; }
+  main .xw-wrap .xw :is(th, td) { padding-inline: var(--space-1); overflow-wrap: anywhere; }
+  main .xw-wrap .xw thead th { font-size: 6.5pt; line-height: 1.25; }
+}
+
+/* nothing moves under reduced motion (the global rule in the header partial shortens durations; these are the loops) */
+@media (prefers-reduced-motion: reduce) {
+  .skel, .viz-skeleton, .scene-loading, .flash { animation: none; }
+}
+
+/* A-11: Windows high contrast. On and off differ by more than colour; right and wrong answers carry a mark */
+@media (forced-colors: active) {
+  .chip-btn, .pyr-tabs button, .tabs button, .toggle, .opt, .btn, .tk-chip, .ws-dots button { forced-color-adjust: none; background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  .chip-btn.on, .pyr-tabs button.on, .tabs button.on, .toggle.on, .opt.on, .ws-dots button.on, .btn-primary, .tk-chip.pack {
+    forced-color-adjust: none; background: Highlight; color: HighlightText; border: 1px solid HighlightText; outline: 2px solid Highlight; outline-offset: 1px;
+  }
+  .toggle.on .sw, .toggle.on .knob { background: HighlightText; }
+  .quiz-opt.right::after { content: '\2713'; font-weight: 700; }
+  .quiz-opt.wrong::after { content: '\2717'; font-weight: 700; }
+  .quiz-opt .quiz-mark { display: none; }
+  :focus-visible { outline: 2px solid Highlight; }
+}

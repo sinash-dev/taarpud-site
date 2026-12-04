@@ -1,0 +1,32 @@
+/* The EU levels as a tilted stack of equal slabs (static CSS 3D). Tokens only. Flat below 860 px, in print and in forced colours. */
+.rs { margin-block: var(--space-2) var(--space-3); min-inline-size: 0; }
+.rs-stack { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; gap: var(--space-2); }
+.rs-li { min-inline-size: 0; }
+.rs-slab {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3);
+  min-block-size: 64px; box-sizing: border-box; padding: var(--space-2) var(--space-4);
+  color: var(--ink); text-decoration: none; background: var(--paper);
+  border: 1px solid var(--line-strong); border-inline-start: 10px solid var(--rs-c, var(--line-strong)); border-radius: var(--radius-control);
+}
+.rs-slab:hover { background: var(--paper2); }
+.rs-slab:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.rs-name { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
+.rs-dates { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+
+/* the tilt: from 860 px, on screen, with colours of the page (not in forced colours) */
+@media screen and (min-width: 860px) and (not (forced-colors: active)) {
+  .rs-stage { perspective: 1400px; perspective-origin: 50% 0; padding-block: calc(var(--space-7) + var(--space-5)) var(--space-6); padding-inline: var(--space-6); overflow-x: clip; overflow-y: visible; }
+  .rs-stack { transform-style: preserve-3d; transform: rotateX(34deg) rotateZ(-7deg); transform-origin: 50% 0; gap: var(--space-2); max-inline-size: 500px; margin-inline: auto; }
+  html[dir='rtl'] .rs-stack { transform: rotateX(34deg) rotateZ(7deg); }
+  .rs-li { transform-style: preserve-3d; transform: translateZ(calc((3 - var(--i)) * 22px)); }
+  .rs-slab { box-shadow: 0 7px 0 -1px var(--line-strong), 0 16px 22px -10px var(--line4); }
+}
+@media print {
+  .rs-stage { overflow: visible; }
+  .rs-stack, .rs-li { transform: none !important; }
+  .rs-slab { box-shadow: none; break-inside: avoid; }
+}
+@media (forced-colors: active) {
+  .rs-slab { border-color: CanvasText; }
+  .rs-slab:focus-visible { outline-color: Highlight; }
+}

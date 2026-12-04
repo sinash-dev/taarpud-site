@@ -1,0 +1,22 @@
+/* The EU risk ladder (G-04): equal rows, one disclosure each. Tokens only. */
+.rl { display: grid; gap: var(--space-3); margin-block: var(--space-4) var(--space-5); min-inline-size: 0; }
+.rl-hint, .rl .g-intro { margin: 0; }
+.rl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.rl-row { min-inline-size: 0; }
+.rl-disc { border-block-start: 1px solid var(--line-strong); }
+.rl-head { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-inline-size: 0; }
+.rl-glyph { inline-size: 28px; flex: none; }
+.rl-name { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; }
+.rl-rule { font-size: var(--fs-label); font-weight: 500; color: var(--muted); }
+.rl-sep { margin: var(--space-3) 0 0; }
+.rl-when { font-size: var(--fs-copy); }
+.rl-duties { margin: 0; padding-inline-start: 18px; display: grid; gap: var(--space-1); color: var(--ink2); font-size: var(--fs-copy); }
+.rl-ex a { display: inline-flex; align-items: center; min-block-size: 24px; }
+/* a level's name, rule and date chips wrap beside the marker; the count keeps its own column */
+.rl-disc > .ui-disc-sum { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; }
+.rl-disc > .ui-disc-sum::before { line-height: 1.5; }
+@media (max-width: 859px) {
+  .rl-disc > .ui-disc-sum { grid-template-columns: 18px minmax(0, 1fr); }
+  .rl-disc > .ui-disc-sum > .ui-disc-count { grid-column: 2; }
+}
+@media print { .rl-disc > .ui-disc-sum { display: block; } }

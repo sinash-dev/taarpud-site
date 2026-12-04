@@ -1,0 +1,30 @@
+/* Case library: ruled rows instead of cards. The outcome is a word, not a colour. Tokens only; breakpoints 860 and 1200 px. */
+.cs-page .filters { margin-block-end: var(--space-5); }
+.cs-page .chip-btn { min-block-size: 44px; }
+.cs-bar { display: flex; justify-content: flex-end; margin-block-end: var(--space-2); }
+.cs-bar .btn { min-block-size: 44px; }
+.cs-list { max-inline-size: 880px; }
+.cs-list > .ui-entry:last-child { border-block-end: 1px solid var(--line); }
+.cs-outcome { display: inline-block; padding: 1px var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-label); font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; line-height: var(--lh-label); color: var(--ink); }
+.cs-jur { font-family: var(--sans); font-size: var(--fs-label); font-weight: 400; color: var(--muted); }
+.cs-disc { border-block-start: 0; }
+.cs-disc > .ui-disc-sum { min-block-size: 44px; padding-block: 0; }
+.cs-disc .ui-disc-title { font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; color: var(--accent); }
+.cs-disc .ui-disc-body { display: grid; gap: var(--space-3); padding-block-end: var(--space-2); }
+.cs-disc .ui-disc-body > p { margin: 0; font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink2); }
+.cs-list .case-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cs-list .case-tags .tag { font-size: var(--fs-label); }
+.cs-list .case-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--fs-copy); }
+.cs-list .case-links a { display: inline-block; padding-block: var(--space-1); }
+
+/* year slider: the legend on one line beside the track (the track fills the rest, up to 560 px), not a 96 px column that wraps it */
+.cs-page .years { display: block; }
+.cs-page .years legend { float: inline-start; padding: 0; margin-inline-end: var(--space-4); white-space: nowrap; line-height: 28px; }
+.cs-page .years .dual { display: flow-root; max-inline-size: 560px; min-inline-size: 200px; }
+@media (max-width: 859.98px) {
+  .cs-page .years legend { float: none; line-height: var(--lh-label); }
+}
+
+/* the list stays mounted under the timeline (its text equivalent) and is what prints */
+.cs-off { display: none; }
+@media print { .cs-off { display: block; } }

@@ -1,0 +1,34 @@
+/* /start/: the main path as a vertical Path, the other roles as ruled disclosures with a sequence Path inside. Tokens only; breakpoints 860 and 1200 px. */
+.start-page { padding-block: var(--space-4) var(--space-7); }
+.start-page > * { min-width: 0; }
+
+.start-main { margin-block-start: var(--space-3); padding-block-start: var(--space-4); border-block-start: 2px solid var(--ink); display: grid; gap: var(--space-2); }
+.start-main h2 { margin: 0; font-family: var(--serif); font-size: var(--fs-h2); line-height: 1.25; }
+.start-main-lead { margin: 0; max-inline-size: var(--measure); font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink2); }
+
+/* the paths: the Path gives the line and markers, startPath.css the text. The old five-column grid of the global sheet is switched off. */
+.start-page :is(ol.start-steps, ol.start-list) { display: block; grid-template-columns: none; margin: 0; padding: 0; gap: 0; }
+.start-page .start-main ol.start-steps { margin-block-start: var(--space-3); }
+/* `start-step` stays on the link (e2e counts it); the old boxed-card look from the global sheet is switched off here */
+.start-page a.start-step { display: inline; grid-template-columns: none; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.start-page a.start-step:hover { color: var(--accent); border: 0; }
+.start-page a.start-step:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-label); }
+
+.start-others { margin-block-start: var(--space-6); display: grid; gap: 0; }
+.start-others-h { margin: 0 0 var(--space-2); font-family: var(--serif); font-size: var(--fs-h3); }
+.start-other { border-block-start: 1px solid var(--line); }
+.start-other:last-child { border-block-end: 1px solid var(--line); }
+.start-other > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr) 28px; gap: var(--space-3); align-items: start; min-block-size: 44px; padding-block: var(--space-3); }
+.start-other > summary::-webkit-details-marker { display: none; }
+.start-other > summary::after { content: ''; display: inline-block; flex: none; inline-size: 28px; block-size: 28px; border-radius: var(--radius-control); color: var(--ink); background: currentColor; -webkit-mask: var(--ico-plus) center / 18px no-repeat; mask: var(--ico-plus) center / 18px no-repeat; }
+.start-other[open] > summary::after { -webkit-mask-image: var(--ico-minus); mask-image: var(--ico-minus); }
+.start-other > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-label); }
+.start-other > summary b { font-family: var(--serif); font-size: var(--fs-h3); }
+.start-other-lead { display: block; margin-block-start: var(--space-1); max-inline-size: var(--measure); font-size: var(--fs-copy); line-height: var(--lh-copy); }
+.start-role-ico { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--radius-control); border: 1px solid var(--line-strong); background: var(--paper); color: var(--accent); }
+.start-other-gets { margin: 0 0 var(--space-4); max-inline-size: var(--measure); font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink2); }
+.start-page .start-other > ol.start-list { padding-block-end: var(--space-4); }
+@media (min-width: 860px) { .start-page ol.start-list.pth--h { display: grid; } }
+.start-tour { display: flex; align-items: flex-start; gap: var(--space-2); margin-block-start: var(--space-5); font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--muted); }
+
+@media print { .start-other > summary::after { content: none; } }

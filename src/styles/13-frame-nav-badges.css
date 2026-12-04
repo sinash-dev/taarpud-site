@@ -1,0 +1,3 @@
+.new-badge, .nav-new { color: var(--bg); background: var(--ink); border-color: var(--ink); font-weight: 700; }
+.nav-new { font-size: var(--fs-meta); margin-inline: var(--space-2) 0; padding: 0 7px; white-space: nowrap; }
+.nav-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }

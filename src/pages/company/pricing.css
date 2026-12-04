@@ -1,0 +1,31 @@
+/* /pricing: offers first, shared price facts under them. Tokens only, logical properties. */
+
+/* Three offers side by side from 860 px; the price figure and its note come before the long lists. */
+.fp-pr-grid .fc-price-grid { gap: var(--space-5); }
+@media (min-width: 860px) {
+  .fp-pr-grid .fc-price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Name, status and the price lines come first in each card; the tagline follows them */
+.fp-pr-grid .fc-price { gap: var(--space-2); }
+.fp-pr-grid .fc-price .co-price { font-size: var(--fs-h2); }
+.fp-pr-grid .fc-price-note { margin: 0; }
+.fp-pr-grid .fc-price-top { display: contents; }
+.fp-pr-grid .fc-price-top > :first-child { order: 1; justify-self: start; }
+.fp-pr-grid .fc-price h3 { order: 2; }
+.fp-pr-grid .fc-price-fig { order: 3; }
+.fp-pr-grid .fc-price-note { order: 4; }
+.fp-pr-grid .fc-price-tag { order: 5; }
+.fp-pr-grid .fc-incl { order: 6; }
+.fp-pr-grid .fc-price-del { order: 7; }
+.fp-pr-grid .fc-price-actions { order: 8; }
+
+.fp-pr-grid .card-pad { padding: var(--space-3) var(--space-4) var(--space-4); }
+
+/* "Applies to every price" */
+.fp-pr-applies { display: grid; gap: var(--space-4); min-width: 0; }
+.fp-pr-applies-h { margin: 0; font-family: var(--serif); font-size: var(--fs-h3); border-block-start: 2px solid var(--ink); padding-block-start: var(--space-3); }
+.fp-pr-applies .fc-deliv { margin: 0; }
+
+/* One link line under the FAQ */
+.fp-pr-common { margin: 0; font-size: var(--fs-copy); line-height: var(--lh-copy); }

@@ -1,0 +1,57 @@
+/* Page-specific styles for /trust-kit. Tokens from :root only, logical properties, prefix fp-trustkit-. */
+.fp-trustkit-sub { margin-block: 28px 10px; font-size: var(--fs-h3); }
+.fp-trustkit-sub:first-child { margin-block-start: 0; }
+
+.fp-trustkit-table { inline-size: 100%; min-inline-size: 720px; border-collapse: collapse; font-size: var(--fs-copy); line-height: 1.45; }
+.fp-trustkit-table caption { text-align: start; padding-block-end: var(--space-2); color: var(--muted); font-size: var(--fs-copy); }
+.fp-trustkit-table th, .fp-trustkit-table td { text-align: start; vertical-align: top; padding: 10px var(--space-3); border-block-end: 1px solid var(--line); }
+.fp-trustkit-table thead th { color: var(--muted); font-weight: 600; font-size: var(--fs-meta); border-block-end-color: var(--line2); }
+.fp-trustkit-table tbody th { font-weight: 600; color: var(--ink); }
+.fp-trustkit-num { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.fp-trustkit-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.fp-trustkit-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line3); background: var(--wash-1); color: var(--ink2); font-size: var(--fs-meta); font-weight: 600; }
+
+.fp-trustkit-state { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 10px; border-radius: var(--radius-control); border: 1px solid var(--line3); font-size: var(--fs-meta); font-weight: 700; color: var(--ink); background: var(--wash-1); }
+.fp-trustkit-state-ok { border-color: var(--good); }
+.fp-trustkit-state-need { border-style: dashed; border-color: var(--accent); }
+.fp-trustkit-miss { margin: 0; padding-inline-start: 1.1em; color: var(--ink2); }
+.fp-trustkit-miss li + li { margin-block-start: var(--space-1); }
+.fp-trustkit-label { margin: 10px 0 2px; font-size: var(--fs-meta); font-weight: 700; color: var(--muted); }
+.fp-trustkit-conf { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--fs-copy); }
+
+.fp-trustkit-code { margin: 14px 0 0; padding: var(--space-3) 14px; border: 1px solid var(--line2); border-radius: var(--radius-control); background: var(--paper2); color: var(--ink); font-family: var(--mono); font-size: var(--fs-meta); line-height: 1.5; overflow-x: auto; white-space: pre; }
+
+/* The trust page picture */
+.fp-trustkit-mock { min-inline-size: 280px; max-inline-size: 640px; margin-inline: auto; border: 1px solid var(--line2); border-radius: var(--radius-panel); background: var(--paper); overflow: hidden; }
+.fp-trustkit-banner { display: flex; align-items: center; gap: var(--space-2); padding: 10px var(--space-4); background: var(--accent-soft); border-block-end: 1px solid var(--line2); color: var(--ink); font-weight: 700; font-size: var(--fs-copy); }
+.fp-trustkit-mock-body { padding: 18px var(--space-4) 20px; }
+.fp-trustkit-mock-title { margin: 0 0 6px; font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; color: var(--ink); }
+.fp-trustkit-mock-intro { margin: 0 0 14px; color: var(--ink2); font-size: var(--fs-copy); line-height: 1.5; }
+.fp-trustkit-mock-h { margin: 18px 0 6px; font-size: var(--fs-meta); font-weight: 700; color: var(--muted); }
+.fp-trustkit-docs { margin: 0; padding: 0; list-style: none; }
+.fp-trustkit-doc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 0; border-block-end: 1px solid var(--line); font-size: var(--fs-copy); color: var(--ink); }
+.fp-trustkit-doc-kind { color: var(--muted); font-size: var(--fs-meta); }
+.fp-trustkit-doc-tag { margin-inline-start: auto; font-size: var(--fs-meta); font-weight: 700; color: var(--ink2); }
+.fp-trustkit-fakebtn { display: inline-flex; align-items: center; min-height: 36px; margin-block-start: 14px; padding: 6px var(--space-4); border-radius: var(--radius-control); border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 700; font-size: var(--fs-label); cursor: default; user-select: none; }
+.fp-trustkit-fields { margin: 10px 0 0; padding-inline-start: 1.1em; color: var(--ink2); font-size: var(--fs-copy); }
+
+/* The change alert */
+.fp-trustkit-alert { max-inline-size: 640px; border: 1px solid var(--line2); border-radius: var(--radius-panel); background: var(--paper); padding: var(--space-4); }
+.fp-trustkit-alert-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); font-weight: 700; color: var(--ink); }
+.fp-trustkit-alert-kind { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; border-radius: var(--radius-control); border: 1px solid var(--accent); color: var(--ink); font-size: var(--fs-meta); font-weight: 700; }
+.fp-trustkit-alert p { margin: 6px 0; color: var(--ink2); font-size: var(--fs-copy); line-height: 1.5; }
+.fp-trustkit-alert-title { color: var(--ink); font-weight: 700; font-size: var(--fs-copy); }
+.fp-trustkit-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-2) var(--space-4); margin: 10px 0; }
+.fp-trustkit-dates dt { color: var(--muted); font-size: var(--fs-meta); font-weight: 700; }
+.fp-trustkit-dates dd { margin: 0; color: var(--ink); font-size: var(--fs-copy); }
+.fp-trustkit-flag { margin: var(--space-2) 0 0; padding-inline-start: 1.1em; color: var(--ink2); font-size: var(--fs-copy); }
+.fp-trustkit-more { margin: 14px 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--line); }
+.fp-trustkit-more li { padding: var(--space-2) 0; border-block-end: 1px solid var(--line); color: var(--ink2); font-size: var(--fs-copy); }
+
+.fp-trustkit-partners { margin-block-start: var(--space-5); }
+.fp-trustkit-partners h3 { margin-block-end: var(--space-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fp-trustkit-chip, .fp-trustkit-state { transition: border-color 0.2s; }
+}

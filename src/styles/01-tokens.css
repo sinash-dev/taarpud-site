@@ -1,0 +1,121 @@
+:root {
+  --bg: #0f1216;
+  --paper: #171b21;
+  --paper2: #1f242c;
+  --ink: #eceef1;
+  --ink2: #c8ccd3;
+  --text: #eceef1;
+  --muted: #a3a9b4;
+  --dim: #8c929d;
+  --line: rgba(255, 255, 255, 0.13);
+  --line-strong: #6a717d;
+  --line2: rgba(255, 255, 255, 0.22);
+  --accent: #8fadf6;
+  --focus: #8fadf6;
+  --rubric: #f0937f;
+  --accent-soft: rgba(143, 173, 246, 0.12);
+  /* decorative tints (washes, borders, glows); text, buttons and links use --accent */
+  --accent-tint: #8fadf6;
+  --good: #6cc5b0;
+  --bad: #e0716b;
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4 Fallback', 'Vazirmatn Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', Georgia, serif;
+  --sans: 'Manrope Variable', 'Manrope', 'Manrope Fallback', 'Vazirmatn Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+  --accent-glow: none;
+  --elev-1: none;
+  --elev-2: none;
+  --elev-menu: 0 1px 0 rgba(255,255,255,.06) inset, 0 18px 44px -16px rgba(0,0,0,.85);
+  --elev-stage: 0 24px 56px -28px rgba(0,0,0,.85);
+  --radius-label: 4px; --radius-control: 8px; --radius-panel: 12px;
+  /* old names stay as aliases */
+  --radius-s: var(--radius-control); --radius-m: var(--radius-panel); --radius-l: var(--radius-panel);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --ease-out: cubic-bezier(.22,1,.36,1); --ease-in-out: cubic-bezier(.65,0,.35,1);
+  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms; --dur-stage: 700ms;
+  /* visual refresh, stage register: depth neutrals and sizes for figures. No new hues: families keep --tier-*, harms keep --c-risk-* */
+  --stage-void: #0b0e12; --stage-grid: rgba(143, 173, 246, 0.1); --stage-glow: #a6bff7;
+  --fs-display: clamp(40px, 5.2vw, 68px); --lh-display: 1.04; --fs-stage-label: 13px;
+  --figure-wide: min(1120px, 100%); --stage-h-hero: clamp(420px, 62vh, 640px); --stage-h-figure: clamp(300px, 40vw, 480px);
+  --measure: 58ch; /* about 75 characters a line in Manrope (1ch is wider than the average letter) */
+  /* type scale (spec 4.2): sentences are never below --fs-copy; 13 to 14 px is for labels, meta and table heads */
+  --fs-meta: 13px; --lh-meta: 1.5; --fs-label: 14px; --lh-label: 1.5; --fs-copy: 16px; --lh-copy: 1.6;
+  --fs-body: 18px; --lh-body: 1.65; --fs-lead: 18px; --lh-lead: 1.5;
+  --fs-h1: clamp(32px, 3.6vw, 46px); --fs-h2: clamp(23px, 2.1vw, 28px); --fs-h3: clamp(18px, 1.4vw, 19px);
+  --section-gap: clamp(48px, 7vw, 96px); --card-pad: clamp(16px, 2vw, 24px);
+  --tier-classical: #6fb59d; --tier-deep: #9c8fd0; --tier-genai: #d6b06a; --tier-agentic: #e0896b;
+  --wash-1: rgba(255,255,255,.03); --wash-2: rgba(255,255,255,.06); --wash-3: rgba(255,255,255,.1);
+  --line3: rgba(255,255,255,.3); --line4: rgba(255,255,255,.55);
+  --on-accent: #0f1216; --glass: rgba(15,18,22,.86); --pop: #171b21;
+  --swatch-ring: transparent;
+  --accent-hover: #b0c5f9;
+  --status-now-ink: #7fd0bb; --status-now-bg: #17332d;
+  --status-next-ink: #dcb964; --status-next-bg: #362c14;
+  --status-check-ink: #b7abe6; --status-check-bg: #2b2645;
+  --status-none-ink: #a3a9b4; --status-none-bg: #1f242c;
+  --draft-ink: #e3c677; --draft-bg: #342b14;
+}
+@media (min-width: 768px) { :root { --fs-lead: 21px; } }
+
+/* ---------- light theme ----------
+   Chosen explicitly (data-theme="light") or by the system when no choice was made.
+   Simulation panels and 3D scenes stay dark in both themes (see .stage below). */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f4f0; --paper: #ffffff; --paper2: #eeede8;
+  --ink: #16181d; --ink2: #343841; --text: #16181d; --muted: #565b65; --dim: #676c76;
+  --line: rgba(22,24,29,.14); --line2: rgba(22,24,29,.24); --line3: rgba(22,24,29,.34); --line4: rgba(22,24,29,.5);
+  --wash-1: rgba(22,24,29,.025); --wash-2: rgba(22,24,29,.05); --wash-3: rgba(22,24,29,.09);
+  --accent: #1c39bb; --focus: #1c39bb; --rubric: #a3301c; --line-strong: #8a8d94; --accent-soft: rgba(28,57,187,.1); --accent-tint: #567eed; --good: #1b7563; --bad: #b3423b; --on-accent: #ffffff;
+  --glass: rgba(245,244,240,.88); --pop: #ffffff;
+  --elev-menu: 0 2px 6px rgba(22,24,29,.08), 0 18px 40px -16px rgba(22,24,29,.35);
+  --elev-stage: 0 24px 56px -28px rgba(22,24,29,.45);
+  --status-now-ink: #17695a; --status-now-bg: #dcece7;
+  --status-next-ink: #7d5a0a; --status-next-bg: #f3e9cf;
+  --status-check-ink: #6655b5; --status-check-bg: #e8e4f4;
+  --status-none-ink: #565b65; --status-none-bg: #eeede8;
+  --draft-ink: #6b5200; --draft-bg: #fbf3d9;
+  --tier-classical: #2f8a6c; --tier-deep: #6b5bb8; --tier-genai: #9a7420; --tier-agentic: #b5562f;
+  --swatch-ring: rgba(22,24,29,.45);
+  --accent-hover: #152d94;
+  --c-severe: #c0453e; --c-high: #a9561a; --c-mid: #83680c; --c-low: #26755a; --c-info: #3f69a8; --c-neutral: #626973; --c-soft: #6f7681;
+  --c-tier-classical: #26755a; --c-tier-deep: #6655b5; --c-tier-genai: #83630f; --c-tier-agentic: #a94d27;
+  --c-risk-fairness: #b0436b; --c-risk-robustness: #386c9b; --c-risk-transparency: #6655b5; --c-risk-privacy: #2d7a50; --c-risk-security: #a2561a; --c-risk-safety: #c0453e; --c-risk-accountability: #83680c; --c-risk-misuse: #4c6877;
+  --c-level-high: #c0453e; --c-level-medium: #92650f; --c-level-low: #1b7563;
+  --c-s1: #1b7563; --c-s2: #92650f; --c-s3: #6655b5; --c-s4: #a94d27;
+  --c-pill-met: #17695a; --c-pill-partly: #765a07; --c-pill-not: #a83a33;
+  --c-xw1: #567eed; --c-xw2: #1c39bb; --c-xw3: #0f236b;
+}
+/* dark islands: simulations and 3D scenes keep the dark palette in both themes, with a --line-strong border (spec 4.1, 4.3) */
+.stage, .figure {
+  color-scheme: dark;
+  --bg: #0f1216; --paper: #171b21; --paper2: #1f242c;
+  --ink: #eceef1; --ink2: #c8ccd3; --text: #eceef1; --muted: #a3a9b4; --dim: #8c929d;
+  --line: rgba(255,255,255,.13); --line2: rgba(255,255,255,.22); --line3: rgba(255,255,255,.3); --line4: rgba(255,255,255,.55); --line-strong: #6a717d;
+  --wash-1: rgba(255,255,255,.03); --wash-2: rgba(255,255,255,.06); --wash-3: rgba(255,255,255,.1);
+  --accent: #8fadf6; --focus: #8fadf6; --rubric: #f0937f; --accent-soft: rgba(143,173,246,.12); --accent-tint: #8fadf6; --good: #6cc5b0; --bad: #e0716b; --on-accent: #0f1216;
+  --glass: rgba(15,18,22,.86); --pop: #171b21; --swatch-ring: transparent; --accent-hover: #b0c5f9;
+  --status-now-ink: #7fd0bb; --status-now-bg: #17332d; --status-next-ink: #dcb964; --status-next-bg: #362c14;
+  --status-check-ink: #b7abe6; --status-check-bg: #2b2645; --status-none-ink: #a3a9b4; --status-none-bg: #1f242c;
+  --draft-ink: #e3c677; --draft-bg: #342b14;
+  --tier-classical: #6fb59d; --tier-deep: #9c8fd0; --tier-genai: #d6b06a; --tier-agentic: #e0896b;
+  --c-severe: initial; --c-high: initial; --c-mid: initial; --c-low: initial; --c-info: initial; --c-neutral: initial; --c-soft: initial;
+  --c-tier-classical: initial; --c-tier-deep: initial; --c-tier-genai: initial; --c-tier-agentic: initial;
+  --c-risk-fairness: initial; --c-risk-robustness: initial; --c-risk-transparency: initial; --c-risk-privacy: initial; --c-risk-security: initial; --c-risk-safety: initial; --c-risk-accountability: initial; --c-risk-misuse: initial;
+  --c-level-high: initial; --c-level-medium: initial; --c-level-low: initial; --c-s1: initial; --c-s2: initial; --c-s3: initial; --c-s4: initial;
+  --c-pill-met: initial; --c-pill-partly: initial; --c-pill-not: initial;
+  --c-xw1: initial; --c-xw2: initial; --c-xw3: initial;
+}
+.stage { background-color: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); }
+/* small colour swatches get a thin ring in the light theme so pale colours stay visible */
+.swatch, .dot { box-shadow: 0 0 0 1px var(--swatch-ring); }
+
+/* Persian and Arabic (spec 4.2): Source Serif and Manrope have no Arabic letters, so Vazirmatn sets headings (700) and text (400);
+   no tracking, no uppercase, line height +0.15 */
+[lang|='fa'], [lang|='ar'] {
+  --serif: 'Vazirmatn Variable', 'Vazirmatn', system-ui, sans-serif;
+  --sans: 'Vazirmatn Variable', 'Vazirmatn', system-ui, sans-serif;
+  --lh-meta: 1.65; --lh-label: 1.65; --lh-copy: 1.75; --lh-body: 1.8; --lh-lead: 1.65;
+}
+[lang|='fa'][lang] *, [lang|='ar'][lang] * { letter-spacing: 0; text-transform: none; }
+[lang|='fa'][lang] :is(h1, h2, h3), [lang|='ar'][lang] :is(h1, h2, h3) { font-weight: 700; line-height: 1.5; }

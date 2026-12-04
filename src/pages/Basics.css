@@ -1,0 +1,27 @@
+/* Basics page: classes moved from inline styles */
+.bas-mt24 { margin-top: var(--space-5); }
+.bas-minw { min-width: 760px; }
+.bas-rect { transition: all .3s; }
+.bas-serif { font-family: var(--serif); }
+.bas-pdesc { font-size: var(--fs-meta); color: var(--muted); line-height: 1.4; font-family: Manrope Variable, Manrope, sans-serif; }
+.bas-gap20 { gap: 20px; }
+.bas-sev { color: var(--bad); }
+.bas-sec-pad { padding: 30px 0 10px; }
+.bas-mt20 { margin-top: 20px; }
+.bas-mt18 { margin-top: 18px; }
+.bas-mt10 { margin-top: 10px; }
+.bas-mt8 { margin-top: var(--space-2); }
+.bas-mt6 { margin-top: 6px; }
+.bas-mt4 { margin-top: var(--space-1); }
+.bas-mt2 { margin-top: 2px; }
+.bas-card-scroll { margin-top: 20px; overflow-x: auto; }
+.bas-table { width: 100%; border-collapse: collapse; font-size: var(--fs-copy); min-width: 760px; }
+.bas-tr-start { text-align: start; }
+.bas-th { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
+.bas-th-row { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); font-weight: 600; text-align: start; }
+.bas-td { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
+.bas-legend-row { display: grid; grid-template-columns: var(--space-3) 1fr; gap: var(--space-3); }
+.bas-sw { margin-top: 7px; }
+.bas-card-link { color: inherit; display: block; }
+.bas-ol { padding-inline-start: 20px; margin: 0; }
+.bas-inherit { color: inherit; }

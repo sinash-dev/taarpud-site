@@ -1,0 +1,55 @@
+/* The flat home map (FlatOrbit). It sits in the dark stage, so the tokens are the stage's dark ones in both themes.
+   Phones: a 4:3 drawing, then the family keys, the examples of the chosen family and the chosen example's card.
+   From 640 px it fills the reserved stage height: the drawing beside a side panel. Still: nothing here animates. */
+
+.hf { display: grid; gap: var(--space-3); color: var(--ink); min-inline-size: 0; }
+.hf-view { position: relative; min-inline-size: 0; }
+.hf-view > svg { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; }
+
+.hf-ring-line { stroke-opacity: .35; stroke-width: 2; }
+.hf[data-fam] .hf-ring-line { stroke-opacity: .16; }
+.hf[data-fam] .hf-ring-line.on { stroke-opacity: .9; stroke-width: 3; stroke-dasharray: none; }
+.hf-core-t { font-family: var(--sans); font-weight: 600; fill: var(--ink2); paint-order: stroke; stroke: var(--bg); pointer-events: none; }
+.hf-node { cursor: pointer; }
+.hf-node.dim { opacity: .28; }
+.hf-node:hover .hf-body { stroke-width: 5; }
+.hf-glyph { font-family: var(--serif); font-weight: 700; pointer-events: none; }
+.hf-label { font-family: var(--sans); font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--bg); pointer-events: none; }
+
+.hf-panel { display: grid; gap: var(--space-3); align-content: start; padding: 0 var(--space-3) var(--space-3); min-inline-size: 0; }
+.hf-fams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.hf-fam {
+  display: flex; gap: var(--space-2); align-items: flex-start; min-block-size: 44px; min-inline-size: 0;
+  padding: var(--space-2) var(--space-3); text-align: start; cursor: pointer;
+  font: inherit; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink);
+  background: transparent; border: 1px solid var(--line2); border-radius: var(--radius-control);
+}
+.hf-fam:hover { border-color: var(--line4); }
+.hf-fam[aria-pressed='true'] { border-color: var(--ink); background: var(--paper2); }
+.hf-sw { inline-size: 12px; block-size: 12px; border-radius: 50%; flex: none; margin-block-start: 5px; }
+.hf-fam-t { min-inline-size: 0; overflow-wrap: break-word; }
+.hf-ring { display: block; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); }
+
+.hf-exs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hf-ex {
+  min-block-size: 44px; padding-inline: var(--space-3); cursor: pointer;
+  font: inherit; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink);
+  background: transparent; border: 1px solid var(--line2); border-radius: var(--radius-control);
+}
+.hf-ex:hover { border-color: var(--line4); }
+.hf-ex[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.hf-fam:focus-visible, .hf-ex:focus-visible, .hf-card-t:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.hf-card { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); background: var(--paper2); border: 1px solid var(--line2); border-radius: var(--radius-panel); font-size: var(--fs-copy); line-height: var(--lh-copy); }
+.hf-card-t { display: inline-flex; align-items: center; min-block-size: 44px; font-family: var(--serif); font-size: var(--fs-h3); font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hf-card-app { color: var(--muted); }
+.hf-card-st { display: inline-flex; gap: var(--space-2); align-items: center; color: var(--ink2); }
+.hf-card-st .swatch { inline-size: 10px; block-size: 10px; border-radius: 50%; flex: none; }
+
+@media (min-width: 640px) {
+  .hf { block-size: 100%; grid-template-columns: minmax(0, 1fr) minmax(200px, 34%); gap: 0; }
+  .hf-view { block-size: 100%; }
+  .hf-view > svg { block-size: 100%; aspect-ratio: auto; }
+  .hf-panel { block-size: 100%; overflow-y: auto; padding: var(--space-3); border-inline-start: 1px solid var(--line); }
+  .hf-fams { grid-template-columns: minmax(0, 1fr); }
+}

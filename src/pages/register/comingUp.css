@@ -1,0 +1,14 @@
+/* "Coming up" on /register/ (V-05): a date rail with the dates written out below it. Tokens only, logical properties only. */
+.cu { display: grid; gap: var(--space-3); min-inline-size: 0; }
+.cu-today { margin: 0; padding-inline-start: var(--space-3); border-inline-start: 3px solid var(--rubric); color: var(--rubric); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 600; }
+.cu .rail-what { display: block; }
+.cu-what { display: grid; gap: var(--space-1); min-inline-size: 0; }
+.cu-away { color: var(--muted); font-size: var(--fs-label); font-weight: 600; }
+.cu-sys { display: grid; gap: var(--space-2); }
+.cu-e { display: block; min-inline-size: 0; overflow-wrap: break-word; }
+.cu-label { display: block; font-size: var(--fs-copy); }
+/* the rail's own date column is the date; the entry text takes the rest of the row */
+.cu .rail-row { display: grid; grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr); align-items: start; }
+@media (max-width: 859px) { .cu .rail-row { grid-template-columns: minmax(0, 1fr); } }
+/* the page's measure on list items would cut each row at about half the card */
+.cu .rail-li, .cu .rail-what, .cu-e { max-inline-size: none; }

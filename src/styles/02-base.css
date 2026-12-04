@@ -1,0 +1,61 @@
+/* Fallback faces sized to match the web fonts, so the swap does not move the text (layout shift 0).
+   Computed from the font files (hmtx advances, English letter-frequency weighted mean, per weight; upm 1000 and 2000), one face per weight band
+   because Bold and Regular of the system fonts differ in width: Georgia 0.4404 em, Georgia Bold 0.5126, Arial 0.4434, Arial Bold 0.4781;
+   Source Serif 4 0.4763 (400) 0.4797 (500) 0.4832 (600) 0.4909 (700); Manrope 0.457 (400) 0.4652 (500) 0.4734 (600) 0.4815 (700).
+   Then trimmed by measuring the real page text in Chromium (canvas width of the web font over the fallback: serif 600 0.984, sans 400 0.987). size-adjust = web mean / system mean; ascent and descent overrides = web hhea ascent and descent (Source Serif 1.036 / 0.335, Manrope 1.066 / 0.300) divided by size-adjust. */
+@font-face { font-family: 'Source Serif 4 Fallback'; font-weight: 100 599; src: local('Georgia'), local('Gelasio'); size-adjust: 108.5%; ascent-override: 95.5%; descent-override: 30.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Source Serif 4 Fallback'; font-weight: 600 900; src: local('Georgia Bold'), local('Georgia-Bold'), local('Gelasio Bold'); size-adjust: 93.5%; ascent-override: 110.8%; descent-override: 35.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Manrope Fallback'; font-weight: 100 599; src: local('Arial'), local('Helvetica'), local('Liberation Sans'), local('Arimo'); size-adjust: 102.6%; ascent-override: 103.9%; descent-override: 29.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Manrope Fallback'; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); size-adjust: 100%; ascent-override: 106.6%; descent-override: 30%; line-gap-override: 0%; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  /* Manrope turns "(c)" into a copyright sign through its standard ligatures; legal references such as 5(c) need the plain text */
+  font-variant-ligatures: no-common-ligatures;
+  background: var(--bg);
+  color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: 0; overflow-wrap: break-word; }
+h1 { font-size: var(--fs-h1); line-height: 1.12; text-wrap: balance; }
+h2 { font-size: var(--fs-h2); line-height: 1.25; text-wrap: balance; }
+h3 { font-size: var(--fs-h3); line-height: 1.35; }
+p { margin: 0; }
+/* long words, URLs and article references wrap; table columns do not collapse (not 'anywhere') */
+main :is(p, li, dd, dt, td, th, figcaption, summary, a, code) { overflow-wrap: break-word; }
+/* focus and anchors never end up behind the sticky bars (WCAG 2.4.11): header 65px, glossary tools +66px, plus 12px air */
+html { scroll-padding-top: 77px; }
+html:has(.gl-tools) { scroll-padding-top: 143px; }
+/* the glossary tools bar wraps to 2, 3 and 4 rows as the screen narrows (66, 110, 144, 178px tall) */
+@media (max-width: 998px) { html:has(.gl-tools) { scroll-padding-top: 187px; } }
+@media (max-width: 638px) { html:has(.gl-tools) { scroll-padding-top: 221px; } }
+@media (max-width: 349px) { html:has(.gl-tools) { scroll-padding-top: 255px; } }
+/* running text: line length (about 75 characters a line) and underlined links (WCAG 1.4.1) */
+main :is(p, dd), main li:not(:has(> :is(div, ul, ol, table, form, a, button, p, svg, img, section, article, figure, select, input))) { max-width: var(--measure); }
+main :is(.sec-cases li, .sec-cases .small, .fcv-j-layer-text, .fp-assessment-sub, .chg-ob li, .start-step .small, summary .small, .start-main > p, .sec-tpl li, .sec-tpl .small) { max-width: var(--measure); }
+/* a note that is a box keeps the full box and takes the line length as padding instead */
+main p.fc-nla, main p.fp-api-disc { max-width: none; padding-inline-end: max(14px, calc(100% - var(--measure) - 14px)); } /* boxed notes keep their box */
+main p.classify-note { max-width: none; padding-inline-end: max(var(--card-pad), calc(100% - var(--measure) - var(--card-pad))); }
+main :is(p, dd, figcaption, .lead, .small, li:not(:where(nav, .crumbs, .toc) li)) a:not(.btn, .lift, .row-link, :has(> .pill, > .ticker-d), .link-btn, .sec-card, .start-step, .card, .term-btn, .az a),
+.footer :is(p, span) a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+::selection { background: color-mix(in srgb, var(--accent-tint) 30%, transparent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
+.narrow { max-width: 780px; }
+.muted { color: var(--muted); }
+.dim { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.small { font-size: var(--fs-copy); line-height: var(--lh-copy); }
+.label { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 600; color: var(--muted); }
+.lead { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--ink2); max-width: 760px; }
+.stack > * + * { margin-top: 14px; }
+.accent { color: var(--accent); }
+.eyebrow { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 600; color: var(--muted); }
+.narrow p, .stack > p { max-width: var(--measure); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+

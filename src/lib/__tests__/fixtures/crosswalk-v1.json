@@ -1,0 +1,338 @@
+[
+ {
+  "id": "inventory",
+  "name": "AI system inventory",
+  "graphId": "ctl.ai-inventory",
+  "cells": {
+   "owasp": null,
+   "sg": null,
+   "uk": [
+    "Algorithmic Transparency Recording Standard (public sector)",
+    1
+   ]
+  }
+ },
+ {
+  "id": "owner",
+  "name": "Role and owner assigned",
+  "graphId": "ctl.governance-roles",
+  "cells": {
+   "owasp": [
+    "ASI10",
+    1
+   ],
+   "sg": [
+    "Model Framework: internal governance",
+    1
+   ],
+   "uk": [
+    "Accountability principle",
+    1
+   ]
+  }
+ },
+ {
+  "id": "risk",
+  "name": "Risk and impact assessment before use",
+  "graphId": "ctl.risk-management-process",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "Model Framework: human involvement",
+    1
+   ],
+   "uk": [
+    "UK GDPR Art. 35",
+    2
+   ]
+  }
+ },
+ {
+  "id": "fria",
+  "name": "Fundamental-rights or data-protection impact assessment",
+  "graphId": "ctl.fria-dpia",
+  "cells": {
+   "owasp": null,
+   "sg": null,
+   "uk": [
+    "UK GDPR Art. 35",
+    3
+   ]
+  }
+ },
+ {
+  "id": "data",
+  "name": "Data quality and bias examination",
+  "graphId": "ctl.data-governance",
+  "cells": {
+   "owasp": [
+    "LLM05:2026, ML02",
+    1
+   ],
+   "sg": [
+    "Model Framework: operations management",
+    1
+   ],
+   "uk": [
+    "UK GDPR Art. 5(1)(d)",
+    3
+   ]
+  }
+ },
+ {
+  "id": "proxy",
+  "name": "Proxy and protected-attribute testing",
+  "graphId": "ctl.bias-testing",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "MAS FEAT: fairness",
+    1
+   ],
+   "uk": [
+    "Equality Act 2010",
+    3
+   ]
+  }
+ },
+ {
+  "id": "docs",
+  "name": "Technical documentation and model card",
+  "graphId": "ctl.technical-documentation",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "GenAI framework: data",
+    1
+   ],
+   "uk": null
+  }
+ },
+ {
+  "id": "logs",
+  "name": "Event logging",
+  "graphId": "ctl.logging",
+  "cells": {
+   "owasp": null,
+   "sg": null,
+   "uk": null
+  }
+ },
+ {
+  "id": "notice",
+  "name": "Transparency notice to affected people",
+  "graphId": "ctl.transparency-notice",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "Model Framework: stakeholder communication",
+    1
+   ],
+   "uk": [
+    "UK GDPR Arts. 22A–22D",
+    2
+   ]
+  }
+ },
+ {
+  "id": "label",
+  "name": "AI-interaction disclosure and content labelling",
+  "graphId": "ctl.content-labelling",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "GenAI framework: content provenance",
+    1
+   ],
+   "uk": [
+    "Transparency principle",
+    1
+   ]
+  }
+ },
+ {
+  "id": "oversight",
+  "name": "Human oversight and override",
+  "graphId": "ctl.human-oversight",
+  "cells": {
+   "owasp": [
+    "LLM03:2026",
+    1
+   ],
+   "sg": [
+    "Model Framework: human involvement",
+    1
+   ],
+   "uk": [
+    "UK GDPR Arts. 22A–22D",
+    2
+   ]
+  }
+ },
+ {
+  "id": "robust",
+  "name": "Accuracy, robustness and adversarial testing",
+  "graphId": "ctl.accuracy-robustness-testing",
+  "cells": {
+   "owasp": [
+    "ML01",
+    1
+   ],
+   "sg": [
+    "GenAI framework: testing and assurance",
+    1
+   ],
+   "uk": [
+    "PRA SS1/23 (banks)",
+    2
+   ]
+  }
+ },
+ {
+  "id": "security",
+  "name": "Security testing (prompt injection, poisoning)",
+  "graphId": "ctl.adversarial-testing",
+  "cells": {
+   "owasp": [
+    "LLM01:2026, LLM05:2026, ML02",
+    1
+   ],
+   "sg": [
+    "CSA guidelines on securing AI systems",
+    1
+   ],
+   "uk": [
+    "AI Cyber Security Code of Practice (2025)",
+    1
+   ]
+  }
+ },
+ {
+  "id": "privilege",
+  "name": "Least privilege for agents and tools",
+  "graphId": null,
+  "cells": {
+   "eu": null,
+   "us": null,
+   "nist": [
+    "MAP 3.5",
+    1
+   ],
+   "iso": [
+    "A.4",
+    2
+   ],
+   "owasp": [
+    "LLM03:2026, ASI03",
+    1
+   ],
+   "gdpr": [
+    "Arts. 5, 32",
+    2
+   ],
+   "cn": null,
+   "kr": null,
+   "sg": [
+    "CSA guidelines on securing AI systems",
+    1
+   ],
+   "uk": [
+    "UK GDPR Arts. 5, 32",
+    2
+   ]
+  }
+ },
+ {
+  "id": "monitor",
+  "name": "Post-deployment monitoring and drift",
+  "graphId": "ctl.post-market-monitoring",
+  "cells": {
+   "owasp": [
+    "ML08",
+    1
+   ],
+   "sg": [
+    "Model Framework: operations management",
+    1
+   ],
+   "uk": [
+    "MHRA post-market surveillance (medical)",
+    2
+   ]
+  }
+ },
+ {
+  "id": "incident",
+  "name": "Incident reporting",
+  "graphId": "ctl.incident-reporting",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "GenAI framework: incident reporting",
+    1
+   ],
+   "uk": [
+    "UK GDPR Art. 33",
+    3
+   ]
+  }
+ },
+ {
+  "id": "explain",
+  "name": "Explanation and appeal for individuals",
+  "graphId": "ctl.explanation-of-decisions",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "MAS FEAT: transparency",
+    1
+   ],
+   "uk": [
+    "UK GDPR Arts. 22A–22D",
+    2
+   ]
+  }
+ },
+ {
+  "id": "literacy",
+  "name": "AI literacy training",
+  "graphId": "ctl.ai-literacy-training",
+  "cells": {
+   "owasp": null,
+   "sg": [
+    "Model Framework: internal governance",
+    1
+   ],
+   "uk": null
+  }
+ },
+ {
+  "id": "vendor",
+  "name": "Third-party and vendor assessment",
+  "graphId": "ctl.vendor-due-diligence",
+  "cells": {
+   "owasp": [
+    "LLM04:2026, ML06",
+    1
+   ],
+   "sg": null,
+   "uk": null
+  }
+ },
+ {
+  "id": "change",
+  "name": "Change management and re-assessment",
+  "graphId": "ctl.qms",
+  "cells": {
+   "owasp": [
+    "ASI05",
+    1
+   ],
+   "sg": [
+    "Model Framework: operations management",
+    1
+   ],
+   "uk": null
+  }
+ }
+]

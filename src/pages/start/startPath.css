@@ -1,0 +1,29 @@
+/* /start/ paths: text sizes and the step icon on top of the shared Path (components/stage/path.css). Tokens only, logical properties. */
+.start-path { max-inline-size: none; }
+.start-path .pth-li { padding-block-end: var(--space-4); }
+.start-path .pth-li:last-child { padding-block-end: 0; }
+.start-path .pth-label { font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.3; }
+.start-path .pth-li--todo .pth-label { color: var(--ink); font-weight: 600; }
+.start-path .pth-body { gap: var(--space-1); padding-block-start: 2px; }
+/* sentences are never below --fs-copy */
+.start-path .pth-meta { font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink2); max-inline-size: var(--measure); }
+.start-path .pth-next { font-size: var(--fs-label); line-height: var(--lh-label); }
+.start-path .pth-state { display: block; }
+.start-path .pth-state:empty { display: none; }
+
+/* the label: icon tile, then the link */
+.start-lab { display: inline-flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
+.start-ico { display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; border-radius: var(--radius-control); border: 1px solid var(--line); background: var(--paper); color: var(--accent); }
+.start-path--seq .pth-label { font-size: var(--fs-copy); font-family: inherit; }
+
+/* from 1200 px the lead sits beside the path: the path starts at the top of the section */
+@media (min-width: 1200px) {
+  .start-main { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-7); grid-template-rows: auto auto 1fr; align-items: start; }
+  .start-main > h2, .start-main > .start-main-lead { grid-column: 1; }
+  .start-main > .start-steps { grid-column: 2; grid-row: 1 / span 3; margin-block-start: 0; }
+  .start-main > .start-main-lead { align-self: start; }
+}
+
+@media (max-width: 859px) {
+  .start-path .pth-meta { max-inline-size: none; }
+}

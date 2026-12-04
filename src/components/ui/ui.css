@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Shared UI parts (spec 4.6): PageHeader, FactStrip, Entry, Disclosure, Status, MarginNote, FrameViewer.
+   Prefix ui-. Tokens only (TOKENS.md), logical properties only, so right-to-left follows by itself.
+   Breakpoints 860 and 1200 px.
+   ========================================================================== */
+
+/* ---------- page header ---------- */
+.ui-ph { display: grid; justify-items: start; gap: var(--space-3); padding-block: var(--space-4) var(--space-5); min-width: 0; }
+.ui-ph > * { min-width: 0; max-inline-size: 100%; }
+.ui-ph .crumbs { margin-block: 0; }
+.ui-ph-title { max-inline-size: 28ch; margin: 0; }
+.ui-ph-lead { max-inline-size: 68ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink2); }
+.ui-ph-lead > p { margin: 0; }
+.ui-ph-lead > * + * { margin-block-start: var(--space-2); }
+.ui-ph-note { max-inline-size: 68ch; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); }
+.ui-ph-note > p { margin: 0; }
+.ui-ph-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-2); }
+.ui-ph .ui-facts { margin-block-start: var(--space-3); }
+@media (min-width: 860px) { .ui-ph-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); } }
+@media (max-width: 859px) {
+  .ui-ph-actions { inline-size: 100%; }
+  .ui-ph-actions > * { flex: 1 1 100%; justify-content: center; text-align: center; }
+}
+
+/* ---------- fact strip ---------- */
+.ui-facts { display: grid; grid-template-columns: repeat(var(--ui-n, 4), minmax(0, 1fr)); inline-size: 100%; margin: 0; border-block: 2px solid var(--ink); }
+.ui-fact { min-width: 0; margin: 0; padding: var(--space-3) var(--space-4); border-inline-start: 1px solid var(--line); overflow-wrap: break-word; }
+.ui-fact:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.ui-fact dt { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); }
+.ui-fact dd { margin: 0; }
+.ui-fact-value { margin-block-start: 2px; font-size: var(--fs-copy); line-height: 1.4; font-weight: 600; color: var(--ink); }
+.ui-fact-note { margin-block-start: 2px; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); }
+@media (max-width: 859px) {
+  .ui-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui-fact:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .ui-fact:nth-child(even) { padding-inline-end: 0; }
+  .ui-fact:nth-child(n+3) { border-block-start: 1px solid var(--line); }
+}
+@media (max-width: 399px) {
+  .ui-facts { grid-template-columns: minmax(0, 1fr); }
+  .ui-fact { padding-inline: 0; border-inline-start: 0; }
+  .ui-fact:nth-child(n+2) { border-block-start: 1px solid var(--line); }
+}
+
+/* ---------- entries ---------- */
+.ui-entries { list-style: none; margin: 0; padding: 0; }
+.ui-entry { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-3); border-block-start: 1px solid var(--line); min-width: 0; }
+/* no reference in the margin: the text takes the whole row instead of the 104 px reference column */
+.ui-entry--noref { grid-template-columns: minmax(0, 1fr); }
+.ui-entry-ref { padding-block-start: 2px; font-family: var(--mono); font-size: var(--fs-label); line-height: 1.6; color: var(--muted); overflow-wrap: break-word; min-width: 0; }
+.ui-entry-ref--date { color: var(--rubric); }
+.ui-entry-main { min-width: 0; }
+.ui-entry-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0; font-size: var(--fs-h3); line-height: 1.35; }
+.ui-entry-status { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); }
+.ui-entry-text { margin-block-start: 2px; font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink2); max-inline-size: var(--measure); }
+.ui-entry-text > * { margin-block: 0; }
+.ui-entry-text > * + * { margin-block-start: var(--space-2); }
+@media (max-width: 859px) {
+  .ui-entry { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* ---------- disclosure ---------- */
+.ui-disc { border-block-start: 1px solid var(--line); min-width: 0; }
+.ui-disc-sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-block-size: 44px; padding-block: var(--space-2); list-style: none; cursor: pointer; color: var(--ink); }
+.ui-disc-sum::-webkit-details-marker { display: none; }
+.ui-disc-sum::before { content: ''; flex: none; inline-size: 18px; block-size: 18px; color: var(--muted); background: currentColor; -webkit-mask: var(--ico-plus) center / contain no-repeat; mask: var(--ico-plus) center / contain no-repeat; }
+.ui-disc[open] > .ui-disc-sum::before { -webkit-mask-image: var(--ico-minus); mask-image: var(--ico-minus); }
+.ui-disc-title { display: inline; margin: 0; font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.35; font-weight: 600; color: var(--ink); }
+.ui-disc-count { font-size: var(--fs-label); color: var(--muted); }
+.ui-disc-sum:hover .ui-disc-title { color: var(--accent); }
+.ui-disc-sum:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-label); }
+.ui-disc-body { padding-block: 0 var(--space-4); padding-inline-start: calc(18px + var(--space-3)); font-size: var(--fs-copy); line-height: var(--lh-copy); min-width: 0; }
+.ui-disc > .ui-disc-body > .ui-disc { margin-block-start: var(--space-2); }
+.ui-open-all { min-block-size: 44px; }
+@media print {
+  .ui-disc::details-content { content-visibility: visible; display: block; }
+  .ui-disc-sum::before { content: none; }
+  .ui-disc-sum { padding-inline: 0; cursor: auto; }
+}
+
+/* ---------- status ---------- */
+.ui-status { font-family: var(--sans); display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px 1px 7px; border-radius: var(--radius-label); border: 1px solid transparent; font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 600; white-space: nowrap; inline-size: fit-content; max-inline-size: 100%; vertical-align: middle; }
+.ui-status-ico { flex: none; }
+.ui-status-word { min-width: 0; }
+@media (max-width: 479px) { .ui-status { white-space: normal; } }
+/* the pattern differs per tone, so the tone never rests on colour alone */
+.ui-status--now { color: var(--status-now-ink); background: var(--status-now-bg); }
+.ui-status--next { color: var(--status-next-ink); background: repeating-linear-gradient(135deg, var(--status-next-bg) 0 6px, color-mix(in srgb, var(--status-next-bg) 70%, var(--bg)) 6px 9px); }
+.ui-status--check { color: var(--status-check-ink); background: var(--status-check-bg); border-style: dotted; border-color: currentColor; }
+.ui-status--none { color: var(--status-none-ink); background: var(--status-none-bg); border-color: var(--line); }
+.ui-status--draft { color: var(--draft-ink); background: var(--draft-bg); border-style: dashed; border-color: currentColor; }
+/* the shared review badge still carries the older `pill draft` classes that other specs use: win over them */
+.ui-status.ui-status--draft.pill { padding: 1px 9px 1px 7px; border-radius: var(--radius-label); font-size: var(--fs-meta); font-weight: 600; color: var(--draft-ink); background: var(--draft-bg); border: 1px dashed currentColor; }
+/* in tables: no fill, one line, the icon and the word remain */
+:is(td, th) .ui-status, .ui-status--plain { background: none; border-color: transparent; padding-inline: 0; }
+
+/* ---------- margin note ---------- */
+.ui-note { border-block-start: 2px solid var(--ink); padding-block-start: var(--space-2); margin-block-end: var(--space-5); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink2); min-width: 0; }
+.ui-note-t { margin: 0; font-weight: 700; color: var(--ink); }
+.ui-note-b > * { margin-block: 0; }
+.ui-note-b > * + * { margin-block-start: var(--space-2); }
+.ui-margin { display: block; min-width: 0; }
+.ui-margin-main { min-width: 0; }
+.ui-margin-notes:empty { display: none; }
+@media (min-width: 1200px) {
+  .ui-margin { display: grid; grid-template-columns: minmax(0, 1fr) 264px; column-gap: var(--space-6); align-items: start; }
+  .ui-margin-notes { grid-column: 2; grid-row: 1; }
+  .ui-margin-main { grid-column: 1; grid-row: 1; }
+}
+
+/* ---------- frame viewer ---------- */
+.ui-fv { display: grid; gap: var(--space-4); min-width: 0; }
+.ui-fv-nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); counter-reset: none; }
+.ui-fv-nav a { display: inline-flex; align-items: baseline; gap: var(--space-2); min-block-size: 24px; padding-block: var(--space-1); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); text-decoration: none; border-block-end: 2px solid transparent; }
+.ui-fv-nav a:hover { color: var(--ink); }
+.ui-fv-nav a[aria-current='true'] { color: var(--ink); font-weight: 600; border-block-end-color: var(--ink); }
+.ui-fv-n { font-family: var(--mono); color: var(--rubric); }
+.ui-fv-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.ui-fv-pos { font-size: var(--fs-label); color: var(--muted); }
+.ui-fv-all { margin-inline-start: auto; }
+.ui-fv-tools .btn { min-block-size: 44px; }
+.ui-fv-tools .btn[disabled] { opacity: .5; }
+.ui-fv-frame { display: grid; gap: var(--space-3); min-width: 0; padding-block-start: var(--space-4); border-block-start: 1px solid var(--line); }
+.ui-fv-frame[hidden] { display: none; }
+.ui-fv-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+.ui-fv-title { margin: 0; font-size: var(--fs-h3); line-height: 1.35; }
+.ui-fv-labels { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-inline-start: auto; }
+.ui-fv-body { min-width: 0; overflow-x: auto; }
+.ui-fv-how { border-block-start: 2px solid var(--ink); padding-block-start: var(--space-2); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink2); max-inline-size: var(--measure); }
+@media print {
+  .ui-fv-frame[hidden] { display: grid !important; }
+  .ui-fv-frame { break-inside: avoid; }
+  .ui-fv-body { overflow: visible; }
+}
+

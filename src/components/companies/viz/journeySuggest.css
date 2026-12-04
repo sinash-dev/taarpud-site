@@ -1,0 +1,4 @@
+/* A marked stage with a word ("Suggested for your answers"): outline plus label, never colour alone. */
+.fcv-j-step.fcv-j-current, .fcv-j-layer.fcv-j-current { outline: 3px solid var(--accent); outline-offset: 3px; border-color: var(--accent); }
+.fcv-j-flag { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--accent); border-radius: var(--radius-label); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 700; color: var(--ink); background: var(--paper); }
+.fcv-j-layer > .fcv-j-flag { grid-column: 1 / -1; justify-self: start; }

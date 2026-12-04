@@ -1,0 +1,24 @@
+/* Date rail: an axis of any length with stacked marks, and the same dates written out below. Time runs left to right in every language. */
+.rail { display: grid; gap: var(--space-3); }
+.rail-axis { position: relative; block-size: calc(var(--rail-rows, 1) * var(--rail-row, 26px) + 44px); margin-inline: var(--space-4); }
+.rail-line { position: absolute; inset-inline: 0; inset-block-end: 22px; block-size: 2px; background: var(--line-strong); }
+.rail-tick { position: absolute; inset-block-end: 0; transform: translateX(-50%); font-size: var(--fs-meta); line-height: 1; color: var(--muted); }
+.rail-tick::before { content: ''; position: absolute; inset-inline-start: 50%; inset-block-end: 100%; margin-block-end: 4px; inline-size: 1px; block-size: 8px; background: var(--line-strong); }
+.rail-today { position: absolute; inset-block: 0 22px; padding-inline-start: var(--space-1); font-size: var(--fs-meta); line-height: 1.4; color: var(--rubric); border-inline-start: 1px dashed var(--rubric); }
+.rail-bracket { position: absolute; inset-block-end: 20px; block-size: 6px; border-radius: 3px; background: var(--accent-soft); border: 1px solid var(--accent); }
+.rail-mk { position: absolute; inset-block-end: 23px; transform: translateX(-50%); display: grid; justify-items: center; }
+.rail-mk::before { content: ''; order: 2; inline-size: 1px; block-size: calc(var(--row, 0) * var(--rail-row, 26px) + 6px); background: var(--line-strong); }
+.rail-mk > span { order: 1; display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); color: var(--ink); font-size: var(--fs-meta); line-height: 1; font-family: var(--mono); }
+.rail-mk--ends > span { border-radius: 4px; }
+.rail-mk--event > span { border-color: var(--rubric); }
+
+.rail-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.rail-li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--space-3); align-items: baseline; padding-block: var(--space-2); border-block-start: 1px solid var(--line); }
+.rail-n { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; border: 1.5px solid var(--accent); font-family: var(--mono); font-size: var(--fs-meta); line-height: 1; }
+.rail-row { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink2); }
+.rail-date { color: var(--rubric); font-weight: 600; }
+.rail-what { min-inline-size: 0; overflow-wrap: break-word; }
+.rail-caption { margin: 0; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); }
+
+/* narrow screens: the list is the figure */
+@media (max-width: 479px) { .rail-axis { display: none; } }

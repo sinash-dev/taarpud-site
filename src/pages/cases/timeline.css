@@ -1,0 +1,60 @@
+/* Case library, timeline view: a true time axis, one dot per case. Tokens only; logical properties; breakpoints 860 and 1200 px.
+   Time runs left to right whatever the page direction, so the plot and its scroll box are forced to ltr. */
+.tlx { --pitch: 28px; margin-block-end: var(--space-5); }
+@media (pointer: coarse) { .tlx { --pitch: 44px; } }
+.tlx-key { margin-block-end: var(--space-4); }
+.tlx-scroll { direction: ltr; overflow-x: auto; overscroll-behavior-x: contain;
+  background:
+    linear-gradient(to right, var(--stage-void) 30%, transparent) 0 0 / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--stage-void) 30%, transparent) 100% 0 / 40px 100% no-repeat local,
+    linear-gradient(to right, var(--ink2), transparent) 0 0 / 10px 100% no-repeat scroll,
+    linear-gradient(to left, var(--ink2), transparent) 100% 0 / 10px 100% no-repeat scroll; }
+.tlx-plot { direction: ltr; list-style: none; margin: 0; padding: 0; display: block; }
+.tlx-year { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; min-block-size: 28px; border-block-end: 1px solid var(--stage-grid); }
+.tlx-year.is-empty { min-block-size: 24px; }
+.tlx-yr { font-family: var(--mono); font-size: var(--fs-meta); line-height: 1; color: var(--ink2); padding-inline-end: var(--space-3); text-align: end; border-inline-end: 2px solid var(--line-strong); align-self: stretch; display: flex; align-items: center; justify-content: flex-end; }
+.tlx-year.is-empty .tlx-yr { color: var(--muted); }
+.tlx-dots { list-style: none; margin: 0; padding: 0; padding-inline-start: var(--space-2); display: flex; flex-wrap: wrap; }
+.tlx-dots > li { inline-size: 44px; }
+.tlx-dot { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 44px; padding: 0; border: 0; background: none; border-radius: var(--radius-control); }
+.tlx-pip { display: block; inline-size: 18px; block-size: 18px; border-radius: 50%; box-shadow: 0 0 0 1px var(--stage-void); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.tlx-dot:hover .tlx-pip, .tlx-dot.on .tlx-pip { box-shadow: 0 0 0 2px var(--stage-void), 0 0 0 4px var(--ink); }
+.tlx-dot:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+.tlx-card { position: sticky; inset-block-end: var(--space-2); z-index: 2; margin-block-start: var(--space-4); min-block-size: 96px; padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-2); align-content: start; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--pop); box-shadow: var(--elev-menu); }
+.tlx-card p { margin: 0; }
+.tlx-card-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.tlx-card-y { font-size: var(--fs-label); color: var(--rubric); }
+.tlx-card-t { font-family: var(--serif); font-weight: 600; font-size: var(--fs-h3); line-height: 1.35; color: var(--ink); }
+.tlx-card-m { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink2); }
+.tlx-card-x { font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink2); max-inline-size: var(--measure); }
+.tlx-card-a { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--fs-copy); }
+.tlx-card-a .btn { min-block-size: 44px; }
+.tlx-card-a a { display: inline-block; padding-block: var(--space-2); }
+@media (max-width: 859.98px) {
+  .tlx-card { padding: var(--space-2) var(--space-3); gap: var(--space-1); min-block-size: 0; }
+  .tlx-card-t { font-size: var(--fs-copy); }
+  .tlx-card-x { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .tlx-card-a { gap: 0 var(--space-4); }
+  .tlx-card-a a { padding-block: var(--space-3); }
+}
+
+/* from 860 px: the years run across, the dots stack down from the axis */
+@media (min-width: 860px) {
+  .tlx-scroll { padding-block-end: var(--space-2); }
+  .tlx-plot { display: grid; grid-template-columns: repeat(var(--years), minmax(44px, 1fr)); }
+  .tlx-year { display: flex; flex-direction: column; align-items: stretch; border-block-end: 0; border-inline-start: 1px solid var(--stage-grid); }
+  .tlx-year:nth-child(5n+1) { border-inline-start-color: var(--line-strong); }
+  .tlx-year.is-empty { min-block-size: 0; }
+  .tlx-yr { align-self: auto; justify-content: center; padding: var(--space-2) 0; text-align: center; border-inline-end: 0; border-block-end: 2px solid var(--line-strong); }
+  .tlx-dots { display: block; padding: 0; min-block-size: calc(var(--rows) * var(--pitch)); }
+  .tlx-dots > li { inline-size: 100%; }
+  .tlx-dot { block-size: var(--pitch); }
+  .tlx-card { position: static; box-shadow: none; }
+}
+
+@media (forced-colors: active) {
+  .tlx-pip { forced-color-adjust: none; border: 2px solid CanvasText; }
+  .tlx-yr { border-color: CanvasText; }
+}
+@media print { .tlx { display: none; } }

@@ -1,0 +1,79 @@
+/* ==========================================================================
+   /toolkit/ pictures: the stage map as a chevron path, and a page silhouette on every template card.
+   Tokens only, logical properties only. The old `.tk-map` / `.tk-stage` rules in 10-pages.css still match the stage <li>
+   (its class stays for the tests), so every property they set is restated here with a more specific selector.
+   Nothing moves: no entrance animation, no hover lift.
+   ========================================================================== */
+
+/* ---------- the stage map ---------- */
+.tkm { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.tkm > .tk-stage { position: static; display: grid; align-content: start; gap: var(--space-2); padding: 0; border: 0; border-radius: 0; background: none; min-inline-size: 0; max-inline-size: none; }
+/* the connector of the old design is gone on wide screens; narrow screens get an arrow that points down the path */
+.tkm > .tk-stage:not(:last-child)::after { content: none; }
+[dir='rtl'] .tkm > .tk-stage:not(:last-child)::after { content: none; }
+
+.tkm-h { display: flex; align-items: center; gap: var(--space-3); min-block-size: 64px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); }
+.tkm-h b { display: block; font-size: var(--fs-label); line-height: 1.3; font-weight: 700; }
+.tkm-n { display: grid; place-items: center; flex: none; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--on-accent); color: var(--accent); font: 700 var(--fs-meta) var(--mono); }
+.tkm-t { display: grid; gap: 2px; min-inline-size: 0; flex: 1 1 auto; }
+.tkm-ct { display: block; font-size: var(--fs-meta); line-height: 1.3; font-weight: 600; }
+
+.tkm-body { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-panel); background: var(--paper); }
+.tkm-body > p { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); }
+.tkm .tkm-body ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.tkm .tkm-body li { max-inline-size: none; }
+.tkm .tk-chip { border-color: var(--line-strong); }
+.tkm .tk-chip:hover { border-color: var(--ink); }
+.tkm .tk-chip.pack { border-inline-start: 4px solid var(--tk-c, var(--ink)); }
+.tk-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* below 1200 px the path runs down the page: an arrow between the stages */
+@media (max-width: 1199px) {
+  .tkm > .tk-stage:not(:last-child)::after,
+  [dir='rtl'] .tkm > .tk-stage:not(:last-child)::after { content: ''; display: block; position: static; inline-size: 0; block-size: 0; background: none; margin-block-start: var(--space-1); margin-inline: var(--space-4); border-inline: 12px solid transparent; border-block-start: 11px solid var(--accent); }
+}
+
+/* from 1200 px the five stages run across, each heading a chevron that points to the next */
+@media (min-width: 1200px) {
+  .tkm { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); align-items: stretch; }
+  .tkm > .tk-stage { grid-template-rows: auto minmax(0, 1fr); }
+  .tkm-h { padding-inline: 26px 22px; border-radius: 0; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+  .tkm > .tk-stage:first-child .tkm-h { padding-inline-start: var(--space-4); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+  [dir='rtl'] .tkm-h { clip-path: polygon(100% 0, 16px 0, 0 50%, 16px 100%, 100% 100%, calc(100% - 16px) 50%); }
+  [dir='rtl'] .tkm > .tk-stage:first-child .tkm-h { clip-path: polygon(100% 0, 16px 0, 0 50%, 16px 100%, 100% 100%); }
+  .tkm .tkm-body ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .tkm-h { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+@media print { .tkm-h { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* ---------- the cards ---------- */
+.tk-grid { align-items: stretch; }
+.tk .tk-top { display: flex; align-items: flex-start; gap: var(--space-4); min-inline-size: 0; }
+.tk .tk-id { display: grid; gap: var(--space-1); min-inline-size: 0; align-content: start; }
+.tk .tk-id .tk-t { margin: 0; overflow-wrap: break-word; }
+.tk .tk-id .label { margin: 0; }
+.tk--pack { border-block-start: 4px solid var(--tk-c, var(--accent)); }
+.tk-thumb { flex: none; inline-size: 56px; block-size: 72px; --tk-ink: var(--tk-c, var(--ink2)); }
+[dir='rtl'] .tk-thumb { transform: scaleX(-1); }
+.tk-pg { fill: var(--paper2); stroke: var(--line-strong); stroke-width: 1.5; stroke-linejoin: round; }
+.tk-fold { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1.2; stroke-linejoin: round; }
+.tk-ln { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.tk-bar { fill: var(--tk-ink); }
+.tk-bar--s { opacity: 0.7; }
+.tk-txt { fill: var(--line-strong); }
+.tk-fill { fill: color-mix(in srgb, var(--tk-ink) 30%, transparent); }
+.tk-box { fill: var(--paper); stroke: var(--ink2); stroke-width: 1.1; }
+.tk-box--on { fill: var(--tk-ink); stroke: var(--tk-ink); }
+.tk-tick { fill: none; stroke: var(--paper); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tk-field { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1; }
+@media print { .tk-thumb { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media (forced-colors: active) {
+  .tk-thumb { forced-color-adjust: none; }
+  .tk-pg, .tk-fold, .tk-field, .tk-box { fill: Canvas; stroke: CanvasText; }
+  .tk-bar, .tk-box--on { fill: CanvasText; stroke: CanvasText; }
+  .tk-txt { fill: GrayText; }
+  .tk-ln { stroke: CanvasText; }
+  .tk-fill { fill: GrayText; }
+}

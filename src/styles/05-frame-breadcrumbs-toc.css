@@ -1,0 +1,30 @@
+/* ---------- breadcrumbs and table of contents ---------- */
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1); padding: 0; margin: 0; }
+.crumbs li + li::before { content: ""; display: inline-block; inline-size: 14px; block-size: 14px; vertical-align: -2px; margin-inline-end: var(--space-1); color: var(--muted); background: currentColor; -webkit-mask: var(--ico-right) center / contain no-repeat; mask: var(--ico-right) center / contain no-repeat; }
+[dir='rtl'] .crumbs li + li::before { transform: scaleX(-1); }
+
+/* Contents: below 1200 px a disclosure, "On this page (7)", closed at first, full labels, not sticky. */
+.toc { background: var(--bg); border-bottom: 1px solid var(--line); }
+.toc-d { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.toc-sum { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; font-size: var(--fs-label); font-weight: 600; color: var(--ink); }
+.toc-n { margin-inline-start: .3em; font-weight: 400; }
+.toc-sum::-webkit-details-marker { display: none; }
+.toc-sum::before { content: ""; display: inline-block; inline-size: 16px; block-size: 16px; flex: none; margin-inline-end: var(--space-2); background: currentColor; -webkit-mask: var(--ico-down) center / contain no-repeat; mask: var(--ico-down) center / contain no-repeat; transform: rotate(-90deg); transition: transform var(--dur-1) var(--ease-out); }
+[dir='rtl'] .toc-sum::before { transform: rotate(90deg); }
+.toc-d[open] > .toc-sum::before, [dir='rtl'] .toc-d[open] > .toc-sum::before { transform: none; }
+.toc-d ul { list-style: none; margin: 0; padding: 0 0 var(--space-3); display: grid; }
+.toc a { display: block; padding: var(--space-2) var(--space-3); border-inline-start: 2px solid var(--line); font-size: var(--fs-label); line-height: 1.4; font-weight: 500; color: var(--muted); }
+.toc a:hover { color: var(--ink); text-decoration: none; }
+.toc a.on { color: var(--ink); font-weight: 600; border-inline-start-color: var(--ink); }
+@media (max-width: 859px) { .toc-d { width: calc(100% - 32px); } }
+
+/* From 1200 px, inside a `with-rail` grid, it is a rail: always open, sticky below the header, on the inline start. */
+@media (min-width: 1200px) {
+  .with-rail { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: var(--space-6); width: min(1240px, 100% - 48px); margin: 0 auto; }
+  .with-rail > .rail-main .wrap { width: 100%; }
+  .with-rail > .toc { position: sticky; top: 76px; align-self: start; background: none; border: none; margin-top: 52px; }
+  .with-rail .toc-d { width: auto; margin: 0; }
+  .with-rail .toc-sum { min-height: 0; margin-bottom: var(--space-2); font-weight: 400; color: var(--muted); pointer-events: none; cursor: default; }
+  .with-rail .toc-sum::before, .with-rail .toc-n { display: none; }
+  .with-rail .toc-d ul { padding: 0; }
+}

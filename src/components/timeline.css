@@ -1,0 +1,20 @@
+/* Vertical timeline and roadmap: ruled entries from the shared Entry (ui.css). Tokens only, logical properties. */
+.tl-list .ui-entry-title { font-family: var(--sans); font-size: var(--fs-copy); line-height: var(--lh-copy); font-weight: 400; max-inline-size: var(--measure); }
+.tl-list .ui-entry-ref { white-space: nowrap; }
+.tl-today { display: block; inline-size: 100%; box-sizing: border-box; margin-block: var(--space-3); padding-block: var(--space-1); border-block-start: 2px solid var(--rubric); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--rubric); }
+.tl-steps .ui-entry-ref { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 700; color: var(--rubric); line-height: 1.35; padding-block-start: 0; }
+.tl-steps .ui-entry-title { font-family: var(--sans); font-size: var(--fs-copy); font-weight: 700; }
+@media (max-width: 859px) { .tl-list .ui-entry-ref { white-space: normal; } }
+
+/* worldwide timeline */
+.wt2 { min-width: 0; }
+.wt2-years { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-block-end: var(--space-4); }
+.wt2-years a { display: inline-flex; align-items: center; min-block-size: 32px; padding-inline: var(--space-1); font-size: var(--fs-label); color: var(--ink); border-block-end: 2px solid var(--line-strong); text-decoration: none; }
+.wt2-years a:hover { border-block-end-color: var(--rubric); }
+.wt2-year { margin-block-start: var(--space-5); min-width: 0; }
+.wt2-y { margin: 0 0 var(--space-2); font-size: var(--fs-h2); line-height: 1.25; color: var(--rubric); }
+.wt2-fw { text-decoration: none; }
+.wt2 .tl-list .ui-entry-title { gap: var(--space-1) var(--space-3); align-items: baseline; }
+
+.tl-steps .ui-entry { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-3); }
+@media (max-width: 859px) { .tl-steps .ui-entry { grid-template-columns: 32px minmax(0, 1fr); } }

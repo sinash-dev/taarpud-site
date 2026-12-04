@@ -1,0 +1,116 @@
+/* The example page (/model/<id>/): "the annotated page". Tokens only, logical properties, breakpoints 860 and 1200 px. */
+.m-page { padding-block-end: var(--space-7); }
+.m-wrap { min-width: 0; }
+/* the header spans the whole wrap, like the offer pages (HeadedRail); the contents rail starts level with the first section */
+.m-head { width: min(1200px, 100% - 48px); margin-inline: auto; padding-block-start: var(--space-4); min-width: 0; }
+@media (min-width: 1200px) { .m-head { width: min(1240px, 100% - 48px); } }
+@media (max-width: 859px) { .m-head { width: calc(100% - 32px); } }
+.m-head .ui-ph { padding-block-end: var(--space-4); }
+.m-head .ui-ph-title { max-inline-size: none; }
+.m-head + .with-rail > .toc { margin-block-start: var(--space-5); }
+.m-type { color: var(--muted); font-size: var(--fs-body); }
+.m-short { max-inline-size: 68ch; }
+.m-fact { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.m-fact .swatch { flex: none; }
+
+/* sections: a ruled stripe each, equal gaps */
+.section.m-sec { padding-block: var(--space-5) var(--space-6); border-block-start: 1px solid var(--line-strong); }
+.m-h { margin: 0 0 var(--space-2); font-size: var(--fs-h2); line-height: 1.25; }
+.m-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.m-two > * { min-width: 0; }
+.m-col { min-width: 0; }
+.m-end { padding-block-start: var(--space-5); }
+.m-discuss { margin-block-start: var(--space-4); }
+@media (min-width: 860px) {
+  .m-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+}
+
+/* E-02: the result line stays with the controls. Sticky inside the simulation section, never taller than a fifth of the screen. */
+.m-result {
+  position: sticky; inset-block-start: 65px; z-index: 5; /* just under the sticky header (64 px and its rule) */
+  margin-block: var(--space-3);
+  padding: var(--space-2) 0;
+  max-block-size: 20vh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); color: var(--ink);
+  border-block: 2px solid var(--ink);
+  font-size: var(--fs-copy); line-height: var(--lh-copy);
+  overflow-wrap: break-word;
+}
+.m-result:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.m-result strong { font-weight: 700; }
+
+/* the stage and the controls: two columns with at least 380 px each; one column below that */
+.try-grid.m-try { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) {
+  .try-grid.m-try { grid-template-columns: minmax(380px, 1.5fr) minmax(380px, 1fr); gap: var(--space-5); }
+}
+/* the stage sticks below the result line */
+.m-try .sticky-fig { inset-block-start: 144px; }
+
+/* the rules: tabs, then duties as entries with the article in the margin */
+.m-rules .tabs { margin-block-start: var(--space-4); }
+.m-panel { border-block-start: 2px solid var(--ink); padding-block: var(--space-4); min-width: 0; }
+.m-fw-name { margin: 0 0 var(--space-2); font-family: var(--serif); font-weight: 600; font-size: var(--fs-h3); line-height: 1.35; }
+.m-fw-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block-end: var(--space-3); }
+.m-fw-sum { max-inline-size: var(--measure); margin-block: 0 var(--space-4); }
+.m-asks { margin: 0 0 var(--space-1); font-size: var(--fs-label); font-weight: 600; color: var(--muted); font-family: var(--sans); }
+.m-duties .ui-entry-title { font-family: var(--sans); font-size: var(--fs-copy); line-height: var(--lh-copy); font-weight: 600; }
+.m-duties .req-sg { color: var(--ink2); font-size: var(--fs-copy); line-height: var(--lh-copy); }
+.m-duties .req-sg .pill { margin-inline-end: var(--space-2); }
+.m-more { margin-block-start: var(--space-4); }
+.m-cases .ui-entry-title { font-size: var(--fs-h3); }
+
+@media print {
+  .m-result { position: static; max-block-size: none; }
+  .m-rules .tabs { display: none; }
+  .m-rules .m-panel[hidden] { display: block !important; }
+}
+
+/* anchors inside the simulation section land below the sticky result line as well */
+#results, #residual { scroll-margin-block-start: calc(var(--space-8) + var(--space-3)); }
+.m-chips { margin-block-start: 0; }
+.m-head .ui-ph-lead > .m-chips { margin-block-start: var(--space-3); }
+.m-head .ui-ph-lead > .m-short { margin-block-start: var(--space-4); }
+
+/* Risk level rows (E-03): bar = now, tick = as designed. Tokens only. */
+.rr-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.rr-row { display: grid; grid-template-columns: minmax(104px, 150px) minmax(0, 1fr) minmax(88px, 128px); gap: var(--space-1) var(--space-3); align-items: center; font-size: var(--fs-label); line-height: var(--lh-label); }
+.rr-name { color: var(--ink); overflow-wrap: break-word; }
+.rr-track { position: relative; block-size: 10px; border-radius: var(--radius-label); background: var(--wash-3); }
+.rr-fill { block-size: 10px; border-radius: var(--radius-label); }
+.rr-tick { position: absolute; inset-block: -5px; inline-size: 3px; margin-inline-start: -1px; background: var(--ink); border-radius: 1px; box-shadow: 0 0 0 1px var(--paper); }
+.rr-val { display: block; color: var(--ink); }
+.rr-val b { font-weight: 700; }
+.rr-num { font-weight: 600; }
+.rr-was { color: var(--muted); }
+.rr-faded .rr-name, .rr-faded .rr-val { color: var(--muted); }
+.rr-faded .rr-track { opacity: .55; }
+.rr-was { display: block; }
+@media (max-width: 560px) {
+  .rr-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .rr-track { grid-column: 1 / -1; grid-row: 2; }
+}
+.tradeoff-line { margin: 0; font-size: var(--fs-copy); line-height: var(--lh-copy); color: var(--ink); }
+.tradeoff-line b { font-weight: 700; }
+.results-side .tradeoff.tradeoff-text { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+
+/* Model page: classes moved from inline styles */
+.mod-good { color: var(--good); }
+.mod-bad { color: var(--bad); }
+.mod-mt2 { margin-top: 2px; }
+.mod-mt6 { margin-top: 6px; }
+.mod-mt8 { margin-top: var(--space-2); }
+.mod-mt10 { margin-top: 10px; }
+.mod-mt12 { margin-top: 12px; }
+.mod-mt18 { margin-top: 18px; }
+.mod-mb10 { margin-bottom: 10px; }
+.mod-fw { font-weight: 600; font-size: var(--fs-label); }
+.mod-status { display: flex; gap: var(--space-2); align-items: baseline; }
+.mod-sw-shift { transform: translateY(1px); }
+.mod-measure { margin-top: var(--space-2); max-width: var(--measure); }
+.mod-between { display: flex; justify-content: space-between; align-items: baseline; }
+.mod-block { display: block; }
+.mod-block-t { display: block; margin-top: var(--space-1); }
+.mod-ul { margin: 10px 0 0; padding-inline-start: 18px; }
+.mod-li { margin-bottom: 10px; }
+.mod-margin { margin: var(--space-2) 0 var(--space-4); }

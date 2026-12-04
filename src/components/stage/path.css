@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Path: steps on a line. Vertical by default, horizontal from 860 px with `.pth--h`.
+   Tokens only, logical properties. The line draws once (data-draw), never with reduced motion.
+   ========================================================================== */
+.pth { list-style: none; margin: 0; padding: 0; }
+.pth-li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--space-3); padding-block-end: var(--space-5); min-inline-size: 0; }
+.pth-li:last-child { padding-block-end: 0; }
+
+.pth-mark { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--paper); color: var(--muted); position: relative; z-index: 1; }
+.pth-li--done .pth-mark { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pth-li--next .pth-mark { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* the line to the next step */
+.pth-li::before { content: ''; position: absolute; inset-block: 28px 0; inset-inline-start: 13px; inline-size: 0; border-inline-start: 2px dashed var(--line-strong); transform-origin: 0 0; }
+.pth-li:last-child::before { display: none; }
+.pth-li--done::before { border-inline-start-style: solid; border-inline-start-color: var(--accent); }
+
+/* sequence: numbered markers, plain line, nothing is "done" */
+.pth-num { font-family: var(--mono); font-size: var(--fs-meta); line-height: 1; font-weight: 600; color: var(--ink); }
+.pth--seq .pth-li .pth-mark { border-color: var(--accent); background: var(--paper); color: var(--ink); }
+.pth--seq .pth-li::before { border-inline-start-style: solid; border-inline-start-color: var(--line-strong); }
+.pth--seq .pth-li .pth-label { color: var(--ink); font-weight: 600; }
+@media (min-width: 860px) { .pth--seq.pth--h .pth-li::before { border-block-start-style: solid; border-block-start-color: var(--line-strong); } }
+
+.pth-body { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; padding-block-start: 3px; }
+.pth-label { font-size: var(--fs-copy); line-height: var(--lh-copy); font-weight: 600; color: var(--ink); overflow-wrap: break-word; }
+.pth-li--todo .pth-label { color: var(--ink2); font-weight: 500; }
+.pth-state { display: inline; }
+.pth-next { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--accent); font-weight: 700; }
+.pth-meta { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); }
+.pth-who { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); }
+
+/* horizontal: across from 860 px; below that the same path runs down */
+@media (min-width: 860px) {
+  .pth--h { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+  .pth--h .pth-li { grid-template-columns: minmax(0, 1fr); grid-template-rows: 28px auto; row-gap: var(--space-2); column-gap: 0; padding-block-end: 0; padding-inline-end: var(--space-4); }
+  .pth--h .pth-body { padding-block-start: 0; }
+  .pth--h .pth-li::before { inset-block: 13px auto; inset-inline: 28px 0; inline-size: auto; block-size: 0; border-inline-start: 0; border-block-start: 2px dashed var(--line-strong); }
+  .pth--h .pth-li--done::before { border-block-start-style: solid; border-block-start-color: var(--accent); }
+  html[dir='rtl'] .pth--h .pth-li::before { transform-origin: 100% 0; }
+}
+
+/* the line draws once when the path first scrolls into view */
+.pth[data-draw='pending'] .pth-li::before { transform: scaleY(0); }
+.pth[data-draw='drawn'] .pth-li::before { transition: transform var(--dur-stage) var(--ease-out); transition-delay: calc(var(--i) * 90ms); }
+@media (min-width: 860px) {
+  .pth--h[data-draw='pending'] .pth-li::before { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pth[data-draw] .pth-li::before { transform: none !important; transition: none !important; }
+}
+@media print { .pth-li::before { transform: none !important; } }

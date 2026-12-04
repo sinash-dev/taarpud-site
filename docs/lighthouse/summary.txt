@@ -1,0 +1,10 @@
+home: perf 87, a11y 100, best 100, seo 100 | LCP 3.4 s, TBT 0 ms, CLS 0
+model-credit: perf 87, a11y 100, best 100, seo 100 | LCP 3.4 s, TBT 0 ms, CLS 0
+rules-eu: perf 86, a11y 100, best 100, seo 100 | LCP 3.4 s, TBT 0 ms, CLS 0
+classify: perf 88, a11y 100, best 100, seo 100 | LCP 3.3 s, TBT 0 ms, CLS 0
+start: perf 89, a11y 100, best 100, seo 100 | LCP 3.4 s, TBT 20 ms, CLS 0
+register: perf 89, a11y 100, best 100, seo 100 | LCP 3.2 s, TBT 0 ms, CLS 0
+sectors: perf 90, a11y 100, best 100, seo 100 | LCP 3.2 s, TBT 20 ms, CLS 0
+toolkit: perf 89, a11y 100, best 100, seo 100 | LCP 3.4 s, TBT 20 ms, CLS 0
+team: perf 88, a11y 100, best 100, seo 100 | LCP 3.3 s, TBT 20 ms, CLS 0
+workshop: perf 88, a11y 100, best 100, seo 100 | LCP 3.5 s, TBT 20 ms, CLS 0

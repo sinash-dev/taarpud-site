@@ -1,0 +1,51 @@
+/* ==========================================================================
+   /classify/ (R-06 compact header, R-07 verdict band). Tokens only, logical properties only.
+   ========================================================================== */
+.q-page { padding-block: var(--space-6) var(--space-7); }
+.q-page .ui-ph { padding-block: var(--space-3) var(--space-4); }
+.q-page .classify-note { margin-block: 0; padding: var(--space-3) var(--space-4); max-inline-size: 68ch; }
+
+/* after the first question the header shrinks; the words stay (the lead sits in a closed note) */
+.q-compact { padding-block-start: var(--space-3); }
+.q-compact .ui-ph { padding-block: 0 var(--space-3); gap: var(--space-1); }
+.q-compact .ui-ph-title { font-size: var(--fs-h2); line-height: 1.2; }
+.q-about summary { display: flex; align-items: center; min-block-size: 44px; font-weight: 600; font-size: var(--fs-copy); color: var(--ink2); cursor: pointer; }
+.q-about summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-label); }
+.q-about p { margin: 0 0 var(--space-3); }
+
+/* ---------- result (R-07): verdict band, actions, why and what to do, other laws as entries ---------- */
+.q-result { gap: var(--space-4); }
+.q-result-h { font-size: var(--fs-h3); line-height: 1.35; margin: 0; outline: none; }
+.q-band { background: var(--paper); border-block: 1px solid var(--line); border-block-start: 2px solid var(--ink); padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-1); }
+.q-band-law { margin: 0; }
+.q-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0; font-family: var(--serif); font-weight: 600; font-size: var(--fs-h2); line-height: 1.25; color: var(--ink); max-inline-size: none; }
+/* the strip loads with the graph data; its place is reserved so the band does not jump */
+.vs-hold { block-size: 11rem; }
+.q-band-note { margin: 0; color: var(--ink2); }
+.q-actions { margin-block-start: 0; align-items: center; }
+.q-why-next { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-5); }
+.q-why-next ul, .q-result .q-others ul { margin: var(--space-1) 0 0; padding-inline-start: var(--space-4); display: grid; gap: var(--space-1); font-size: var(--fs-copy); color: var(--ink2); }
+.q-others { margin-block-start: var(--space-2); }
+.q-others .ui-entry-text > * + * { margin-block-start: var(--space-3); }
+@media (min-width: 860px) {
+  .q-why-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* print: the global `.res` rule already sets white, black text and no page break inside */
+
+/* ---------- "About this check": a visible box and arrow, so it reads as something to open ---------- */
+.q-about summary { box-sizing: border-box; inline-size: fit-content; max-inline-size: 100%; gap: var(--space-3); padding-inline: var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--paper); color: var(--ink); }
+.q-about summary::after { content: ''; flex: none; inline-size: 12px; block-size: 8px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.q-about[open] > summary { margin-block-end: var(--space-2); }
+.q-about[open] > summary::after { transform: rotate(180deg); }
+.q-about summary:hover { border-color: var(--ink); }
+.q-about summary::-webkit-details-marker { display: none; }
+@media (forced-colors: active) { .q-about summary { border-color: CanvasText; } }
+
+/* ---------- "Your answers": the questions still to come stay readable ---------- */
+.q-page .wiz-side li button:disabled { color: var(--ink2); opacity: 1; font-size: var(--fs-label); line-height: var(--lh-label); }
+.q-page .wiz-side li button:not(:disabled) { color: var(--ink); font-size: var(--fs-label); }
+
+/* ---------- the laws diagram links to these: leave room for the sticky header ---------- */
+.q-others .ui-entry, .q-band { scroll-margin-block-start: 96px; }
+.q-others .ui-entry:focus { outline: none; }
+.q-others .ui-entry:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }

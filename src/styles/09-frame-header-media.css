@@ -1,0 +1,28 @@
+/* the "View through" label is hidden visually (not from screen readers) where the header is tight; the select keeps its name and a tooltip */
+.lens-wide .lens > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+/* Header with six entries and the "For companies" menu: tighten below 1600px so it still fits at 1301px, and with the preview language picker at 1440px (see e2e/header-fit.spec.ts). */
+@media (max-width: 1599px) { .search-btn kbd { display: none; } .nav > a, .nav-btn, .nav-link { padding-inline: 9px; } .nav > a.active::after, .menu.on::after { inset-inline: 9px; } .menu-split .nav-link { padding-inline-end: 3px; } .menu-split .nav-caret { padding-inline: 3px 9px; min-width: 28px; } .menu-split::after { inset-inline-end: 9px; } }
+@media (max-width: 1300px) {
+  .nav, .lens-wide { display: none; }
+  .burger { display: inline-grid; }
+  .search-btn kbd { display: none; }
+  .search-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .search-btn { width: 44px; height: 44px; padding: 0; justify-content: center; }
+}
+/* same collapse when the row does not fit at any width (text spacing, large fonts); set by Header.tsx */
+.header-in[data-compact] .nav, .header-in[data-compact] .lens-wide { display: none; }
+.header-in[data-compact] .burger { display: inline-grid; }
+.header-in[data-compact] .search-btn kbd { display: none; }
+.header-in[data-compact] .search-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.header-in[data-compact] .search-btn { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.brand-wrap { min-width: 0; }
+@media (max-width: 380px) { .brand { font-size: var(--fs-copy); } .header-in { gap: 10px; } }
+/* long labels such as "OWASP: Agentic Top 10 (2026) + ..." wrap instead of widening a phone page */
+@media (max-width: 480px) { .tag { white-space: normal; } }
+/* 320px (400% zoom): the theme button moves from the bar into the menu so nothing sticks out (the menu has it at every width) */
+@media (max-width: 359px) {
+  .header-in { gap: 6px; }
+  .header-right { gap: 6px; }
+  .header-right .theme-btn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

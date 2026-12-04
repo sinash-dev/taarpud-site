@@ -1,0 +1,4 @@
+/* Flat progress ring (tracks picker, quiz badges). Print-safe: no animation. */
+.pring { position: relative; display: inline-block; flex: none; line-height: 0; }
+.pring svg { display: block; }
+.pring-mid { position: absolute; inset: 0; display: grid; place-items: center; line-height: 1; }

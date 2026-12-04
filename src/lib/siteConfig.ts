@@ -1,11 +1,11 @@
 /**
  * Where the site lives. Pure, so vite.config.ts, scripts/postbuild.ts and the app share one rule.
- * - No custom domain: GitHub Pages. Base path /ai-risk-observatory/, no CNAME file.
+ * - No custom domain: GitHub Pages. Base path /tarpud-site/, no CNAME file.
  * - Custom domain: base path /, origin https://<domain>/, and a CNAME file in the build.
  * BASE_PATH (basePathEnv) always wins over the base path chosen here.
  */
-export const GH_PAGES_BASE = '/ai-risk-observatory/';
-export const GH_PAGES_ORIGIN = 'https://sinash-dev.github.io/ai-risk-observatory/';
+export const GH_PAGES_BASE = '/tarpud-site/';
+export const GH_PAGES_ORIGIN = 'https://sinash-dev.github.io/tarpud-site/';
 
 export interface SiteConfig {
   /** Vite base: always starts and ends with "/" */
@@ -29,8 +29,8 @@ export function siteConfig(domain: string, basePathEnv?: string): SiteConfig {
 }
 
 /**
- * Inline script for 404.html. After the move, GitHub Pages sends old github.io links to the
- * custom domain and keeps the /ai-risk-observatory/ prefix. This drops the prefix and keeps query and hash.
+ * Inline script for 404.html. After a move to a custom domain, GitHub Pages sends old github.io links to the
+ * custom domain and keeps the /tarpud-site/ prefix. This drops the prefix and keeps query and hash.
  */
 export function legacyRedirectScript(prefix = GH_PAGES_BASE): string {
   const p = JSON.stringify(prefix);

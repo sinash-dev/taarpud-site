@@ -4,6 +4,8 @@ import { GH_PAGES_BASE, GH_PAGES_ORIGIN, cleanDomain, legacyRedirectScript, site
 describe('siteConfig', () => {
   it('keeps GitHub Pages when the domain is empty', () => {
     expect(siteConfig('')).toEqual({ base: GH_PAGES_BASE, origin: GH_PAGES_ORIGIN, cname: null });
+    expect(GH_PAGES_BASE).toBe('/tarpud-site/');
+    expect(GH_PAGES_ORIGIN).toBe('https://sinash-dev.github.io/tarpud-site/');
   });
   it('lets BASE_PATH win without a domain', () => {
     expect(siteConfig('', '/')).toMatchObject({ base: '/', origin: GH_PAGES_ORIGIN, cname: null });
@@ -28,16 +30,16 @@ describe('legacyRedirectScript', () => {
     return to;
   };
   it('drops the old prefix and keeps query and hash', () => {
-    expect(run('/ai-risk-observatory/rules/eu-ai-act/', '?lens=eu', '#timeline')).toBe('/rules/eu-ai-act/?lens=eu#timeline');
-    expect(run('/ai-risk-observatory/')).toBe('/');
+    expect(run('/tarpud-site/rules/eu-ai-act/', '?lens=eu', '#timeline')).toBe('/rules/eu-ai-act/?lens=eu#timeline');
+    expect(run('/tarpud-site/')).toBe('/');
   });
   it('cannot be turned into an open redirect', () => {
-    for (const p of ['/ai-risk-observatory//evil.com', '/ai-risk-observatory/\\evil.com', '/ai-risk-observatory/\\/evil.com', '/ai-risk-observatory////evil.com']) {
+    for (const p of ['/tarpud-site//evil.com', '/tarpud-site/\\evil.com', '/tarpud-site/\\/evil.com', '/tarpud-site////evil.com']) {
       const to = run(p) as unknown as string;
       expect(to.startsWith('/') && !to.startsWith('//') && !to.startsWith('/\\')).toBe(true);
       expect(to).toBe('/evil.com');
     }
-    expect(run('/ai-risk-observatory/%2F%2Fevil.com')).toBe('/%2F%2Fevil.com');
+    expect(run('/tarpud-site/%2F%2Fevil.com')).toBe('/%2F%2Fevil.com');
   });
   it('leaves other paths alone', () => {
     expect(run('/nothing/here/')).toBeNull();

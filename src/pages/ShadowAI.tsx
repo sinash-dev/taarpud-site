@@ -1,7 +1,7 @@
-import { SprintLayout } from '../components/SprintLayout';
+import { SalesPage } from '../components/page/SalesPage';
 import { ShadowRadar } from '../components/figures/ShadowRadar';
 import { SHADOW } from '../data/shadowAi';
 
 export function ShadowAI() {
-  return <SprintLayout page={SHADOW} figure={<ShadowRadar />} />;
+  return <SalesPage data={SHADOW} figure={<ShadowRadar />} />;
 }

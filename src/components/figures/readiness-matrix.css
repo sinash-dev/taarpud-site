@@ -1,6 +1,8 @@
 /* Readiness matrix. Lives inside .stage (light panel). */
 .rm-body { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1040px) { .rm-body { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: var(--space-6); } }
+@container (min-width: 1040px) { .rm-body { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: var(--space-6); } }
+/* mid widths (the pinned Steps column): the detail and the AI-BOM sit side by side under the matrix */
+@container (min-width: 560px) and (max-width: 1039px) { .rm .rm-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .rm .rm-code { font-size: 11px; line-height: 1.55; } .rm .rm-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .rm-main, .rm-side { min-width: 0; }
 .rm-side { display: flex; flex-direction: column; gap: var(--space-4); }
 
@@ -78,8 +80,8 @@
 .rm-p { color: var(--muted); }
 .rm[data-state='after'] .rm-bom-s { color: var(--good); }
 
-@media (max-width: 639px) {
+@container (max-width: 559px) { .rm-domains { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 639px) {
   .stage-body.rm-body { padding: var(--space-4); }
-  .rm-domains { grid-template-columns: minmax(0, 1fr); }
   .rm .seg { width: 100%; } .rm .seg > button { flex: 1; font-size: 13px; padding: 0 var(--space-2); }
 }

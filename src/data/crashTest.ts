@@ -7,7 +7,7 @@ export const CRASH: SprintPage = {
   title: '1-Week AI Agent & GenAI Crash-Test',
   opening: { muted: '1-Week AI Agent & GenAI Crash-Test', white: 'We attack your staging agent the way a real adversary would.' },
   lead:
-    'We attack your staging RAG app, chatbot or MCP tool-using agent the way a real adversary would, hand you replayable exploit traces, and propose the deterministic guardrails that close each hole. No production access. No better-prompt theatre.',
+    'We hand you replayable exploit traces and propose the deterministic guardrails that close each hole. No production access. No better-prompt theatre.',
   proof: [
     'Staging only, under written rules of engagement',
     'Every finding replayable',

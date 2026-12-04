@@ -5,7 +5,7 @@
 .shadow-radar .seg { max-width: 100%; flex-wrap: wrap; }
 
 .sr-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-@media (min-width: 960px) {
+@container (min-width: 960px) {
   .sr-body { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: var(--space-6); align-items: start; }
 }
 
@@ -87,7 +87,7 @@
 .sr-table tbody tr:last-child th, .sr-table tbody tr:last-child td { border-bottom: 0; }
 .sr-count-line { margin: var(--space-3) 0 0; font: 500 var(--fs-meta)/1.5 var(--font-sans); color: var(--muted); }
 
-@media (max-width: 719px) {
+@container (max-width: 719px) {
   .sr-scroll { max-height: 380px; }
   .sr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .sr-table, .sr-table tbody, .sr-table tr, .sr-table th, .sr-table td { display: block; width: 100%; }
@@ -99,8 +99,9 @@
   .sr-table .sr-action { grid-column: 2; }
   .sr-table tbody tr:last-child { border-bottom: 0; }
 }
-@media (max-width: 479px) {
+@container (max-width: 479px) {
   .stage-body.sr-body { padding: var(--space-4); }
   .sr-domain { font-size: 15px; }
 }
 .shadow-radar .stage-caption { max-width: none; margin: 0; }
+@container (max-width: 700px) { .shadow-radar .sr-plot { max-width: 440px; } .sr-scroll { max-height: 300px; } }

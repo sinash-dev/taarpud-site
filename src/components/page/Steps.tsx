@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import type { SprintPage } from '../../data/sprintTypes';
 import { useActiveIndex } from '../../lib/scroll';
 
@@ -11,6 +11,21 @@ export function Steps({ page, figure }: { page: SprintPage; figure: ReactNode })
   const n = process.steps.length;
   const list = useRef<HTMLOListElement>(null);
   const active = useActiveIndex(list, n);
+  const col = useRef<HTMLDivElement>(null);
+  // Sticky top = min(88px, 100vh - figureHeight - 24px): a tall figure sticks with its bottom visible; no inner scroll box.
+  useEffect(() => {
+    const el = col.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const set = () => {
+      const top = Math.min(88, window.innerHeight - el.offsetHeight - 24);
+      el.style.setProperty('--fig-top', `${Math.round(top)}px`);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    window.addEventListener('resize', set);
+    return () => { ro.disconnect(); window.removeEventListener('resize', set); };
+  }, []);
   return (
     <section className="bp-steps" id="process" data-tone="blue" aria-labelledby="bp-process">
       <div className="bp-wrap">
@@ -29,8 +44,8 @@ export function Steps({ page, figure }: { page: SprintPage; figure: ReactNode })
               </li>
             ))}
           </ol>
-          <div className="bp-steps-figure">
-            <div className="bp-steps-pin" data-lenis-prevent>{figure}</div>
+          <div className="bp-steps-figure" ref={col}>
+            <div className="bp-steps-pin">{figure}</div>
           </div>
         </div>
       </div>

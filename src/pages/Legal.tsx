@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { SimplePage } from '../components/page/SimplePage';
 import { BOOKING_URL, COMPANY_NAME, CONTACT_EMAIL, IMPRESSUM, LINKEDIN_URL, OBSERVATORY_URL, PRIVACY, isPlaceholderEmail } from '../data/site';
 import './legal.css';
 
@@ -28,7 +29,8 @@ function Row({ k, children }: { k: string; children: ReactNode }) {
 export function Legal() {
   const I = IMPRESSUM;
   return (
-    <main id="main" className="legal">
+    <SimplePage>
+      <div className="legal">
       <div className="wrap">
         <header className="legal-head">
           <p className="kicker"><span className="kicker-n">§</span> / Legal</p>
@@ -168,6 +170,7 @@ export function Legal() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
+    </SimplePage>
   );
 }

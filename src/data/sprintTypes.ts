@@ -1,4 +1,4 @@
-/** Content shape for the three quiet sprint sub-pages rendered by <SprintLayout />. */
+/** Content shape for the three quiet sprint sub-pages rendered by <SalesPage />. */
 export interface SprintPage {
   route: string;                 // '/crash-test'
   eyebrow: string;               // mono line above H1, e.g. '1-week sprint · For engineering leads shipping AI agents'

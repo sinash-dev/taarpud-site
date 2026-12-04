@@ -48,7 +48,8 @@
 .case-annex { margin: 0; color: var(--muted); font-size: var(--fs-label); }
 .case-cols { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
 .case-side { padding: var(--space-5) 0 var(--space-6); transition: opacity var(--dur-3) var(--ease-out); }
-.case-side[data-active='false'] { opacity: 0.72; }
+/* dim only the high-contrast body text: dimming the tag and the muted note too dropped them below 4.5:1 */
+.case-side[data-active='false'] :is(.case-lead, .case-items) { opacity: 0.72; }
 .case-side + .case-side { border-top: 1px solid var(--line); }
 .case-side-h { margin: 0 0 var(--space-4); }
 .case-lead { font-size: var(--fs-copy); color: var(--ink); max-width: 52ch; }

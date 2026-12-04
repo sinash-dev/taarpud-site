@@ -18,6 +18,13 @@
 .ss-state { transition: opacity var(--dur-3) var(--ease-out); }
 .ss[data-mode='before'] .ss-state-after, .ss[data-mode='after'] .ss-state-before { opacity: 0; }
 
+/* portrait stage (4/5): the slice-cropped SVG is 800 units wide, so scale the cluster to ~82% of that and lift it
+   clear of the HUD; the After core is zoomed about its centre like the WebGL camera dolly. Desktop is untouched. */
+@media (max-width: 700px) {
+  .ss-fit { transform: translate(500px, 415px) scale(calc(656 / var(--ss-w))) translate(calc(var(--ss-cx) * -1px), calc(var(--ss-cy) * -1px)); }
+  .ss-core { transform: translate(500px, 500px) scale(1.35) translate(-500px, -500px); }
+}
+
 /* HUD */
 .ss-hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-mono); }
 .ss-count { position: absolute; left: var(--space-5); bottom: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
@@ -51,9 +58,14 @@
 @media (max-width: 560px) {
   .ss .ss-long { display: none; }
   .ss .ss-short { display: inline; }
-  .ss-count { left: var(--space-4); bottom: var(--space-4); }
-  .ss-legend { right: auto; left: var(--space-4); bottom: auto; top: var(--space-4); flex-direction: row; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; }
-  .ss-legend-ghost { display: none; }
+  /* counter bottom-left, legend a compact row under it along the bottom edge */
+  .ss-count { left: var(--space-4); bottom: calc(var(--space-4) + 30px); }
+  .ss-legend {
+    left: var(--space-4); right: var(--space-4); bottom: var(--space-4); top: auto;
+    flex-direction: row; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 10px; letter-spacing: 0;
+  }
+  .ss-legend li { gap: 5px; }
+  .ss-legend .ss-legend-ghost { display: none; }
 }
 .ss .seg > button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 

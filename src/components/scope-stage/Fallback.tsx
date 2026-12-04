@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { N_AFTER, getLayout, project } from './layout';
 
 /**
@@ -15,16 +16,26 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
   const fill = (i: number) => (nodes[i].beforeKind === 'amber' ? 'var(--amber, #d9a441)' : 'var(--bad)');
   const rad = (i: number, p: { s: number }) => nodes[i].r * 135 * 0.72 * p.s;
 
+  // bounding box of the Before cluster (node discs included), so CSS can scale it to fill a portrait stage
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  P.forEach((p, i) => {
+    const r = rad(i, p);
+    x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r);
+    y0 = Math.min(y0, p.y - r); y1 = Math.max(y1, p.y + r);
+  });
+  const fit = { '--ss-cx': ((x0 + x1) / 2).toFixed(1), '--ss-cy': ((y0 + y1) / 2).toFixed(1), '--ss-w': (x1 - x0).toFixed(1) } as CSSProperties;
+
   return (
     <svg
       className="ss-svg"
+      style={fit}
       viewBox="0 0 1000 1000"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
       focusable="false"
       data-mode={mode}
     >
-      <g className="ss-state ss-state-before">
+      <g className="ss-fit"><g className="ss-state ss-state-before">
         <g strokeWidth="1" strokeLinecap="round">
           {links.filter((l) => l.existed).map((l, k) => (
             <line
@@ -43,11 +54,14 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
         ))}
       </g>
       <g className="ss-state ss-state-after">
+        <g className="ss-ghosts">
         {nodes.map((n, i) => i >= N_AFTER && (
           <g key={i}>
             <circle cx={G[i].x} cy={G[i].y} r={(rad(i, G[i]) * 0.8).toFixed(1)} fill="none" stroke="var(--muted)" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="2 3" />
           </g>
         ))}
+        </g>
+        <g className="ss-core">
         <g strokeWidth="1.4" strokeLinecap="round">
           {links.filter((l) => l.keep).map((l, k) => {
             const a = C[l.a]!, b = C[l.b]!;
@@ -74,6 +88,8 @@ export function Fallback({ mode }: { mode: 'before' | 'after' }) {
             </g>
           );
         })}
+        </g>
+      </g>
       </g>
     </svg>
   );

@@ -32,6 +32,13 @@ const DUR_FORWARD = 1.5;
 const DUR_BACK = 1.25;
 const FOV = 30;
 const FIT_RADIUS = 2.55;
+/** portrait stages: fit the cluster's bounding sphere to this fraction of the width (horizontal FOV) */
+const PORTRAIT_FILL = 0.84;
+const PORTRAIT_RADIUS = 2.05;
+/** portrait: lift the figure by this fraction of the stage height, clear of the HUD at the bottom */
+const PORTRAIT_LIFT = 0.075;
+/** portrait: dolly in by this much once the six-node core has formed, so it fills the box too */
+const PORTRAIT_CORE_ZOOM = 0.22;
 const IDLE_SPEED = 0.04; // rad/s
 const MAX_YAW = 0.06; // ~3.4deg
 const MAX_PITCH = 0.04; // ~2.3deg
@@ -117,7 +124,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   let target = mode === 'after' ? 1 : 0;
   let tween = { s: 0, dur: DUR_FORWARD, active: false };
   let angle = world.rotation.y;
-  let px = 0, py = 0, cx = 0, cy = 0, camDist = 9;
+  let px = 0, py = 0, cx = 0, cy = 0, camDist = 9, portrait = false, coreMix = 0;
   let visible = true, tabHidden = document.hidden, disposed = false;
   let raf = 0, last = 0, lastRender = 0, lastCount = -1;
   const parallaxOn = opts.parallax !== false;
@@ -205,6 +212,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     let mean = 0;
     for (let i = 0; i < N_AFTER; i++) mean += u[i];
     mean /= N_AFTER;
+    coreMix = mean;
     CORE_FACES.forEach((f, fi) => {
       for (let v = 0; v < 3; v++) {
         const n = f[v] * 3;
@@ -224,8 +232,11 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
 
   function placeCamera() {
     const yaw = cx * MAX_YAW, pitch = -cy * MAX_PITCH;
-    camera.position.set(Math.sin(yaw) * Math.cos(pitch) * camDist, Math.sin(pitch) * camDist, Math.cos(yaw) * Math.cos(pitch) * camDist);
+    const d = portrait ? camDist * (1 - PORTRAIT_CORE_ZOOM * coreMix) : camDist;
+    camera.position.set(Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d);
     camera.lookAt(0, 0, 0);
+    // move the camera down its own up axis: the figure rises on screen without changing the view direction
+    if (portrait) camera.translateY(-PORTRAIT_LIFT * 2 * Math.tan((FOV * Math.PI) / 360) * d);
   }
 
   function resize() {
@@ -237,7 +248,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     const aspect = w / h;
     camera.aspect = aspect;
     const t = Math.tan((FOV * Math.PI) / 360);
-    camDist = aspect >= 1 ? FIT_RADIUS / t : (FIT_RADIUS + 0.2) / (t * aspect);
+    portrait = aspect < 1;
+    camDist = portrait ? PORTRAIT_RADIUS / (PORTRAIT_FILL * t * aspect) : FIT_RADIUS / t;
     camera.updateProjectionMatrix();
     (scene.fog as Fog).near = camDist - 2.6;
     (scene.fog as Fog).far = camDist + 4.2;

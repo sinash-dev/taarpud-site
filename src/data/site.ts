@@ -94,3 +94,7 @@ export function ctaHref(): string {
   if (CONTACT_EMAIL && !isPlaceholderEmail(CONTACT_EMAIL)) return `mailto:${CONTACT_EMAIL}`;
   return '#contact';
 }
+
+/** Founder block on the home page. The name renders only when set. */
+// TODO: replace before launch
+export const FOUNDER = { name: '', role: 'Founder, Tarpud', linkedin: '' };

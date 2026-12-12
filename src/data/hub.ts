@@ -14,7 +14,7 @@ export const HUB = {
 export const HUB_STATUS: readonly string[] = [
   `currently: booking founding sprints at ${fmtEur(PRICES.descopeFounding)}`,
   'currently: deleting obligations, not adding them',
-  'currently: turning one high-risk system into six controls',
+  'currently: shrinking the high-risk part of one system, subject to counsel',
   'currently: answering buyer questionnaires in five days',
 ];
 

@@ -150,13 +150,13 @@ test.describe('De-Scoping Sprint figures', () => {
     const stage = page.locator('.stage').first();
     await stage.scrollIntoViewIfNeeded();
     await expect(stage).toHaveAttribute('data-mode', 'before');
-    await expect(stage.locator('.ss-count-n')).toHaveText('46');
+    await expect(stage.locator('.ss-count-n')).toHaveText('78');
     await stage.getByRole('button', { name: /After/ }).first().click();
     await expect(stage).toHaveAttribute('data-mode', 'after');
-    await expect(stage.locator('.ss-count-n')).toHaveText('6', { timeout: 5000 });
+    await expect(stage.locator('.ss-count-n')).toHaveText('52', { timeout: 5000 });
     await stage.getByRole('button', { name: /Before/ }).first().click();
     await expect(stage).toHaveAttribute('data-mode', 'before');
-    await expect(stage.locator('.ss-count-n')).toHaveText('46', { timeout: 5000 });
+    await expect(stage.locator('.ss-count-n')).toHaveText('78', { timeout: 5000 });
   });
 
   test('reduced motion: the scope stage keeps the SVG renderer', async ({ page }) => {

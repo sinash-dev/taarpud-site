@@ -1,20 +1,27 @@
 /**
  * Deterministic layout shared by the WebGL engine and the SVG fallback.
  * No three.js here: this file is part of the main bundle.
- * Node order: indices 0..5 are the six retained controls (octahedron vertices
- * +x -x +y -y +z -z); indices 6..45 are the 40 pruned obligations.
+ * Node order: indices 0..5 are six anchor nodes drawn as an octahedron (+x -x
+ * +y -y +z -z), a purely visual device; indices 6..51 are the other obligation
+ * instances that remain after the cut; indices 52..77 are the 26 that drop out.
  */
 import { rng } from '../../lib/util';
 
-export const N_BEFORE = 46;
-export const N_AFTER = 6;
+/** obligation instances before the cut (3 components x 26 obligations) */
+export const N_BEFORE = 78;
+/** obligation instances after the cut (2 components x 26 obligations) */
+export const N_AFTER = 52;
+/** anchor nodes drawn as the octahedron (visual only) */
+export const N_CORE = 6;
+/** retained non-anchor nodes move this fraction of the way to a tighter cluster */
+const AFTER_SHRINK = 0.82;
 export type V3 = [number, number, number];
 export type BeforeKind = 'bad' | 'amber';
 export type AfterKind = 'good' | 'accent';
 
 export interface NodeSpec {
   before: V3;
-  /** only the 6 retained controls */
+  /** only the retained obligation instances */
   after: V3 | null;
   beforeKind: BeforeKind;
   afterKind: AfterKind | null;
@@ -29,7 +36,7 @@ export interface NodeSpec {
 export interface LinkSpec {
   a: number;
   b: number;
-  /** edge of the retained octahedron */
+  /** link between two retained nodes */
   keep: boolean;
   /** present in the Before cluster */
   existed: boolean;
@@ -59,9 +66,9 @@ let cached: Layout | null = null;
 
 export function getLayout(): Layout {
   if (cached) return cached;
-  const rand = rng(461);
+  const rand = rng(781);
 
-  // 1. scatter 46 points in an ellipsoid with a soft minimum distance
+  // 1. scatter 78 points in an ellipsoid with a soft minimum distance
   const pts: V3[] = [];
   let minD = 0.66;
   let tries = 0;
@@ -91,21 +98,24 @@ export function getLayout(): Layout {
     taken.add(best);
     survivors.push(best);
   });
-  const order = [...survivors, ...pts.map((_, i) => i).filter((i) => !taken.has(i))];
+  // the rest: the +x side (one component's worth of nodes) is what drops out, so the cut reads as one slice
+  const rest = pts.map((_, i) => i).filter((i) => !taken.has(i)).sort((i, j) => pts[i][0] - pts[j][0]);
+  const order = [...survivors, ...rest];
 
   // 3. node specs
   const nodes: NodeSpec[] = order.map((src, idx) => {
     const keep = idx < N_AFTER;
+    const core = idx < N_CORE;
     const p = pts[src];
     const n = norm(p);
     const push = 0.9 + rand() * 0.9;
     return {
       before: p,
-      after: keep ? AFTER_AXIS[idx] : null,
+      after: core ? AFTER_AXIS[idx] : keep ? ([p[0] * AFTER_SHRINK, p[1] * AFTER_SHRINK, p[2] * AFTER_SHRINK] as V3) : null,
       beforeKind: rand() < 0.3 ? 'amber' : 'bad',
-      afterKind: keep ? AFTER_KIND[idx] : null,
+      afterKind: core ? AFTER_KIND[idx] : keep ? 'good' : null,
       r: 0.075 + rand() * 0.075,
-      rAfter: idx === 2 || idx === 3 ? 0.21 : 0.19,
+      rAfter: core ? (idx === 2 || idx === 3 ? 0.21 : 0.19) : 0.1,
       delay: keep ? rand() * 0.1 : rand() * STAGGER,
       drift: [n[0] * push, n[1] * push, n[2] * push] as V3,
     };
@@ -115,11 +125,12 @@ export function getLayout(): Layout {
   const seen = new Set<string>();
   const links: LinkSpec[] = [];
   const key = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
-  const isEdge = (a: number, b: number) => a < N_AFTER && b < N_AFTER && a >> 1 !== b >> 1;
+  const isEdge = (a: number, b: number) => a < N_CORE && b < N_CORE && a >> 1 !== b >> 1;
+  const isKept = (a: number, b: number) => a < N_AFTER && b < N_AFTER;
   const add = (a: number, b: number) => {
     if (a === b || seen.has(key(a, b))) return;
     seen.add(key(a, b));
-    links.push({ a: Math.min(a, b), b: Math.max(a, b), keep: isEdge(a, b), existed: true });
+    links.push({ a: Math.min(a, b), b: Math.max(a, b), keep: isKept(a, b), existed: true });
   };
   nodes.forEach((n, i) => {
     nodes
@@ -129,15 +140,15 @@ export function getLayout(): Layout {
       .forEach((o) => add(i, o.j));
   });
   let extra = 0, guard = 0;
-  while (extra < 22 && guard++ < 2000) {
+  while (extra < 34 && guard++ < 2000) {
     const a = Math.floor(rand() * N_BEFORE), b = Math.floor(rand() * N_BEFORE);
     if (a === b || seen.has(key(a, b)) || dist(nodes[a].before, nodes[b].before) < 1.7) continue;
     add(a, b);
     extra++;
   }
   // 5. the 12 crystal edges (some may already exist)
-  for (let a = 0; a < N_AFTER; a++) {
-    for (let b = a + 1; b < N_AFTER; b++) {
+  for (let a = 0; a < N_CORE; a++) {
+    for (let b = a + 1; b < N_CORE; b++) {
       if (!isEdge(a, b)) continue;
       const k = key(a, b);
       if (seen.has(k)) {

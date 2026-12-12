@@ -10,7 +10,7 @@ export function DeScopingSprint() {
   return (
     <SalesPage
       data={DESCOPE}
-      figure={<ScopeCompressionStage mode={mode} onModeChange={setMode} caption={`${NODES_BEFORE} obligations before, ${NODES_AFTER} after.`} />}
+      figure={<ScopeCompressionStage mode={mode} onModeChange={setMode} caption={`${NODES_BEFORE} obligation instances before, ${NODES_AFTER} after.`} />}
       extras={<WorkedCases mode={mode} />}
     />
   );

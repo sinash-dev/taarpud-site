@@ -16,7 +16,7 @@ export function DeScopingSprint() {
           <ScopeCompressionStage mode={mode} onModeChange={setMode} caption={`${NODES_BEFORE} obligation instances before, ${NODES_AFTER} after.`} />
           <div className="bp-demo-cta">
             {/* plain <a>: the workbench is a separate static app under BASE/workbench/, not an SPA route */}
-            <a className="bp-btn bp-btn-solid" href={`${BASE}workbench/`}>Try the workbench<span aria-hidden="true">→</span></a>
+            <a className="bp-btn bp-btn-solid" href={`${BASE}workbench/`} data-full-page>Try the workbench<span aria-hidden="true">→</span></a>
             <p>Live demo in your browser · invented example companies</p>
           </div>
         </>

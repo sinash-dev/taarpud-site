@@ -366,7 +366,7 @@ export function LogoHub() {
           {HUB.cta}
           {external && <span className="sr-only"> (opens in a new tab)</span>}
         </a>
-        <a className="hub-demo" href={`${BASE}workbench/`}>
+        <a className="hub-demo" href={`${BASE}workbench/`} data-full-page>
           <span className="hub-demo-t">Try the workbench<span aria-hidden="true"> →</span></span>
           <span className="hub-demo-s">Live demo in your browser · invented example companies</span>
         </a>

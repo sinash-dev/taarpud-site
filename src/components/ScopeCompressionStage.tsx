@@ -234,7 +234,7 @@ export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeComp
       </div>
 
       {caption && <figcaption className="stage-caption">{caption}</figcaption>}
-      <p className="stage-caption ss-disclaimer">Synthetic sample case. Best-effort engineering analysis — legal sign-off required.</p>
+      <p className="stage-caption ss-disclaimer">Synthetic sample case. Best-effort engineering analysis â€” legal sign-off required.</p>
       <p id={descId} className="sr-only">{DESCRIPTION[mode]}</p>
       <p className="sr-only" role="status" aria-live="polite">{announce}</p>
     </figure>

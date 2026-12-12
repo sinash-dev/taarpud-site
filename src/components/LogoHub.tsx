@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { HUB, HUB_LABELS, HUB_STATUS } from '../data/hub';
 import { ctaHref } from '../data/site';
-import { navigateAfter, prefersReducedMotion, url } from '../lib/util';
+import { navigateAfter, prefersReducedMotion, url, BASE } from '../lib/util';
 import type { Engine, HubFrame } from './logo-hub/engine';
 import './logo-hub/logo-hub.css';
 
@@ -357,14 +357,20 @@ export function LogoHub() {
       </nav>
 
       <Ticker />
-      <a
-        className="hub-cta"
-        href={href}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
-        {HUB.cta}
-        {external && <span className="sr-only"> (opens in a new tab)</span>}
-      </a>
+      <div className="hub-actions">
+        <a
+          className="hub-cta"
+          href={href}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {HUB.cta}
+          {external && <span className="sr-only"> (opens in a new tab)</span>}
+        </a>
+        <a className="hub-demo" href={`${BASE}workbench/`}>
+          <span className="hub-demo-t">Try the workbench<span aria-hidden="true"> →</span></span>
+          <span className="hub-demo-s">Live demo in your browser · invented example companies</span>
+        </a>
+      </div>
     </section>
   );
 }

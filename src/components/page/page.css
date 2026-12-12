@@ -194,3 +194,7 @@
 /* ---------- simple page (Legal, 404) ---------- */
 .bp-simple { background: #fff; }
 .bp-simple-main { background: #fff; color: var(--ink2); padding-top: calc(var(--header-h) + 32px); padding-bottom: var(--bp-pad); }
+
+/* "Try the workbench" call-to-action under the stage figure */
+.bp-demo-cta { margin-top: var(--space-5, 24px); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.bp-demo-cta p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.78); }

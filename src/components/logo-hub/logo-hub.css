@@ -63,13 +63,18 @@
 }
 
 /* bottom row */
-.hub-status, .hub-cta { position: relative; z-index: 1; grid-row: 3; align-self: end; }
+.hub-status, .hub-actions { position: relative; z-index: 1; grid-row: 3; align-self: end; }
 .hub-status { grid-column: 1; margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; line-height: 1.3; color: #fff; }
 .hub-glyph { flex: none; width: 8px; height: 8px; background: #fff; }
 .hub-status-t { transition: opacity 125ms ease; }
 .hub-status-t[data-out='true'] { opacity: 0; }
+.hub-actions { grid-column: 2; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.hub-demo { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 16px; border-radius: var(--radius-control, 2px); background: #fff; color: var(--bp-blue, #1C39BB); text-decoration: none; text-align: center; transition: background var(--dur-2, 160ms); }
+.hub-demo:hover { background: rgba(255, 255, 255, 0.88); color: var(--bp-blue, #1C39BB); }
+.hub-demo-t { font-weight: 700; font-size: 16px; }
+.hub-demo-s { font-size: 12px; font-weight: 500; opacity: 0.8; }
 .hub-cta {
-  grid-column: 2; display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px;
+   display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px;
   border: 1px solid rgba(255, 255, 255, 0.7); border-radius: var(--radius-control, 2px);
   color: #fff; background: transparent; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
   transition: background var(--dur-2, 160ms), border-color var(--dur-2, 160ms);
@@ -88,7 +93,7 @@
 /* flying into a block: everything but the canvas fades out; the blue veil is a <body> layer made by LogoHub.tsx */
 .hub[data-flying='true'] { pointer-events: none; }
 .hub[data-flying='true'] .hub-h1, .hub[data-flying='true'] .hub-tr, .hub[data-flying='true'] .hub-nav,
-.hub[data-flying='true'] .hub-leaders, .hub[data-flying='true'] .hub-status, .hub[data-flying='true'] .hub-cta,
+.hub[data-flying='true'] .hub-leaders, .hub[data-flying='true'] .hub-status, .hub[data-flying='true'] .hub-actions,
 .hub[data-flying='true'] .hub-scroll { opacity: 0; transition: opacity 300ms ease; }
 
 /* mobile: cluster on top, 2x2 links below, no leader lines, no status line */
@@ -105,7 +110,7 @@
   .hub-label a { padding: 14px; }
   .hub-label-l { font-size: 12px; }
   .hub-status { display: none; }
-  .hub-cta { order: 5; align-self: stretch; margin-top: 8px; }
+  .hub-actions { order: 5; align-self: stretch; margin-top: 8px; }
   .hub-scroll { display: none; }
   .hub-leaders { display: none !important; }
 }

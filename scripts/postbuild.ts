@@ -86,7 +86,7 @@ if (CONFIG.cname) writeFileSync(join(DIST, 'CNAME'), CONFIG.cname + '\n');
 
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map((r) => `  <url><loc>${routeUrl(r.path)}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}
+${[...ROUTES.map((r) => routeUrl(r.path)), `${SITE_URL}workbench/`].map((loc) => `  <url><loc>${loc}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`);

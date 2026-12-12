@@ -8,7 +8,7 @@ import {
   Group, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial,
   Object3D, PerspectiveCamera, Scene, WebGLRenderer,
 } from 'three';
-import { N_AFTER, N_BEFORE, STAGGER, easeOut, getLayout } from './layout';
+import { N_AFTER, N_BEFORE, N_CORE, STAGGER, easeOut, getLayout } from './layout';
 
 export type EngineMode = 'before' | 'after';
 export interface EngineOptions {
@@ -202,10 +202,10 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     posAttr.needsUpdate = true;
     colAttr.needsUpdate = true;
 
-    // crystal faces follow the six controls
+    // crystal faces follow the six anchor nodes
     let mean = 0;
-    for (let i = 0; i < N_AFTER; i++) mean += u[i];
-    mean /= N_AFTER;
+    for (let i = 0; i < N_CORE; i++) mean += u[i];
+    mean /= N_CORE;
     coreMix = mean;
     CORE_FACES.forEach((f, fi) => {
       for (let v = 0; v < 3; v++) {

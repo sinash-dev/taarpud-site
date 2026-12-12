@@ -21,9 +21,9 @@ export interface ScopeCompressionStageProps {
   caption?: string;
 }
 
-/** 46 obligation nodes before, 6 controls after (40 pruned). */
-export const NODES_BEFORE = 46;
-export const NODES_AFTER = 6;
+/** Sample case (synthetic): 3 components x 26 obligations before, 2 x 26 after (26 instances drop out). */
+export const NODES_BEFORE = 78;
+export const NODES_AFTER = 52;
 
 const COUNT_MS = 1300;
 
@@ -41,13 +41,13 @@ function hasWebGL(): boolean {
 
 const DESCRIPTION: Record<ScopeMode, string> = {
   before:
-    'Default high-risk architecture. 46 EU AI Act obligations apply, drawn as a dense, entangled cluster of nodes joined by many cross-links.',
+    'Sample high-risk architecture (synthetic): 3 high-risk components, 78 obligation instances, drawn as a dense, entangled cluster of nodes joined by many cross-links.',
   after:
-    'Taarpud de-scoped architecture. 40 of the 46 obligations no longer apply. 6 controls remain, drawn as a compact crystalline core.',
+    'After moving one component out of the high-risk area: 2 high-risk components, 52 obligation instances, eligible, subject to counsel. 26 instances drop out of the cluster.',
 };
 const ANNOUNCE: Record<ScopeMode, string> = {
-  before: 'Showing the default high-risk state: 46 obligations.',
-  after: 'Showing the Taarpud de-scoped state: 40 obligations removed, 6 controls remain.',
+  before: 'Showing the sample high-risk state: 3 high-risk components, 78 obligation instances.',
+  after: 'Showing the state after moving one component out of the high-risk area: 2 high-risk components, 52 obligation instances, eligible, subject to counsel.',
 };
 
 export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeCompressionStageProps) {
@@ -72,7 +72,7 @@ export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeComp
     shownRef.current = n;
     if (countRef.current) countRef.current.textContent = String(n);
     if (rowRef.current) rowRef.current.dataset.done = String(n <= NODES_AFTER && modeRef.current === 'after');
-    if (unitRef.current) unitRef.current.textContent = n <= NODES_AFTER && modeRef.current === 'after' ? 'controls' : 'obligations';
+    if (unitRef.current) unitRef.current.textContent = 'obligations';
   }, []);
 
   /* load the engine lazily */
@@ -217,16 +217,16 @@ export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeComp
             <div className="ss-count">
               <span className="ss-count-row" ref={rowRef} data-done={mode === 'after'}>
                 <span className="ss-count-n" ref={countRef}>{mode === 'after' ? NODES_AFTER : NODES_BEFORE}</span>
-                <span className="ss-count-unit" ref={unitRef}>{mode === 'after' ? 'controls' : 'obligations'}</span>
+                <span className="ss-count-unit" ref={unitRef}>obligations</span>
               </span>
               <span className="ss-count-sub">
-                {mode === 'after' ? `${NODES_BEFORE - NODES_AFTER} pruned by architecture` : 'all in scope'}
+                {mode === 'after' ? `${NODES_BEFORE - NODES_AFTER} dropped out of scope, subject to counsel` : 'all in scope'}
               </span>
             </div>
             <ul className="ss-legend">
               <li><i className="ss-dot ss-dot-bad" />Obligation</li>
               <li><i className="ss-dot ss-dot-amber" />Dependent duty</li>
-              <li><i className="ss-dot ss-dot-accent" />Retained control</li>
+              <li><i className="ss-dot ss-dot-accent" />Remaining obligation</li>
               <li className="ss-legend-ghost"><i className="ss-dot ss-dot-ghost" />Pruned</li>
             </ul>
           </div>
@@ -234,6 +234,7 @@ export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeComp
       </div>
 
       {caption && <figcaption className="stage-caption">{caption}</figcaption>}
+      <p className="stage-caption ss-disclaimer">Synthetic sample case. Best-effort engineering analysis — legal sign-off required.</p>
       <p id={descId} className="sr-only">{DESCRIPTION[mode]}</p>
       <p className="sr-only" role="status" aria-live="polite">{announce}</p>
     </figure>

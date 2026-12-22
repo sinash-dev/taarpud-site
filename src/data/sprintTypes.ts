@@ -8,6 +8,8 @@ export interface SprintPage {
   lead: string;
   proof: string[];               // micro-proof bar items, joined by hairline separators
   freeOffer: { label: string; note: string }; // e.g. 'Book a free 30-min threat review'
+  /** first phrase of the status line in the contact footer; replaces the shared first phrase of HUB_STATUS on this page only */
+  status?: string;
   problem: { kicker: string; heading: string; body: string[]; points: { title: string; body: string }[] };
   example: { kicker: string; heading: string; intro: string; note?: string; lab?: { href: string; label: string } };
   process: { kicker: string; heading: string; steps: { marker: string; title: string; body: string }[] };

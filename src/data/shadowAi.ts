@@ -11,7 +11,7 @@ export const SHADOW: SprintPage = {
   title: 'Your AI register lists what you built. The AI you bought is missing.',
   opening: { muted: '1-Week Shadow AI & LeanIX Register Discovery', white: 'Your AI register lists what you built. The AI you bought is missing.' },
   lead:
-    'Vendors switch AI features on inside tools you already license. We read your LeanIX, ServiceNow or Excel application inventory, check every application against vendor documentation, and return a register-ready file: what the AI is, which EU AI Act rule applies, what to do first.',
+    'Vendors switch AI features on inside tools you already license. We read your LeanIX, ServiceNow or Excel application inventory, check every application against vendor documentation, and return a register update file: what the AI is, which EU AI Act rule applies, what to do first.',
   proof: [
     'Read-only: an export is enough',
     'No agents, no network scanning',
@@ -68,7 +68,7 @@ export const SHADOW: SprintPage = {
       {
         marker: 'Day 1',
         title: 'Export intake and field mapping',
-        body: 'We take your LeanIX, ServiceNow or Excel export, agree the fields the register import needs, and note where the inventory is thin.',
+        body: 'We take your LeanIX, ServiceNow or Excel export, agree the fields the register update needs, and note where the inventory is thin.',
       },
       {
         marker: 'Day 2–3',
@@ -82,8 +82,8 @@ export const SHADOW: SprintPage = {
       },
       {
         marker: 'Day 5',
-        title: 'Register file, readout and 90-day plan',
-        body: 'You receive the import file mapped to your fields, a readout with your team, and a plan for the next 90 days.',
+        title: 'Register update, readout and 90-day plan',
+        body: 'You receive a register update spreadsheet keyed to your inventory rows, a readout with your team, and a plan for the next 90 days.',
       },
     ],
   },
@@ -93,8 +93,8 @@ export const SHADOW: SprintPage = {
     heading: 'Four artefacts your team can use on Monday',
     items: [
       {
-        title: 'AI register import file',
-        body: 'Fields mapped to your LeanIX, ServiceNow or Excel schema. Your team imports it; we need no write access.',
+        title: 'AI register update file',
+        body: 'A spreadsheet with one row per application in your LeanIX, ServiceNow or Excel export, plus an admin sheet. Your team loads it with your own tools; we need no write access.',
       },
       {
         title: 'Classification sheet',
@@ -124,7 +124,7 @@ export const SHADOW: SprintPage = {
       'Read-only work from your inventory export',
       'Every application checked against vendor documentation, release notes and contracts',
       'Classification of each AI use against the EU AI Act',
-      'Register import file, classification sheet, red-flag memo, deployer duty checklist',
+      'Register update file, classification sheet, red-flag memo, deployer duty checklist',
       'Readout and next-90-days plan',
     ],
     excluded: [
@@ -154,7 +154,7 @@ export const SHADOW: SprintPage = {
       },
       {
         q: 'Can you write directly into LeanIX?',
-        a: 'We deliver an import file in your fields and your team imports it. No write access is needed or requested.',
+        a: 'No. We deliver a register update spreadsheet keyed to your export, and your team loads it with your own tools. No write access is needed or requested.',
       },
       {
         q: 'What happens with red flags?',

@@ -11,7 +11,7 @@ export interface ContactCopy {
 }
 
 /** 100svh black contact footer: statement, primary + copy-email buttons, and the ticker / legal strip. Replaces the global Footer. */
-export function ContactFooter({ contact }: { contact: ContactCopy }) {
+export function ContactFooter({ contact, status }: { contact: ContactCopy; status?: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -63,7 +63,7 @@ export function ContactFooter({ contact }: { contact: ContactCopy }) {
         )}
       </div>
       <div className="bp-contact-strip">
-        <Ticker />
+        <Ticker first={status} />
         <p className="bp-contact-legal">© 2026 Taarpud · <a href={url('/legal')}>Legal</a></p>
       </div>
     </footer>

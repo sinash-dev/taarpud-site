@@ -28,7 +28,7 @@ export function SalesPage({ data, figure, extras }: { data: SprintPage; figure: 
         <Pricing page={data} />
         <Faq page={data} />
       </main>
-      <ContactFooter contact={{ ...data.contact, freeOffer: data.freeOffer }} />
+      <ContactFooter contact={{ ...data.contact, freeOffer: data.freeOffer }} status={data.status} />
     </div>
   );
 }

@@ -25,7 +25,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/crash-test',
     title: '1-Week AI Agent & GenAI Crash-Test',
-    description: 'One week of adversarial testing on your staging AI agent or GenAI app: replayable exploit traces and guardrails as code diffs, mapped to OWASP LLM Top 10.',
+    description: 'One week of testing on your staging AI agent or GenAI app: replayable exploit traces and fixes as code diffs, mapped to OWASP LLM Top 10 (2025 and 2026).',
     og: 'crash-test',
     cta: 'Free threat review',
   },

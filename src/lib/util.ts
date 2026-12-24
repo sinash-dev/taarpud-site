@@ -18,6 +18,18 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+/** True when three can run: it needs WebGL 2, and some browsers (e.g. Firefox on software graphics) only offer WebGL 1. */
+export function hasWebGL2(): boolean {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /* ---------- path router ---------- */
 /** Base path of the site, always ending in "/" (e.g. "/taarpud-site/"). */
 export const BASE: string = (import.meta.env?.BASE_URL as string | undefined) ?? '/';

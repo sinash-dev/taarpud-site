@@ -20,10 +20,10 @@
 .hub-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hub-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: none; }
-.hub[data-renderer='webgl'] .hub-leaders { display: block; }
+.hub[data-renderer] .hub-leaders { display: block; }
 .hub-leader { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke var(--dur-2, 160ms); }
 .hub-leader[data-hot='true'] { stroke: rgba(255, 255, 255, 0.9); }
-.hub[data-renderer='webgl']:not([data-assembled]) .hub-leaders { opacity: 0; }
+.hub[data-renderer]:not([data-assembled]) .hub-leaders { opacity: 0; }
 .hub[data-assembled] .hub-leaders { opacity: 1; transition: opacity 400ms ease; }
 
 /* top copy */
@@ -31,7 +31,7 @@
 .hub-h1 { grid-column: 1; grid-row: 1; max-width: 560px; color: #fff; }
 .hub-tr { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; text-align: right; color: #fff; }
 
-/* the four services: a plain 2x2 grid first (SSR and no-WebGL), absolutely placed once WebGL runs */
+/* the four services: a plain 2x2 grid first (SSR, or no 3D engine), absolutely placed once the engine runs */
 .hub-nav { position: relative; z-index: 1; grid-column: 1 / -1; grid-row: 2; align-self: center; justify-self: center; width: min(100%, 760px); padding-block: var(--space-6, 32px); }
 .hub-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .hub-label { margin: 0; padding: 0; }
@@ -47,18 +47,18 @@
 .hub-label[data-hot='true'] .hub-label-l { color: #fff; }
 .hub a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
-/* WebGL running (desktop): links leave the grid, JS writes their transforms */
+/* engine running (desktop): links leave the grid, JS writes their transforms */
 @media (min-width: 720px) {
-  .hub[data-renderer='webgl'] .hub-nav { position: absolute; grid-area: auto; inset: 0; z-index: 1; width: auto; padding: 0; justify-self: stretch; align-self: stretch; pointer-events: none; }
-  .hub[data-renderer='webgl'] .hub-nav ul { display: block; }
-  .hub[data-renderer='webgl'] .hub-label { position: absolute; top: 0; left: 0; width: max-content; will-change: transform; }
-  .hub[data-renderer='webgl'] .hub-label a { display: block; height: auto; padding: 0 0 2px; border: 0; background: none; pointer-events: auto; }
-  .hub[data-renderer='webgl'] .hub-label[data-side='left'] a { text-align: right; }
-  .hub[data-renderer='webgl'] .hub-label[data-side='right'] a { text-align: left; }
-  .hub[data-renderer='webgl'] .hub-label-t, .hub[data-renderer='webgl'] .hub-label-l { display: block; }
-  .hub[data-renderer='webgl'] .hub-label-t { margin-bottom: 6px; }
+  .hub[data-renderer] .hub-nav { position: absolute; grid-area: auto; inset: 0; z-index: 1; width: auto; padding: 0; justify-self: stretch; align-self: stretch; pointer-events: none; }
+  .hub[data-renderer] .hub-nav ul { display: block; }
+  .hub[data-renderer] .hub-label { position: absolute; top: 0; left: 0; width: max-content; will-change: transform; }
+  .hub[data-renderer] .hub-label a { display: block; height: auto; padding: 0 0 2px; border: 0; background: none; pointer-events: auto; }
+  .hub[data-renderer] .hub-label[data-side='left'] a { text-align: right; }
+  .hub[data-renderer] .hub-label[data-side='right'] a { text-align: left; }
+  .hub[data-renderer] .hub-label-t, .hub[data-renderer] .hub-label-l { display: block; }
+  .hub[data-renderer] .hub-label-t { margin-bottom: 6px; }
   /* labels wait for the blocks to land; no transition on the way out, so the 2x2 grid never flashes */
-  .hub[data-renderer='webgl']:not([data-assembled]) .hub-label { opacity: 0; }
+  .hub[data-renderer]:not([data-assembled]) .hub-label { opacity: 0; }
   .hub[data-assembled] .hub-label { opacity: 1; transition: opacity 400ms ease; }
 }
 

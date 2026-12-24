@@ -1,6 +1,7 @@
 /**
- * Logo hub: WebGL renderer for the voxel Taarpud mark. Lazy-loaded; with the scope-stage engine, one of only two
- * modules that import three. Nothing here may be imported statically from the main bundle except as a type.
+ * Logo hub: the voxel Taarpud mark, drawn with WebGL 2 or (./canvas2d) a plain 2D canvas. Lazy-loaded.
+ * These and the scope-stage engine are the only modules that import three. Nothing here may be imported statically
+ * from the main bundle except as a type.
  *
  * Orthographic camera beyond the open corner (row 10, col 10) looking back toward (row 0, col 0).
  * The host (LogoHub.tsx) owns the labels and leader lines: each rendered frame this engine reports the four anchor
@@ -13,6 +14,7 @@ import {
 import {
   ANCHOR_CELLS, CUBES, FOOT, H_FRAME, H_T, anchorIndex, assemblyDelay, type Cube,
 } from './layout';
+import { createCanvas2dRenderer, type HubRenderer } from './canvas2d';
 
 export interface HubPoint { x: number; y: number }
 export interface HubFrame {
@@ -25,9 +27,12 @@ export interface HubFrame {
   /** the assembly animation has finished */
   assembled: boolean;
 }
+export type RendererKind = 'webgl' | 'canvas2d';
 export interface EngineOptions {
+  /** 'webgl' needs WebGL 2; 'canvas2d' draws the same scene without it */
+  renderer: RendererKind;
   onFrame: (f: HubFrame) => void;
-  /** the GL context was lost; the host should fall back to the plain links */
+  /** the GL context was lost; the host should start again with 'canvas2d' */
   onLost?: () => void;
   /** render once, no assembly, bob or parallax */
   reducedMotion?: boolean;
@@ -62,6 +67,7 @@ const PITCH = (50 * Math.PI) / 180;
 const MAX_YAW = (3 * Math.PI) / 180;
 const MAX_PITCH = (1.5 * Math.PI) / 180;
 const LAYER_STEP = 0.12;
+const DOT_R = 0.075;
 const FLY_MS = 750;
 const FLY_PAN = 0.35; // the camera target reaches the cube within this share of the flight (easeOutCubic)
 const FLY_FADE_FROM = 0.45; // the other cubes start to fade here ...
@@ -115,9 +121,11 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   const reduced = !!opts.reducedMotion;
   const parallaxOn = opts.parallax !== false && !reduced;
 
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
+  let gl: WebGLRenderer | null = null;
+  if (opts.renderer === 'webgl') {
+    gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
+    gl.setClearColor(0x000000, 0);
+  }
 
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 1, 120);
@@ -134,7 +142,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     edgeGeo.set(h, new EdgesGeometry(b));
     layerGeo.set(h, layerGeometry(h));
   }
-  const dotGeo = new CircleGeometry(0.075, 24);
+  const dotGeo = new CircleGeometry(DOT_R, 24);
   dotGeo.rotateX(-Math.PI / 2);
 
   const mkFace = (c: string) =>
@@ -172,6 +180,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
       delay: assemblyDelay(cube), lift: 0, dim: 1, boost: 0, p: reduced ? 1 : 0,
     };
   });
+  const renderer: HubRenderer = gl ?? createCanvas2dRenderer(canvas, items, { layerStep: LAYER_STEP, dotRadius: DOT_R });
   const anchors: Item[] = [];
   for (const it of items) if (it.anchor >= 0) anchors[it.anchor] = it;
   if (anchors.length !== ANCHOR_CELLS.length || anchors.some((a) => !a)) throw new Error('logo-hub: missing anchor cube');

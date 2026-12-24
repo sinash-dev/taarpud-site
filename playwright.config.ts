@@ -36,7 +36,7 @@ export default defineConfig({
     {
       // software GL and motion allowed: the only project that boots the three.js engine
       name: 'desktop-gl',
-      testMatch: ['**/webgl.spec.ts'],
+      testMatch: ['**/webgl.spec.ts', '**/no-webgl2.spec.ts'],
       use: {
         ...chrome,
         viewport: { width: 1440, height: 900 },

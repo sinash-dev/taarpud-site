@@ -1,14 +1,14 @@
 /**
  * Obligation Compression Engine: the flagship 3D figure.
  * This file must never import 'three' statically. The WebGL engine lives in ./scope-stage/engine and is
- * loaded with a dynamic import only when WebGL exists, motion is allowed, and the stage is near the viewport.
+ * loaded with a dynamic import only when WebGL 2 exists, motion is allowed, and the stage is near the viewport.
  * Until then (and permanently otherwise) the static SVG fallback is shown.
  */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { Engine } from './scope-stage/engine';
 import { Fallback } from './scope-stage/Fallback';
 import { easeOut } from './scope-stage/layout';
-import { prefersReducedMotion } from '../lib/util';
+import { hasWebGL2, prefersReducedMotion } from '../lib/util';
 import './scope-stage.css';
 
 export type ScopeMode = 'before' | 'after';
@@ -26,18 +26,6 @@ export const NODES_BEFORE = 78;
 export const NODES_AFTER = 52;
 
 const COUNT_MS = 1300;
-
-function hasWebGL(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
-    if (!gl) return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 const DESCRIPTION: Record<ScopeMode, string> = {
   before:
@@ -79,7 +67,7 @@ export function ScopeCompressionStage({ mode, onModeChange, caption }: ScopeComp
   useEffect(() => {
     const host = hostRef.current;
     const root = rootRef.current;
-    if (!host || !root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined' || !hasWebGL()) return;
+    if (!host || !root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined' || !hasWebGL2()) return;
 
     let cancelled = false;
     let canvas: HTMLCanvasElement | null = null;

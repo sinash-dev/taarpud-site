@@ -1,8 +1,9 @@
 /**
  * Home 3D hub: the first screen of "/". A gradient field with the Taarpud mark rebuilt as voxel blocks.
- * This file must never import 'three' statically. The WebGL engine (./logo-hub/engine) is loaded with a dynamic
- * import on idle, only when WebGL exists. Until then, and permanently without WebGL, the four labels are a plain
- * 2x2 grid of real links in <nav aria-label="Services">.
+ * This file must never import 'three' statically. The engine (./logo-hub/engine) is loaded with a dynamic import on
+ * idle. It draws with WebGL 2, or with a plain 2D canvas when the browser has no WebGL 2, so the mark always shows.
+ * Until it runs, and permanently if it cannot start, the four labels are a plain 2x2 grid of real links in
+ * <nav aria-label="Services">.
  *
  * The React-owned <a> nodes are never reparented or duplicated: once the engine runs, CSS positions them absolutely
  * and this component writes their transforms (and the SVG leader lines) through refs on every engine frame.
@@ -11,8 +12,8 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { HUB, HUB_LABELS, HUB_STATUS } from '../data/hub';
 import { ctaHref } from '../data/site';
-import { navigateAfter, prefersReducedMotion, url, BASE } from '../lib/util';
-import type { Engine, HubFrame } from './logo-hub/engine';
+import { hasWebGL2, navigateAfter, prefersReducedMotion, url, BASE } from '../lib/util';
+import type { Engine, HubFrame, RendererKind } from './logo-hub/engine';
 import './logo-hub/logo-hub.css';
 
 const TICK_MS = 3200;
@@ -21,18 +22,6 @@ const VEIL_AT_MS = 600; // the last 150 ms of the flight cross-fade to the blue 
 const VEIL_REDUCED_MS = 200;
 const VEIL_COLOR = '#1C39BB';
 const MOBILE_Q = '(max-width: 719px)';
-
-function hasWebGL(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
-    if (!gl) return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 /** Status line: cycles the phrases with a short crossfade; static for reduced motion. The list is read once by SR. */
 function Ticker() {
@@ -110,7 +99,7 @@ export function LogoHub() {
   useEffect(() => {
     const hub = hubRef.current;
     const stage = stageRef.current;
-    if (!hub || !stage || typeof IntersectionObserver === 'undefined' || typeof ResizeObserver === 'undefined' || !hasWebGL()) return;
+    if (!hub || !stage || typeof IntersectionObserver === 'undefined' || typeof ResizeObserver === 'undefined') return;
 
     const reduced = prefersReducedMotion();
     const mobileMq = window.matchMedia(MOBILE_Q);
@@ -185,7 +174,7 @@ export function LogoHub() {
       setHot(-1);
     };
 
-    const boot = () => {
+    const boot = (kind: RendererKind) => {
       import('./logo-hub/engine')
         .then(({ createEngine }) => {
           if (cancelled) return;
@@ -195,16 +184,18 @@ export function LogoHub() {
           canvas.setAttribute('aria-hidden', 'true');
           stage.insertBefore(canvas, stage.firstChild);
           // CSS positions the links absolutely from here on, so measure after this is set
-          hub.dataset.renderer = 'webgl';
+          hub.dataset.renderer = kind;
           try {
             engine = createEngine(canvas, {
+              renderer: kind,
               reducedMotion: reduced,
               parallax: !reduced && !window.matchMedia('(pointer: coarse), (hover: none)').matches,
               onFrame: layout,
-              onLost: teardown,
+              onLost: () => { teardown(); boot('canvas2d'); },
             });
           } catch {
             teardown();
+            if (kind === 'webgl') boot('canvas2d');
             return;
           }
           engineRef.current = engine;
@@ -217,8 +208,9 @@ export function LogoHub() {
     let idleId = 0;
     let timeoutId = 0;
     const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    if (ric) idleId = ric(boot, { timeout: 1500 });
-    else timeoutId = window.setTimeout(boot, 200);
+    const start = () => boot(hasWebGL2() ? 'webgl' : 'canvas2d');
+    if (ric) idleId = ric(start, { timeout: 1500 });
+    else timeoutId = window.setTimeout(start, 200);
 
     const onMq = () => { clearLayout(); engine?.resize(); };
     mobileMq.addEventListener?.('change', onMq);

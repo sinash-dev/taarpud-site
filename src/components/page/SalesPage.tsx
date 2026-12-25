@@ -1,34 +1,108 @@
 import type { ReactNode } from 'react';
-import type { SprintPage } from '../../data/sprintTypes';
-import { Cards } from './Cards';
-import { ContactFooter } from './ContactFooter';
-import { Extras } from './Extras';
+import { shell, sprint, type SprintId } from '../../content/pages';
+import { ctaHref, scanHref } from '../../data/site';
+import type { Lang } from '../../i18n';
+import { BestEffort, FindingRows } from '../../site/FindingRows';
+import { Page } from '../../site/Page';
+import { Blocks } from '../scene/Picture';
+import { SPRINT_SCENES, SprintStory, sprintWords } from '../scene/SprintStory';
 import { Faq } from './Faq';
-import { Opening } from './Opening';
-import { PageNav } from './PageNav';
+import { Lead } from './Lead';
+import { Points } from './Points';
 import { Pricing } from './Pricing';
-import { Steps } from './Steps';
 import { Table } from './Table';
-import './page.css';
+import { extProps, splitFirstSentence } from './util';
+import './sprint.css';
+
+/** the state each opening shows: the strongest of its pinned picture, not the first one */
+const OPENING: Record<SprintId, number> = { 'de-scoping-sprint': 2, 'deal-unblocker': 0, 'crash-test': 2 };
 
 /**
- * The sales-page template (docs/blueprint-spec-v2.md): PageNav, Opening, Cards, Steps (+ figure), Extras, Table, Pricing, Faq, ContactFooter.
- * `figure` is the live demo, pinned in the Steps; the Opening has only the headline and a scroll cue. `extras` renders in the Extras section (page-specific blocks).
+ * The sprint pages: the first screen with the picture and what leads here, the idea, the five days as a picture that
+ * changes with each step, the detailed figure, what you get, the price, the questions, the closing screen.
  */
-export function SalesPage({ data, figure, extras }: { data: SprintPage; figure: ReactNode; extras?: ReactNode }) {
+export function SalesPage({ lang, id, figure }: {
+  lang: Lang;
+  id: SprintId;
+  figure: { heading: string; intro: ReactNode; node: ReactNode; notes: ReactNode };
+}) {
+  const t = sprint(lang, id);
+  const s = shell(lang);
+  const href = ctaHref();
+  const scan = scanHref();
+  const scene = SPRINT_SCENES[id];
+  const words = sprintWords(lang, id);
+  // a heading of two sentences is its own two tones; otherwise the sprint's name is the muted line
+  const [first, rest] = splitFirstSentence(t.opening.h1);
   return (
-    <div className="bp">
-      <PageNav />
-      <main id="main">
-        <Opening page={data} />
-        <Cards page={data} />
-        <Steps page={data} figure={figure} />
-        <Extras page={data}>{extras}</Extras>
-        <Table page={data} />
-        <Pricing page={data} />
-        <Faq page={data} />
-      </main>
-      <ContactFooter contact={{ ...data.contact, freeOffer: data.freeOffer }} status={data.status} />
-    </div>
+    <Page
+      lang={lang}
+      page={`/${id}`}
+      closing={{
+        heading: t.closing.heading,
+        text: t.closing.text,
+        button: { label: t.closing.button, href },
+        second: { label: t.opening.second, href: scan },
+      }}
+    >
+      <Lead
+        eyebrow={rest ? `${t.opening.label} · ${s.names[`/${id}`]}` : t.opening.label}
+        muted={rest ? first : s.names[`/${id}`]}
+        white={rest || first}
+        lead={t.opening.text}
+        cta={(
+          <>
+            <div className="bp-open-cta">
+              <a className="bp-btn bp-btn-solid" href={href} {...extProps(href)}>{t.opening.button}<span aria-hidden="true">→</span></a>
+              <a className="bp-btn bp-btn-line" href={scan} {...extProps(scan)}>{t.opening.second}</a>
+            </div>
+            {t.opening.status && <p className="bp-open-status">{t.opening.status}</p>}
+          </>
+        )}
+        picture={(
+          <>
+            <Blocks frame={scene.frame(OPENING[id])} />
+            <p className="bp-block">{words.block}</p>
+          </>
+        )}
+        finding={(
+          <>
+            <p className="bp-finding-label">{t.opening.findingLabel}</p>
+            {t.opening.row && <FindingRows rows={[t.opening.row]} />}
+            {t.opening.lines.length > 0 && <ul className="bp-asked">{t.opening.lines.map((q) => <li key={q}>{q}</li>)}</ul>}
+            <BestEffort />
+          </>
+        )}
+      />
+
+      <Points headingId="bp-problem" heading={t.idea.heading} text={t.idea.text} points={t.idea.points} />
+
+      <SprintStory lang={lang} id={id} />
+
+      <section className="bp-figure" id="example" data-tone="white" aria-labelledby="bp-example">
+        <div className="bp-wrap">
+          <div className="bp-split">
+            <h2 id="bp-example" className="bp-h2">{figure.heading}</h2>
+            <div className="bp-intro">{figure.intro}</div>
+          </div>
+          <div className="bp-figure-body">{figure.node}</div>
+          <div className="bp-notes">{figure.notes}</div>
+        </div>
+      </section>
+
+      <Table id="deliverables" headingId="bp-deliv" heading={t.items.heading} items={t.items.list} />
+
+      <Pricing
+        heading={t.cost.heading}
+        prices={t.cost.prices}
+        terms={t.cost.terms}
+        included={{ heading: t.cost.includedHeading, items: t.cost.included }}
+        excluded={{ heading: t.cost.excludedHeading, items: t.cost.excluded }}
+        cta={{ label: t.opening.button, href }}
+        note={s.notAdvice}
+      />
+
+      <Faq heading={t.faq.heading} items={t.faq.items} />
+    </Page>
   );
 }

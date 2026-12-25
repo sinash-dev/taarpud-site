@@ -1,70 +1,75 @@
 import { useEffect, useRef, useState } from 'react';
-import { CONTACT_EMAIL, ctaHref } from '../../data/site';
-import { url } from '../../lib/util';
-import { Ticker } from './Ticker';
-import { extProps } from './util';
+import { shell } from '../../content/pages';
+import { BOOKING_URL, CONTACT_EMAIL, OBSERVATORY_URL } from '../../data/site';
+import type { Lang } from '../../i18n';
+import { extProps, pageHref } from '../../site/links';
 
-export interface ContactCopy {
+export interface Action {
+  label: string;
+  href: string;
+}
+export interface Closing {
   heading: string;
-  body: string;
-  freeOffer: { label: string; note?: string };
+  text: string;
+  button: Action;
+  second?: Action;
 }
 
-/** 100svh black contact footer: statement, primary + copy-email buttons, and the ticker / legal strip. Replaces the global Footer. */
-export function ContactFooter({ contact, status }: { contact: ContactCopy; status?: string }) {
+/**
+ * The black closing screen: the page's statement and buttons, the address (id="contact", where the scan buttons lead
+ * while no scan is published) and the links.
+ */
+export function ContactFooter({ lang, closing }: { lang: Lang; closing: Closing }) {
+  const t = shell(lang);
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const href = ctaHref();
-  const live = href !== '#contact';
-  const { freeOffer } = contact;
-
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
     } catch {
-      const t = document.createElement('textarea');
-      t.value = CONTACT_EMAIL;
-      t.setAttribute('readonly', '');
-      t.style.position = 'fixed';
-      t.style.opacity = '0';
-      document.body.appendChild(t);
-      t.select();
-      try { document.execCommand('copy'); } catch { /* nothing more to try */ }
-      t.remove();
+      return; // the address stays on screen to be selected by hand
     }
     setCopied(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 1800);
   };
-
   return (
     <footer className="bp-contact" id="contact" data-tone="black" aria-labelledby="bp-contact-h">
       <div className="bp-contact-main">
-        <h2 id="bp-contact-h" className="bp-contact-h">{contact.heading} Let’s talk.</h2>
-        <p className="bp-contact-body">{contact.body}</p>
+        <h2 id="bp-contact-h" className="bp-contact-h">{closing.heading}</h2>
+        <p className="bp-contact-body">{closing.text}</p>
         <div className="bp-contact-cta">
-          {live ? (
-            <a className="bp-btn bp-btn-solid" href={href} {...extProps(href)}>{freeOffer.label}<span aria-hidden="true">→</span></a>
-          ) : (
-            <p className="bp-contact-email">{CONTACT_EMAIL}</p>
+          <a className="bp-btn bp-btn-solid" href={closing.button.href} {...extProps(closing.button.href)}>{closing.button.label}</a>
+          {closing.second && (
+            <a className="bp-btn bp-btn-line" href={closing.second.href} {...extProps(closing.second.href)}>{closing.second.label}</a>
           )}
-          <button type="button" className="bp-btn bp-btn-line" onClick={copy}>
-            {copied ? 'Copied' : 'Copy email'}
-          </button>
-          <span className="sr-only" role="status">{copied ? 'Email address copied' : ''}</span>
         </div>
-        {freeOffer.note && (
-          <p className="bp-contact-note">
-            {live
-              ? freeOffer.note
-              : `Email us to ${freeOffer.label.charAt(0).toLowerCase()}${freeOffer.label.slice(1)}. ${freeOffer.note}`}
+        <div className="bp-write">
+          <h3 className="bp-write-h">{t.writeToUs}</h3>
+          {!BOOKING_URL && <p>{t.noBooking}</p>}
+          <p className="bp-write-row">
+            <span className="bp-contact-email">{CONTACT_EMAIL}</span>
+            <button type="button" className="bp-btn bp-btn-line" onClick={copy}>{copied ? t.copied : t.copyButton}</button>
+            <span className="sr-only" role="status">{copied ? t.copiedStatus : ''}</span>
           </p>
-        )}
+        </div>
       </div>
       <div className="bp-contact-strip">
-        <Ticker first={status} />
-        <p className="bp-contact-legal">© 2026 Taarpud · <a href={url('/legal')}>Legal</a></p>
+        <ul className="bp-foot-links">
+          <li><a href={pageHref('/shadow-ai', lang)}>{t.links.scan}</a></li>
+          <li><a href={pageHref('/', lang, '#sprints')}>{t.links.sprints}</a></li>
+          <li><a href={OBSERVATORY_URL} target="_blank" rel="noopener noreferrer">{t.links.explorer}<span className="sr-only">{t.explorer[1]}</span></a></li>
+          <li><a href={pageHref('/guide', lang)}>{t.guide}</a></li>
+          <li><a href={pageHref('/legal', lang)}>{t.links.legal}</a></li>
+        </ul>
+      </div>
+      <div className="bp-contact-base">
+        <ul>
+          <li>{t.privacy}</li>
+          <li>{t.notAdvice}</li>
+        </ul>
+        <p>{t.copyright}</p>
       </div>
     </footer>
   );

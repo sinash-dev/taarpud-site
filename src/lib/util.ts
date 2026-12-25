@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-/* ---------- seeded random and maths ---------- */
+/* ---------- seeded random ---------- */
 export function rng(seed = 1) {
   let s = seed >>> 0;
   return () => {
@@ -11,12 +11,10 @@ export function rng(seed = 1) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 /** True when the visitor asked the OS for less motion. */
-export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+export const prefersReducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.(REDUCED_MOTION).matches;
 
 /* ---------- path router ---------- */
 /** Base path of the site, always ending in "/" (e.g. "/taarpud-site/"). */
@@ -73,11 +71,5 @@ export function navigate(to: string, opts: { replace?: boolean } = {}) {
   window.dispatchEvent(new Event('routechange'));
   const hashIdx = target.indexOf('#');
   if (hashIdx < 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  else setTimeout(() => document.getElementById(target.slice(hashIdx + 1))?.scrollIntoView({ behavior: 'smooth' }), 120);
-}
-
-/** Navigate once an exit animation has finished (or failed: the visitor still goes where they clicked). */
-export function navigateAfter(done: Promise<unknown>, to: string, opts: { replace?: boolean } = {}): Promise<void> {
-  const go = () => navigate(to, opts);
-  return done.then(go, go);
+  else setTimeout(() => document.getElementById(target.slice(hashIdx + 1))?.scrollIntoView(), 0);
 }

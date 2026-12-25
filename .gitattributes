@@ -1,1 +1,3 @@
 src/data/graph/*.json -text
+src/styles/tokens.css text eol=lf
+src/content/copy/**/*.md text eol=lf

@@ -30,3 +30,9 @@
 .notfound-white { color: var(--ink); }
 .notfound-muted { color: var(--muted); }
 .notfound p { margin: 0; }
+
+.legal-kind { margin: 0 0 var(--space-3); font: 700 13px/1.4 var(--font-sans); text-transform: uppercase; color: var(--blue); }
+.legal-notice { margin: var(--space-5) 0 0; padding: var(--space-3) var(--space-4); background: var(--paper2); max-width: var(--measure); }
+/* "Datenschutzerklärung" must fit a phone as one word */
+@media (max-width: 480px) { .legal .legal-section h2 { font-size: 26px; } }
+@media (max-width: 359px) { .legal .legal-section h2 { hyphens: auto; } }

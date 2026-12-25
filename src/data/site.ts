@@ -6,6 +6,10 @@ import { siteConfig } from '../lib/siteConfig';
 
 export const COMPANY_NAME = 'Taarpud';
 
+// German is hidden for now; its copy, tests and code stay. To bring it back: set the `false` below to `true` (a single
+// build: VITE_SHOW_GERMAN=1; its tests: npm run e2e:de), then change the tests that expect it to be off (german.test.ts).
+export const SHOW_GERMAN: boolean = false || import.meta.env?.VITE_SHOW_GERMAN === '1';
+
 /** Custom domain without protocol, e.g. "taarpud.eu". Empty keeps GitHub Pages. */
 // TODO: replace before launch
 export const CUSTOM_DOMAIN: string = '';
@@ -84,9 +88,15 @@ export const PRICES = {
   shadow500to2000: 8500,
 } as const;
 
-export const CURRENCY = '€';
-/** "€3,500" */
-export const fmtEur = (n: number) => CURRENCY + n.toLocaleString('en-GB');
+/**
+ * The scan is published with the site, under scan/ (public/scan). Without VITE_SCAN_URL the link follows the base path,
+ * so GitHub Pages, a custom domain and BASE_PATH all need no change here.
+ */
+// Another scan at build time: VITE_SCAN_URL=http://127.0.0.1:5180/ npm run build
+export const SCAN_URL: string = import.meta.env?.VITE_SCAN_URL || `${import.meta.env?.BASE_URL ?? '/'}scan/`;
+export const scanHref = (): string => SCAN_URL;
+/** The scan app opens its invented example from the #example fragment. */
+export const exampleHref = (): string => `${SCAN_URL.replace(/#.*$/, '')}#example`;
 
 /** Where calls to action point: booking link, else mailto, else the #contact section. */
 export function ctaHref(): string {
@@ -94,7 +104,3 @@ export function ctaHref(): string {
   if (CONTACT_EMAIL && !isPlaceholderEmail(CONTACT_EMAIL)) return `mailto:${CONTACT_EMAIL}`;
   return '#contact';
 }
-
-/** Founder block on the home page. The name renders only when set. */
-// TODO: replace before launch
-export const FOUNDER = { name: '', role: 'Founder, Taarpud', linkedin: '' };

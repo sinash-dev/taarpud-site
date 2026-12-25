@@ -7,22 +7,20 @@ const norm = (p: string) => '/' + p.replace(/^\/+|\/+$/g, '');
 describe('routes', () => {
   const paths = new Set(ROUTES.map((r) => norm(r.path)));
 
-  it('registers /de-scoping-sprint with its own OG card, and / with the hub copy', () => {
-    const sprint = ROUTES.find((r) => r.path === '/de-scoping-sprint');
-    expect(sprint?.og).toBe('de-scoping-sprint');
-    expect(sprint?.title).toMatch(/De-Scoping Sprint/);
-    expect(ROUTES.find((r) => r.path === '/')?.title).toBe('Taarpud — EU AI Act engineering sprints');
-  });
-
-  it('every hub label links to a registered route', () => {
-    for (const l of HUB_LABELS) {
-      expect(l.href.startsWith('/'), l.id).toBe(true);
-      expect(l.href.includes('#'), `${l.id} has no fragment`).toBe(false);
-      expect(paths.has(norm(l.href)), `${l.id} -> ${l.href}`).toBe(true);
+  it('keeps every existing route, adds the guide, and gives each a German twin', () => {
+    for (const p of ['/', '/de-scoping-sprint', '/deal-unblocker', '/crash-test', '/shadow-ai', '/legal', '/guide']) {
+      expect(paths.has(p), p).toBe(true);
+      expect(paths.has(p === '/' ? '/de' : `/de${p}`), `de ${p}`).toBe(true);
     }
   });
 
-  it('has unique paths', () => {
+  it('every label of the hub leads to a route', () => {
+    for (const l of HUB_LABELS) expect(paths.has(norm(l.page)), l.page).toBe(true);
+  });
+
+  it('has unique paths, titles and Open Graph cards', () => {
     expect(paths.size).toBe(ROUTES.length);
+    expect(new Set(ROUTES.map((r) => r.og)).size).toBe(ROUTES.length);
+    for (const r of ROUTES) expect(r.title && r.description && r.heading, r.path).toBeTruthy();
   });
 });

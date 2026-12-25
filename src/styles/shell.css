@@ -1,11 +1,5 @@
-/* Shell: smooth scrolling and page transitions. The global header and footer are retired (docs/blueprint-spec-v2.md):
+/* Shell: page transitions. The global header and footer are retired (docs/blueprint-spec-v2.md):
    the hub has its own corners, and sales pages and SimplePage bring PageNav + ContactFooter (src/components/page). */
-
-/* Lenis (active on sub-pages only) */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: clip; }
 
 /* page -> page: the old page fades out while the new Opening fades in */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 350ms; animation-timing-function: var(--ease-in-out); }

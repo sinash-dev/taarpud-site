@@ -1,66 +1,30 @@
 /**
- * Home 3D hub: the first screen of "/". A gradient field with the Taarpud mark rebuilt as voxel blocks.
- * This file must never import 'three' statically. The WebGL engine (./logo-hub/engine) is loaded with a dynamic
- * import on idle, only when WebGL exists. Until then, and permanently without WebGL, the four labels are a plain
- * 2x2 grid of real links in <nav aria-label="Services">.
- *
- * The React-owned <a> nodes are never reparented or duplicated: once the engine runs, CSS positions them absolutely
- * and this component writes their transforms (and the SVG leader lines) through refs on every engine frame.
- * There is no React state in the render loop.
+ * The closing hub of the home page: the logo again, now as the way to the expert sprints. Four blocks carry a leader
+ * line to a label (the finding that leads there, and the sprint's name); a click flies into the block and opens its
+ * page. Each sprint stands in one place: finding, name, line, then its text and link. Without motion or WebGL the
+ * same labels stand around a still picture of the logo; on a narrow screen they are a list under it.
+ * This file must never import 'three' statically.
  */
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
-import { HUB, HUB_LABELS, HUB_STATUS } from '../data/hub';
-import { ctaHref } from '../data/site';
-import { navigateAfter, prefersReducedMotion, url, BASE } from '../lib/util';
-import type { Engine, HubFrame } from './logo-hub/engine';
+import { useEffect, useRef, type MouseEvent as ReactMouseEvent } from 'react';
+import { home } from '../content/pages';
+import { UI } from '../content/ui';
+import { HUB_LABELS } from '../data/hub';
+import { type Lang, langPath } from '../i18n';
+import { REDUCED_MOTION, navigate } from '../lib/util';
+import { pageHref } from '../site/links';
+import { Still } from './scene/Picture';
+import { FRAME_DEG, type Frame, type Transform, blockOnCell, clamp01, fit, flight, mix, sceneFrame, topOf } from './scene/scene';
+import { canRender, type Loop, runStage } from './scene/useStage';
 import './logo-hub/logo-hub.css';
 
-const TICK_MS = 3200;
 const FLY_MS = 750;
 const VEIL_AT_MS = 600; // the last 150 ms of the flight cross-fade to the blue veil
 const VEIL_REDUCED_MS = 200;
 const VEIL_COLOR = '#1C39BB';
-const MOBILE_Q = '(max-width: 719px)';
+const NARROW = '(max-width: 1099px)';
 
-function hasWebGL(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
-    if (!gl) return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** Status line: cycles the phrases with a short crossfade; static for reduced motion. The list is read once by SR. */
-function Ticker() {
-  const [i, setI] = useState(0);
-  const [out, setOut] = useState(false);
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    let t2 = 0;
-    const t1 = window.setInterval(() => {
-      setOut(true);
-      t2 = window.setTimeout(() => {
-        setI((n) => (n + 1) % HUB_STATUS.length);
-        setOut(false);
-      }, 250);
-    }, TICK_MS);
-    return () => {
-      clearInterval(t1);
-      clearTimeout(t2);
-    };
-  }, []);
-  return (
-    <p className="hub-status" aria-live="off">
-      <span className="hub-glyph" aria-hidden="true" />
-      <span className="sr-only">{HUB_STATUS.join('. ')}</span>
-      <span className="hub-status-t" data-out={out} aria-hidden="true">{HUB_STATUS[i]}</span>
-    </p>
-  );
-}
+/** block (and so sample app) that stands on each label's cell */
+const ANCHOR_BLOCKS = HUB_LABELS.map((l) => blockOnCell(l.anchor.row, l.anchor.col));
 
 /** Full-screen blue layer on <body>: it outlives the hub, so the route change never flashes the new page unpainted. */
 function makeVeil(): HTMLDivElement {
@@ -79,297 +43,238 @@ function releaseVeil(v: HTMLDivElement) {
   }));
 }
 
-interface Slot { xIn: number; xOut: number; ly: number; side: 'left' | 'right' }
-
-export function LogoHub() {
-  const hubRef = useRef<HTMLElement>(null);
+export function LogoHub({ lang }: { lang: Lang }) {
+  const t = home(lang).sprints;
+  const items = HUB_LABELS.map((l) => t.items.find((i) => i.page === l.page)!);
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const liRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const holderRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
-  const engineRef = useRef<Engine | null>(null);
-  const hotRef = useRef(-1);
-  const hotFromCube = useRef(false);
-  const flyingRef = useRef(false);
-  const veilRef = useRef<HTMLDivElement | null>(null);
-  const href = ctaHref();
-  const external = /^https?:/.test(href);
+  const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const hot = useRef(-1);
+  const flying = useRef<{ index: number; start: number; done: () => void } | null>(null);
+  const loop = useRef<Loop | null>(null);
+  const veil = useRef<HTMLDivElement | null>(null);
+  const tops = useRef<{ x: number; y: number; r: number }[]>([]);
+  /** takes back a click whose flight has not landed yet */
+  const cancel = useRef<(() => void) | null>(null);
 
-  /** mark label i (and its leader line) hot, and tell the engine */
   const setHot = (i: number) => {
-    if (hotRef.current === i) return;
-    hotRef.current = i;
-    const hub = hubRef.current;
-    if (hub) hub.dataset.hot = i >= 0 ? 'true' : 'false';
-    liRefs.current.forEach((el, k) => { if (el) el.dataset.hot = String(k === i); });
-    pathRefs.current.forEach((el, k) => { if (el) el.dataset.hot = String(k === i); });
-    engineRef.current?.setHot(i);
+    hot.current = i;
+    pathRefs.current.forEach((el, k) => el?.setAttribute('data-hot', String(k === i)));
+    loop.current?.wake();
   };
 
-  /* lazy engine boot */
   useEffect(() => {
-    const hub = hubRef.current;
-    const stage = stageRef.current;
-    if (!hub || !stage || typeof IntersectionObserver === 'undefined' || typeof ResizeObserver === 'undefined' || !hasWebGL()) return;
+    const section = sectionRef.current!;
+    const stage = stageRef.current!;
+    const holder = holderRef.current!;
+    const reduce = window.matchMedia(REDUCED_MOTION);
+    const run = (): (() => void) => {
+    if (!canRender()) return () => {};
+    section.dataset.live = 'true';
+    const narrow = window.matchMedia(NARROW);
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    let px = 0, py = 0, cx = 0, cy = 0, frames = 0;
+    const lift = [0, 0, 0, 0];
 
-    const reduced = prefersReducedMotion();
-    const mobileMq = window.matchMedia(MOBILE_Q);
-    let cancelled = false;
-    let canvas: HTMLCanvasElement | null = null;
-    let engine: Engine | null = null;
-    let slots: Slot[] = [];
-    let layoutKey = '';
-
-    const clearLayout = () => {
-      layoutKey = '';
-      liRefs.current.forEach((el) => { if (el) { el.style.transform = ''; el.style.maxWidth = ''; } });
-      pathRefs.current.forEach((el) => el?.setAttribute('d', ''));
+    const still = () => {
+      delete section.dataset.live;
+      delete section.dataset.renderer;
+      pathRefs.current.forEach((p) => p?.setAttribute('d', ''));
+      dotRefs.current.forEach((d) => d?.setAttribute('r', '0'));
     };
 
-    const layout = (f: HubFrame) => {
-      if (!hub.dataset.assembled && f.assembled) hub.dataset.assembled = 'true';
-      if (mobileMq.matches) {
-        if (layoutKey !== 'mobile') { clearLayout(); layoutKey = 'mobile'; }
-        return;
-      }
-      const { bounds, width, height } = f;
-      const key = `${width}|${height}|${Math.round(bounds.left)}|${Math.round(bounds.right)}`;
-      if (key !== layoutKey) {
-        layoutKey = key;
-        const gap = 28;
-        const margin = 24;
-        slots = HUB_LABELS.map((l, i) => {
-          const left = l.side === 'left';
-          const avail = (left ? bounds.left : width - bounds.right) - gap - margin;
-          const maxW = Math.max(150, Math.min(270, avail));
-          const xIn = left ? bounds.left - gap : bounds.right + gap;
-          const ly = height * (l.slot === 'upper' ? 0.4 : 0.66);
-          const li = liRefs.current[i];
-          let w = maxW;
-          if (li) {
-            // shrink-to-fit: the hairline spans the text block only
-            li.style.maxWidth = `${maxW}px`;
-            w = li.offsetWidth;
-          }
-          const xOut = left ? xIn - w : xIn + w;
-          if (li) {
-            const lh = li.offsetHeight;
-            const x = left ? xOut : xIn;
-            li.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(ly - 10 - lh)}px, 0)`;
-          }
-          return { xIn, xOut, ly, side: l.side };
-        });
-      }
-      f.points.forEach((p, i) => {
-        const s = slots[i];
+    const lines = (frame: Frame, tr: Transform) => {
+      ANCHOR_BLOCKS.forEach((block, i) => {
+        const to = topOf(frame.blocks[block], frame.view, tr);
+        tops.current[i] = { ...to, r: tr.scale * 0.75 };
+        const link = linkRefs.current[i];
         const path = pathRefs.current[i];
-        if (!s || !path) return;
-        const dir = s.side === 'left' ? -1 : 1;
-        const dy = Math.abs(s.ly - p.y);
-        let ex = p.x + dir * dy; // 45 degree run, then one elbow
-        // never overshoot the label's inner edge
-        ex = dir < 0 ? Math.max(ex, s.xIn) : Math.min(ex, s.xIn);
-        path.setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${ex.toFixed(1)} ${s.ly.toFixed(1)}L${s.xOut.toFixed(1)} ${s.ly.toFixed(1)}`);
+        const dot = dotRefs.current[i];
+        if (!link || !path || !dot || narrow.matches) return;
+        const s = stage.getBoundingClientRect();
+        const r = link.getBoundingClientRect();
+        const left = HUB_LABELS[i].side === 'left';
+        const y = r.bottom - s.top + 8;
+        const outer = (left ? r.left : r.right) - s.left;
+        const inner = (left ? r.right : r.left) - s.left;
+        const dir = left ? -1 : 1;
+        const elbow = left ? Math.max(to.x - Math.abs(to.y - y), inner) : Math.min(to.x + Math.abs(to.y - y), inner);
+        const x = dir * (inner - to.x) > 0 ? elbow : inner;
+        const f = (n: number) => n.toFixed(1);
+        path.setAttribute('d', `M${f(to.x)} ${f(to.y)}L${f(x)} ${f(y)}L${f(outer)} ${f(y)}`);
+        dot.setAttribute('cx', f(to.x));
+        dot.setAttribute('cy', f(to.y));
+        dot.setAttribute('r', '3.5');
       });
     };
 
-    const teardown = () => {
-      engine?.dispose();
-      engine = null;
-      engineRef.current = null;
-      canvas?.remove();
-      canvas = null;
-      clearLayout();
-      delete hub.dataset.renderer;
-      delete hub.dataset.assembled;
-      setHot(-1);
+    const start = () => {
+      loop.current = runStage(holder, (engine, now, width, height) => {
+        const base = sceneFrame(0);
+        cx = mix(cx, px, 0.06);
+        cy = mix(cy, py, 0.06);
+        const bob = 0.07 * Math.sin(now / 1300);
+        ANCHOR_BLOCKS.forEach((_, i) => { lift[i] = mix(lift[i], hot.current === i ? 0.55 : 0, 0.15); });
+        const frame: Frame = {
+          view: { yaw: base.view.yaw + cx * 4 * FRAME_DEG, pitch: base.view.pitch + cy * 2.5 * FRAME_DEG },
+          blocks: base.blocks.map((b, i) => {
+            const a = ANCHOR_BLOCKS.indexOf(i);
+            if (a < 0) return { ...b, y: bob, edge: hot.current < 0 ? b.edge : 0.3 };
+            return { ...b, y: bob + lift[a], color: hot.current === a ? 0x6f88ee : 0x3654cf, fill: 1, edge: 1 };
+          }),
+        };
+        const pad = narrow.matches ? { x: 12, y: 8 } : { x: Math.min(340, width * 0.29), y: 16 };
+        const tr = fit(base, { left: pad.x, top: pad.y, right: width - pad.x, bottom: height - pad.y });
+        const fly = flying.current;
+        if (fly) {
+          const u = clamp01((now - fly.start) / FLY_MS);
+          const shot = flight(frame, tr, ANCHOR_BLOCKS[fly.index], u, width, height);
+          engine.draw(shot.frame, shot.transform, width, height);
+          if (u >= 1) fly.done();
+        } else {
+          engine.draw(frame, tr, width, height);
+          lines(frame, tr);
+        }
+        section.dataset.renderer = 'webgl';
+        section.dataset.frames = String(++frames);
+        return true;
+      }, still);
     };
+    // the second canvas is made only when the visitor comes near it
+    const near = new IntersectionObserver((e) => {
+      if (!e.some((x) => x.isIntersecting)) return;
+      near.disconnect();
+      start();
+    }, { rootMargin: '400px' });
+    near.observe(section);
 
-    const boot = () => {
-      import('./logo-hub/engine')
-        .then(({ createEngine }) => {
-          if (cancelled) return;
-          // a fresh canvas each time: a context-lost canvas can never get a new context
-          canvas = document.createElement('canvas');
-          canvas.className = 'hub-canvas';
-          canvas.setAttribute('aria-hidden', 'true');
-          stage.insertBefore(canvas, stage.firstChild);
-          // CSS positions the links absolutely from here on, so measure after this is set
-          hub.dataset.renderer = 'webgl';
-          try {
-            engine = createEngine(canvas, {
-              reducedMotion: reduced,
-              parallax: !reduced && !window.matchMedia('(pointer: coarse), (hover: none)').matches,
-              onFrame: layout,
-              onLost: teardown,
-            });
-          } catch {
-            teardown();
-            return;
-          }
-          engineRef.current = engine;
-        })
-        .catch(() => {
-          /* keep the plain links */
-        });
+    const onPointer = (e: PointerEvent) => {
+      if (!fine) return;
+      px = (e.clientX / window.innerWidth) * 2 - 1;
+      py = (e.clientY / window.innerHeight) * 2 - 1;
     };
-
-    let idleId = 0;
-    let timeoutId = 0;
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    if (ric) idleId = ric(boot, { timeout: 1500 });
-    else timeoutId = window.setTimeout(boot, 200);
-
-    const onMq = () => { clearLayout(); engine?.resize(); };
-    mobileMq.addEventListener?.('change', onMq);
+    window.addEventListener('pointermove', onPointer, { passive: true });
 
     return () => {
-      cancelled = true;
-      const cic = (window as unknown as { cancelIdleCallback?: (n: number) => void }).cancelIdleCallback;
-      if (idleId && cic) cic(idleId);
-      clearTimeout(timeoutId);
-      mobileMq.removeEventListener?.('change', onMq);
-      teardown();
+      near.disconnect();
+      window.removeEventListener('pointermove', onPointer);
+      loop.current?.stop();
+      loop.current = null;
+      still();
+    };
+    };
+    let stop = run();
+    // switched on or off while the page is open
+    const again = () => { stop(); stop = run(); };
+    reduce.addEventListener('change', again);
+    return () => {
+      reduce.removeEventListener('change', again);
+      stop();
+    };
+  }, [lang]);
+
+  // Back during the flight, or the hub going away: the click is taken back, no veil stays behind
+  useEffect(() => {
+    const drop = () => {
+      cancel.current?.();
+      cancel.current = null;
+      flying.current = null;
+      delete sectionRef.current?.dataset.flying;
+      if (veil.current) { releaseVeil(veil.current); veil.current = null; }
+    };
+    window.addEventListener('popstate', drop);
+    return () => {
+      window.removeEventListener('popstate', drop);
+      drop();
     };
   }, []);
 
-  // a hub that unmounts mid-flight (Back, or the route changing) must not leave the veil behind
-  useEffect(() => () => {
-    flyingRef.current = false;
-    const v = veilRef.current;
-    if (v) { veilRef.current = null; releaseVeil(v); }
-  }, []);
-
-  /* pointer: parallax, raycast hover (mouse and pen only), click on a cube */
-  const onPointerMove = (e: React.PointerEvent) => {
-    const eng = engineRef.current;
-    const hub = hubRef.current;
-    if (!eng || !hub || e.pointerType === 'touch') return;
-    const r = hub.getBoundingClientRect();
-    eng.setPointer(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
-    if ((e.target as Element).closest('a, button')) return; // links drive their own hover
-    const i = eng.pick(e.clientX, e.clientY);
-    hub.style.cursor = i >= 0 ? 'pointer' : '';
-    if (i >= 0) {
-      hotFromCube.current = true;
-      setHot(i);
-    } else if (hotFromCube.current) {
-      hotFromCube.current = false;
-      setHot(-1);
-    }
-  };
-  const onPointerLeave = () => {
-    engineRef.current?.setPointer(0, 0);
-    if (hotFromCube.current) {
-      hotFromCube.current = false;
-      setHot(-1);
-    }
-    if (hubRef.current) hubRef.current.style.cursor = '';
-  };
-  const onHubClick = (e: ReactMouseEvent) => {
-    const eng = engineRef.current;
-    if (!eng || flyingRef.current || (e.target as Element).closest('a, button')) return;
-    const i = eng.pick(e.clientX, e.clientY);
-    if (i >= 0) linkRefs.current[i]?.click(); // one navigation path: the link's own handler
+  const blockAt = (e: ReactMouseEvent) => {
+    const r = stageRef.current!.getBoundingClientRect();
+    return tops.current.findIndex((p) => Math.hypot(e.clientX - r.left - p.x, e.clientY - r.top - p.y) <= p.r);
   };
 
-  /** sub-page links fly the camera into their cube (or, without the engine / with reduced motion, fade to blue), then navigate */
+  /** a plain click flies the camera into the block (or fades to blue without the 3D scene), then navigates */
   const onLink = (e: ReactMouseEvent<HTMLAnchorElement>, to: string, index: number) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (flyingRef.current) return;
-    const hub = hubRef.current;
-    if (!hub) return;
-    flyingRef.current = true;
-    hub.dataset.flying = 'true';
-    const veil = makeVeil();
-    veilRef.current = veil;
-    const eng = engineRef.current;
+    if (veil.current) return;
+    const section = sectionRef.current!;
+    section.dataset.flying = 'true';
+    const v = makeVeil();
+    veil.current = v;
     let done: Promise<unknown>;
-    if (eng && !prefersReducedMotion()) {
-      window.setTimeout(() => {
-        veil.style.transition = `opacity ${FLY_MS - VEIL_AT_MS}ms linear`;
-        veil.style.opacity = '1';
-      }, VEIL_AT_MS);
-      done = eng.flyTo(index);
-    } else {
-      requestAnimationFrame(() => {
-        veil.style.transition = `opacity ${VEIL_REDUCED_MS}ms linear`;
-        veil.style.opacity = '1';
+    const fade = (ms: number) => { v.style.transition = `opacity ${ms}ms linear`; v.style.opacity = '1'; };
+    if (section.dataset.renderer === 'webgl') {
+      done = new Promise<void>((resolve) => {
+        // a hidden tab never runs frames: do not hang the navigation
+        const timer = window.setTimeout(resolve, FLY_MS + 120);
+        flying.current = { index, start: performance.now(), done: () => { clearTimeout(timer); resolve(); } };
+        loop.current?.wake();
       });
+      window.setTimeout(() => fade(FLY_MS - VEIL_AT_MS), VEIL_AT_MS);
+    } else {
+      requestAnimationFrame(() => fade(VEIL_REDUCED_MS));
       done = new Promise((r) => window.setTimeout(r, VEIL_REDUCED_MS));
     }
-    void navigateAfter(done, to);
+    let taken = false;
+    cancel.current = () => { taken = true; };
+    const go = () => { if (!taken) navigate(to); };
+    void done.then(go, go);
   };
 
   return (
-    <section
-      id="hub"
-      ref={hubRef}
-      className="hub"
-      aria-labelledby="hub-h"
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      onClick={onHubClick}
-    >
-      <div className="hub-stage" ref={stageRef} aria-hidden="true">
-        <svg className="hub-leaders" focusable="false">
+    <section className="hub" id="sprints" ref={sectionRef} data-tone="black" aria-labelledby="sprints-h">
+      <div className="hub-head">
+        <h2 id="sprints-h">{t.heading}</h2>
+        <p>{t.text}</p>
+      </div>
+      <div
+        className="hub-stage"
+        ref={stageRef}
+        onClick={(e) => { if (!(e.target as Element).closest('a')) linkRefs.current[blockAt(e)]?.click(); }}
+        onPointerMove={(e) => {
+          if (e.pointerType === 'touch' || (e.target as Element).closest('a')) return;
+          const i = blockAt(e);
+          e.currentTarget.style.cursor = i >= 0 ? 'pointer' : '';
+          if (i !== hot.current) setHot(i);
+        }}
+        onPointerLeave={() => setHot(-1)}
+      >
+        <div className="hub-canvas" ref={holderRef}>
+          <Still state={0} className="hub-still" />
+        </div>
+        <svg className="hub-leaders" aria-hidden="true" focusable="false">
           {HUB_LABELS.map((l, i) => (
-            <path key={l.id} ref={(el) => { pathRefs.current[i] = el; }} className="hub-leader" data-hot="false" fill="none" />
+            <g key={l.page}>
+              <path ref={(el) => { pathRefs.current[i] = el; }} />
+              <circle ref={(el) => { dotRefs.current[i] = el; }} r="0" />
+            </g>
           ))}
         </svg>
-      </div>
-
-      <h1 id="hub-h" className="hub-h1">
-        {HUB.h1} <span className="hub-muted">{HUB.h1Muted}</span>
-      </h1>
-      <p className="hub-tr">
-        <span>{HUB.topRight[0]}</span>
-        <span className="hub-muted">{HUB.topRight[1]}</span>
-      </p>
-
-      <nav className="hub-nav" aria-label={HUB.navLabel}>
-        <ul>
-          {HUB_LABELS.map((l, i) => (
-            <li
-              key={l.id}
-              ref={(el) => { liRefs.current[i] = el; }}
-              className="hub-label"
-              data-side={l.side}
-              data-hot="false"
-            >
-              <a
-                ref={(el) => { linkRefs.current[i] = el; }}
-                href={url(l.href)}
-                onClick={(e) => onLink(e, l.href, i)}
-                onMouseEnter={() => { hotFromCube.current = false; setHot(i); }}
-                onMouseLeave={() => setHot(-1)}
-                onFocus={() => { hotFromCube.current = false; setHot(i); }}
-                onBlur={() => setHot(-1)}
-              >
-                <span className="hub-label-t">{l.title}</span>
-                <span className="hub-label-l">{l.lines[0]}</span>
-                <span className="hub-label-l">{l.lines[1]}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <Ticker />
-      <div className="hub-actions">
-        <a
-          className="hub-cta"
-          href={href}
-          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          {HUB.cta}
-          {external && <span className="sr-only"> (opens in a new tab)</span>}
-        </a>
-        <a className="hub-demo" href={`${BASE}workbench/`} data-full-page>
-          <span className="hub-demo-t">Try the workbench<span aria-hidden="true"> →</span></span>
-          <span className="hub-demo-s">Live demo in your browser · invented example companies</span>
-        </a>
+        <nav className="hub-nav" aria-label={UI[lang].services}>
+          <ul>
+            {HUB_LABELS.map((l, i) => {
+              const href = pageHref(l.page, lang, items[i].hash);
+              const go = (e: ReactMouseEvent<HTMLAnchorElement>) => onLink(e, langPath(l.page, lang) + items[i].hash, i);
+              const hover = { onMouseEnter: () => setHot(i), onMouseLeave: () => setHot(-1), onFocus: () => setHot(i), onBlur: () => setHot(-1) };
+              return (
+                <li key={l.page} data-side={l.side} data-slot={l.slot}>
+                  <a className="hub-go" ref={(el) => { linkRefs.current[i] = el; }} href={href} onClick={go} {...hover}>
+                    <span className="hub-finding">{items[i].finding}</span>
+                    <span className="sr-only"> </span>
+                    <span className="hub-title">{items[i].title}<span aria-hidden="true"> →</span></span>
+                  </a>
+                  <p className="hub-text">{items[i].text}</p>
+                  <a className="hub-more" href={href} onClick={go} {...hover}>{items[i].link}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </div>
     </section>
   );

@@ -1,30 +1,10 @@
-/** Copy for the home 3D hub (docs/blueprint-spec.md section 4). Pure data: safe for the server render. */
-import { PRICES, fmtEur } from './site';
-
-export const HUB = {
-  h1: 'Consultants get paid to add AI compliance.',
-  h1Muted: 'We get paid to delete it.',
-  topRight: ['EU AI Act engineering @ Taarpud', 'Fixed-price sprints, EU-wide'] as const,
-  cta: 'Free scope check',
-  scroll: 'Scroll',
-  navLabel: 'Services',
-};
-
-/** The status ticker phrases, cycled every 3.2 s. */
-export const HUB_STATUS: readonly string[] = [
-  `currently: booking founding sprints at ${fmtEur(PRICES.descopeFounding)}`,
-  'currently: deleting obligations, not adding them',
-  'currently: shrinking the high-risk part of one system, subject to counsel',
-  'currently: answering buyer questionnaires in five days',
-];
+/** Where the hub's four labels sit (pure data; their words come from the copy files, see content/pages hub()). */
+import type { FlowEntry } from './flow';
+import { FLOW } from './flow';
 
 export interface HubLabel {
-  id: 'sprint' | 'deal' | 'crash' | 'shadow';
-  title: string;
-  lines: readonly [string, string];
-  /** site path, passed through url() by the component */
-  href: string;
-  /** cell of the voxel map the label anchors to */
+  page: FlowEntry['page'];
+  /** cell of the voxel map the label anchors to; the order here is the order of ANCHOR_CELLS in logo-hub/layout */
   anchor: { row: number; col: number };
   /** which side of the cluster the label sits on */
   side: 'left' | 'right';
@@ -32,25 +12,12 @@ export interface HubLabel {
   slot: 'upper' | 'lower';
 }
 
+const at = (page: FlowEntry['page']) => ({ page, anchor: FLOW.find((e) => e.page === page)!.anchor });
+
+/** The scan takes the block at the core of the T, the main place; de-scoping takes the block at the open corner. */
 export const HUB_LABELS: readonly HubLabel[] = [
-  {
-    id: 'sprint', title: 'DE-SCOPING SPRINT',
-    lines: ['Fewer high-risk obligations.', 'Five days, fixed price.'],
-    href: '/de-scoping-sprint/', anchor: { row: 3, col: 3 }, side: 'left', slot: 'upper',
-  },
-  {
-    id: 'deal', title: 'DEAL UNBLOCKER',
-    lines: ['Stuck in a buyer questionnaire?', 'Evidence-backed answers in five days.'],
-    href: '/deal-unblocker/', anchor: { row: 0, col: 10 }, side: 'right', slot: 'upper',
-  },
-  {
-    id: 'crash', title: 'CRASH TEST',
-    lines: ['Break your AI agent before others do.', 'Exploit traces, fixes as diffs.'],
-    href: '/crash-test/', anchor: { row: 10, col: 0 }, side: 'left', slot: 'lower',
-  },
-  {
-    id: 'shadow', title: 'SHADOW AI',
-    lines: ['Find the AI in tools you already license.', 'A register-ready file in one week.'],
-    href: '/shadow-ai/', anchor: { row: 6, col: 10 }, side: 'right', slot: 'lower',
-  },
+  { ...at('/shadow-ai'), side: 'left', slot: 'upper' },
+  { ...at('/deal-unblocker'), side: 'right', slot: 'upper' },
+  { ...at('/crash-test'), side: 'left', slot: 'lower' },
+  { ...at('/de-scoping-sprint'), side: 'right', slot: 'lower' },
 ];

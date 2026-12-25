@@ -1,24 +1,10 @@
-import { Suspense, lazy, useEffect, type ComponentType, type ReactNode } from 'react';
-import { ROUTES } from './data/routes';
-import { setDocumentMeta } from './lib/meta';
-import { loadPage, loaded, pageKey } from './pages/registry';
+import { useEffect, useRef } from 'react';
+import { ROUTES, notFoundRoute } from './data/routes';
+import { splitLang } from './i18n';
 import { navigateWithTransition } from './lib/pageTransition';
-import { scrollToId, startSmoothScroll } from './lib/scroll';
+import { setDocumentMeta } from './lib/meta';
 import { BASE, routeParts, useRoute } from './lib/util';
-
-const lazies = new Map<string, ComponentType>();
-/** A page chunk that is loaded already renders directly; otherwise it is loaded behind Suspense. */
-function pageFor(path: string): ComponentType {
-  const key = pageKey(path);
-  // once a lazy wrapper exists it stays in use, so the page is not remounted when its chunk arrives
-  let c = lazies.get(key);
-  if (c) return c;
-  const hit = loaded.get(key);
-  if (hit) return hit;
-  c = lazy(() => loadPage(key).then((component) => ({ default: component })));
-  lazies.set(key, c);
-  return c;
-}
+import { PAGES } from './pages/registry';
 
 /** Turn clicks on internal links into client-side navigation. */
 function useLinkInterception() {
@@ -32,6 +18,7 @@ function useLinkInterception() {
       const u = new URL(a.href, location.href);
       if (u.origin !== location.origin || !u.pathname.startsWith(BASE)) return;
       if (/\.[a-z0-9]{2,5}$/i.test(u.pathname)) return; // files such as images or PDFs
+      if (routeParts(u.pathname)[0] === 'scan') return; // the scan is its own app under BASE/scan/
       e.preventDefault();
       navigateWithTransition('/' + routeParts(u.pathname).join('/') + u.search + u.hash);
     };
@@ -40,42 +27,26 @@ function useLinkInterception() {
   }, []);
 }
 
-/** Page frame. The prerender (src/entry-server.tsx) and the browser render the same tree, so hydration matches. */
-export function Layout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <a className="skip" href="#main">Skip to content</a>
-      {/* no global header or footer: the hub has its own corners; sales pages and SimplePage bring PageNav + ContactFooter */}
-      <Suspense fallback={null}>{children}</Suspense>
-    </>
-  );
-}
-
+/** The prerender (src/entry-server.tsx) and the browser render the same tree, so hydration matches. */
 export default function App() {
-  const { path, hash } = useRoute();
-  const meta = ROUTES.find((r) => r.path === path);
-  const Page = pageFor(path);
+  const { path } = useRoute();
+  const { lang, page } = splitLang(path);
+  const View = PAGES[page] ?? PAGES['/404'];
+  const meta = ROUTES.find((r) => r.path === path) ?? notFoundRoute(lang);
+  const shown = useRef(path);
 
   useEffect(() => {
-    if (meta) setDocumentMeta(meta);
-    else document.title = 'Page not found · Taarpud';
-  }, [meta]);
+    setDocumentMeta(meta);
+  }, [meta.path]);
 
-  // a hash link to an element on the same page (e.g. after a back/forward step)
+  // after a navigation inside the site, a keyboard or screen reader user starts at the new content
   useEffect(() => {
-    if (!hash) return;
-    scrollToId(hash.slice(1));
-  }, [path, hash]);
-
-  // Lenis smooth scrolling on sub-pages only (never the hub); a no-op under reduced motion and on touch devices
-  const hub = path === '/';
-  useEffect(() => (hub ? undefined : startSmoothScroll()), [hub]);
+    if (shown.current === path) return;
+    shown.current = path;
+    if (!location.hash) document.getElementById('main')?.focus({ preventScroll: true });
+  }, [path]);
 
   useLinkInterception();
 
-  return (
-    <Layout>
-      <Page />
-    </Layout>
-  );
+  return <View key={path} lang={lang} />;
 }

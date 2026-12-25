@@ -1,15 +1,12 @@
-import type { SprintPage } from '../../data/sprintTypes';
 import { Accordion } from './Accordion';
 
-/** White FAQ, the same accordion rows as Cards with ink-on-white hairlines. */
-export function Faq({ page }: { page: SprintPage }) {
-  const { faq } = page;
+/** White questions beside their heading, as hairline rows that open. */
+export function Faq({ heading, items }: { heading: string; items: { q: string; a: string }[] }) {
   return (
     <section className="bp-faq" data-tone="white" aria-labelledby="bp-faq">
-      <div className="bp-wrap bp-narrow">
-        <p className="bp-kicker bp-center">{faq.kicker}</p>
-        <h2 id="bp-faq" className="bp-statement bp-center"><span className="bp-ink">{faq.heading}</span></h2>
-        <Accordion rows={faq.items.map((f) => ({ title: f.q, body: f.a }))} />
+      <div className="bp-wrap bp-aside">
+        <h2 id="bp-faq" className="bp-h2">{heading}</h2>
+        <Accordion rows={items.map((f) => ({ title: f.q, body: <p>{f.a}</p> }))} />
       </div>
     </section>
   );

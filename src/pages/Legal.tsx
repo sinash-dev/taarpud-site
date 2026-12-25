@@ -1,18 +1,23 @@
 import type { ReactNode } from 'react';
-import { SimplePage } from '../components/page/SimplePage';
+import { fill } from '../content/copy';
+import { legal } from '../content/pages';
 import { BOOKING_URL, COMPANY_NAME, CONTACT_EMAIL, IMPRESSUM, LINKEDIN_URL, OBSERVATORY_URL, PRIVACY, isPlaceholderEmail } from '../data/site';
+import type { Lang } from '../i18n';
+import { SimplePage } from '../components/page/SimplePage';
 import './legal.css';
+
+const PLACEHOLDER = () => legal('en').placeholder;
 
 /** A value from site.ts; empty or still-bracketed values show as a visible placeholder. */
 function V({ v, label }: { v: string; label: string }) {
   const t = v.trim();
-  if (!t) return <span className="ph">[{label} — to be added]</span>;
-  if (t.includes('[')) return <span className="ph">{t}</span>;
+  if (!t) return <span className="ph" lang="en">{fill(PLACEHOLDER(), 'en', { label })}</span>;
+  if (t.includes('[')) return <span className="ph" lang="en">{t}</span>;
   return <>{t}</>;
 }
 
 function Mail({ email }: { email: string }) {
-  if (!email.trim()) return <span className="ph">[E-mail — to be added]</span>;
+  if (!email.trim()) return <span className="ph">{fill(PLACEHOLDER(), 'en', { label: 'E-mail' })}</span>;
   if (isPlaceholderEmail(email)) return <span className="ph">{email}</span>;
   return <a href={`mailto:${email}`}>{email}</a>;
 }
@@ -26,27 +31,29 @@ function Row({ k, children }: { k: string; children: ReactNode }) {
   );
 }
 
-export function Legal() {
+/** Frame in the page's language. The legal texts exist in English only (approved copy), so they are marked as English. */
+export function Legal({ lang }: { lang: Lang }) {
+  const t = legal(lang);
   const I = IMPRESSUM;
   return (
-    <SimplePage>
-      <div className="legal">
-      <div className="wrap">
-        <header className="legal-head">
-          <p className="kicker"><span className="kicker-n">§</span> / Legal</p>
-          <h1>Impressum &amp; Privacy</h1>
-          <nav aria-label="On this page">
+    <SimplePage lang={lang} page="/legal" title={t.h1} kind={t.label}>
+      <div className="bp-wrap legal">
+        <div className="legal-head">
+          <p className="prose">{t.intro}</p>
+          <nav aria-label={t.onThisPage}>
             <ul className="legal-toc">
-              <li><a href="#impressum"><span className="kicker-n">01</span>Impressum</a></li>
-              <li><a href="#privacy"><span className="kicker-n">02</span>Privacy policy</a></li>
-              <li><a href="#not-legal-advice"><span className="kicker-n">03</span>Not legal advice</a></li>
+              <li><a href="#impressum">{t.contents.impressum}</a></li>
+              <li><a href="#privacy">{t.contents.privacy}</a></li>
+              <li><a href="#not-legal-advice">{t.contents.notAdvice}</a></li>
             </ul>
           </nav>
-        </header>
+          {t.notice && <p className="legal-notice">{t.notice}</p>}
+        </div>
 
         <div className="measure">
           <section className="legal-section" id="impressum" aria-labelledby="h-impressum">
-            <h2 id="h-impressum">Impressum</h2>
+            <h2 id="h-impressum">{t.headings[0]}</h2>
+            <div lang="de">
             <p className="legal-sub">Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p>
             <dl className="legal-dl">
               <Row k="Anbieter">
@@ -57,15 +64,15 @@ export function Legal() {
                 <br />
                 <V v={I.postalCode} label="Postal code" /> <V v={I.city} label="City" />
                 <br />
-                {I.country}
+                <span lang="en">{I.country}</span>
               </Row>
               <Row k="Vertreten durch">
                 <V v={I.representative} label="Managing director" />
               </Row>
               <Row k="Kontakt">
-                E-mail: <Mail email={I.email} />
+                <span lang="en">E-mail:</span> <Mail email={I.email} />
                 <br />
-                Phone: <V v={I.phone} label="Phone" />
+                <span lang="en">Phone:</span> <V v={I.phone} label="Phone" />
               </Row>
               <Row k="Handelsregister">
                 <V v={I.registerCourt} label="Register court" />, <V v={I.registerNumber} label="Register number" />
@@ -81,11 +88,13 @@ export function Legal() {
                 <span className="legal-sub">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</span>
               </Row>
             </dl>
+            </div>
           </section>
 
           <section className="legal-section" id="privacy" aria-labelledby="h-privacy">
-            <h2 id="h-privacy">Privacy policy</h2>
-            <p className="legal-sub">Datenschutzerklärung · GDPR / DSGVO</p>
+            <h2 id="h-privacy">{t.headings[1]}</h2>
+            <div lang="en">
+            <p className="legal-sub" lang="de">Datenschutzerklärung · GDPR / DSGVO</p>
             <p>
               This site is built to need as little personal data as possible. It sets no cookies, runs no analytics, does no
               tracking and embeds nothing from third parties.
@@ -112,8 +121,13 @@ export function Legal() {
             <ul className="legal-list">
               <li>No cookies and no analytics or tracking tools.</li>
               <li>No third-party embeds. Fonts are self-hosted; your browser makes no request to Google Fonts or any font service.</li>
-              <li>Nothing is stored in your browser: no cookies and no localStorage.</li>
+              <li>{t.storage}</li>
             </ul>
+
+            <div lang={lang}>
+              <h3>{t.scanPages.heading}</h3>
+              <p>{t.scanPages.text}</p>
+            </div>
 
             <h3>Contacting us by e-mail</h3>
             <p>
@@ -155,10 +169,12 @@ export function Legal() {
             </p>
 
             <p className="legal-updated">Last updated: {PRIVACY.lastUpdated}</p>
+            </div>
           </section>
 
           <section className="legal-section" id="not-legal-advice" aria-labelledby="h-nla">
-            <h2 id="h-nla">Not legal advice</h2>
+            <h2 id="h-nla">{t.headings[2]}</h2>
+            <div lang="en">
             <p>
               {COMPANY_NAME} provides engineering governance analysis of AI systems. We are not a law firm and do not provide
               legal advice or legal opinions.
@@ -167,10 +183,10 @@ export function Legal() {
               Where a question needs legal judgement, we say so and work with your counsel. Nothing on this site creates a
               client relationship.
             </p>
+            </div>
           </section>
         </div>
       </div>
-    </div>
     </SimplePage>
   );
 }

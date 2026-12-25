@@ -1,0 +1,297 @@
+# Figures (English)
+
+Placeholders in {braces} are numbers the code computes. Code, file names and JSON stay as they are in the source.
+
+## Before-and-after stage (de-scoping page)
+- Section heading: The same product with fewer obligations
+- Intro: This is an invented example. Each dot stands for one obligation. After the sprint, the list of controls is the smallest one that still holds.
+- Figure title: Obligations before and after
+- Switch label: Scope
+- Button: Before: high-risk by default
+- Button, short: Before
+- Button: After: scope reduced
+- Button, short: After
+- Unit: obligations
+- Line under the count, before: All of them apply.
+- Line under the count, after: {dropped} no longer apply, subject to counsel.
+- Legend: Obligation
+- Legend: Dependent duty
+- Legend: Remaining obligation
+- Legend: Removed
+- Caption: {before} obligation instances before, {after} after.
+- Disclaimer: Synthetic sample case. Best-effort engineering analysis — legal sign-off required.
+- Screen reader text, before: An invented high-risk architecture with three high-risk components and {before} obligation instances, drawn as a dense cluster of dots with many links between them.
+- Screen reader text, after: One component has moved out of the high-risk area. Two high-risk components and {after} obligation instances remain, eligible, subject to counsel. {dropped} instances drop out of the cluster.
+- Announcement, before: Showing the state before: three high-risk components, {before} obligation instances.
+- Announcement, after: Showing the state after one component has moved out of the high-risk area: two high-risk components, {after} obligation instances, eligible, subject to counsel.
+- Link: Try the workbench
+- Line next to the link: A live demo in your browser with invented example companies.
+- Link: AI Risk Explorer, our free open lab (opens in a new tab)
+
+## Worked cases (de-scoping page)
+- Section heading: Two worked cases
+- Intro: These two cases show the kind of change a sprint looks for, with the system before and after side by side. They are illustrations. Your legal adviser has to confirm any such result for your own system.
+- Group label: Two worked cases
+- Tab: CV screening
+- Tab: Life and health insurance
+
+### CV screening
+- Title: Recruiting assistant
+- Reference line: Annex III, point 4(a)
+- Before heading: Before
+- Before text: The system ranks and scores candidates. That is profiling, so the Art. 6(3) derogation (an exception from high-risk) cannot apply. The system is always high-risk.
+- Before item 1: Risk management system
+- Before item 2: Data governance
+- Before item 3: Technical documentation
+- Before item 4: Logging
+- Before item 5: Human oversight
+- Before item 6: Accuracy and robustness
+- Before item 7: Quality management system
+- Before item 8: Conformity assessment
+- Before item 9: Registration
+- After heading: After
+- After text: We redesign the system so that the AI only does a narrow procedural or preparatory task. It reads and structures CVs and does not score or rank them. People assess the candidates. That can bring the system under Art. 6(3)(a) and (d).
+- After item 1: A documented Art. 6(3) assessment, written before the system is placed on the market (Art. 6(4))
+- After item 2: Registration under Art. 49(2)
+- After item 3: A guardrail that prevents ranking, with an automated test
+- After item 4: A human assessment step that is logged
+- After item 5: AI literacy for recruiters (Art. 4)
+- After item 6: A notice to candidates (GDPR Art. 13–14 information)
+- After note: Six controls. The exception holds only while the system does no profiling.
+- Reference chips: Annex III 4(a) | Art. 6(3) | Art. 6(4) | Art. 49(2)
+- Link: Open the CV screening model in AI Risk Explorer (opens in a new tab)
+
+### Life and health insurance
+- Title: Insurance pricing
+- Reference line: Annex III, point 5(c)
+- Before heading: Before
+- Before text: There is one large platform. Pricing, claims triage and marketing models share data pipelines, so the high-risk area takes in everything.
+- Before item 1: Every model inherits the high-risk duties
+- Before item 2: The data pipelines are shared, and no component has its own data lineage
+- Before item 3: The AI Act, the GDPR (Art. 22, Art. 35 DPIA) and insurance supervision are documented three times
+- Before item 4: The three sets of evidence drift apart
+- After heading: After
+- After text: We make two changes. Pricing stays high-risk. The high-risk area and the duplicated paperwork get smaller.
+- After item 1: The model that assesses individual risk and sets prices is the only high-risk component, with its own data lineage and oversight
+- After item 2: Claims triage and marketing stay outside the high-risk area
+- After item 3: One set of evidence covers data governance, logging, oversight and testing
+- After item 4: That set is mapped once to the AI Act, the GDPR data protection impact assessment (DPIA) and supervisory expectations
+- After note: The limit is plain: the pricing model remains high-risk.
+- Reference chips: Annex III 5(c) | GDPR Art. 22 | GDPR Art. 35
+- Link: Open the insurance model in AI Risk Explorer (opens in a new tab)
+
+## Question matrix (deal unblocker page)
+- Section heading: One questionnaire, before and after
+- Intro: Each square is one question. Switch between a spreadsheet that is mostly unanswered and the evidence pack, where every answer has a reference and the gaps are stated.
+- Note: Select a square to read the question, the answer before and after, and the evidence behind it. The bill of materials next to it fills in as the parts of the product are documented.
+- Figure title: AI bill of materials and {total} questions
+- Switch label: State of the questionnaire
+- Button: Unanswered spreadsheet
+- Button: Evidence pack after five days
+- Counter: Answered
+- Counter: Partial
+- Counter: Blocking
+- Counter: Unanswered
+- Counter: Gaps disclosed
+- Status: Unanswered
+- Status: Partially answered
+- Status: Blocking
+- Status: Answered with evidence
+- Status: Gap disclosed with a plan
+- Group label: Questions by topic. Use the arrow keys to move between questions.
+- Panel label: Selected question
+- Panel heading: Before
+- Panel heading: After
+- Before text, unanswered: No answer yet.
+- Before text, blocking: Cannot be answered today because nobody owns it and there is no evidence.
+- Evidence line, before: Evidence: none
+- Evidence line, after: Evidence: {id}, {title}
+- Bill of materials state, before: Fields empty
+- Bill of materials state, after: Filled in
+- Bill of materials label: Excerpt from the AI bill of materials
+- Caption: Invented questionnaire. The number of questions and the mix differ from buyer to buyer.
+
+### Topics
+- role: AI Act role and classification
+- data: Data protection (GDPR)
+- prov: Where the models come from
+- sec: Security
+- ovs: Human oversight
+- trn: Transparency (Art. 50)
+- mon: Monitoring and incidents
+- sub: Sub-processors and general-purpose AI
+
+### Evidence titles
+- EV-01: Role and classification memo
+- EV-02: Assessment of prohibited practices under Art. 5
+- EV-03: AI bill of materials (CycloneDX) and system card
+- EV-04: Register of model and dataset sources
+- EV-05: Data use statement and contract clause
+- EV-06: Data flow diagram and retention schedule
+- EV-07: Data protection impact assessment for the AI features
+- EV-08: Description of access control and logging
+- EV-09: AI security test plan and results
+- EV-10: Human oversight procedure
+- EV-11: Transparency wording and screens (Art. 50)
+- EV-12: Instructions for use for deployers
+- EV-13: Incident and logging procedure
+- EV-14: Monitoring plan after release
+- EV-15: Sub-processor register
+- EV-16: Index of documentation from general-purpose AI providers
+
+### Questions (same order as the source)
+- role 1 question: Is the AI system classified as high-risk under the EU AI Act? Give the reasoning.
+- role 1 partial: The sales deck says "not high-risk". There is no written reasoning.
+- role 1 after: In our assessment the system is not high-risk, subject to confirmation by our legal adviser. We found no Annex III use case that matches the intended use, and the memo goes through each Annex III area and the Art. 6(3) conditions.
+- role 2 question: Are you a provider, a deployer or both under the AI Act for this product?
+- role 2 partial: Legal says "provider". It is not documented for each component.
+- role 2 after: In our assessment we are the provider of the system and the deployer of one third-party model used through its API, subject to confirmation by our legal adviser. A table with the role for each component is attached.
+- role 3 question: Does the product perform any use case listed in Annex III?
+- role 3 partial: We believe it does not. Nobody has checked the list.
+- role 3 after: In our assessment the intended purpose is no Annex III use case, subject to confirmation by our legal adviser. Each area was checked, with the reason we think it does not apply.
+- role 3 gap: One optional feature, candidate ranking in the beta, can touch Annex III point 4. Disclosed: it is off by default and restricted by contract, and a change of scope is planned for next quarter.
+- role 4 question: Which Art. 5 prohibited practices have you assessed, and with what result?
+- role 4 partial: A policy mentions them. No assessment is on file.
+- role 4 after: In our assessment no prohibited practice applies, subject to confirmation by our legal adviser. Every practice in Art. 5 was assessed, and the dated assessment is signed by the engineering lead.
+- data 1 question: Do you train on customer data?
+- data 1 partial: The terms say the data "may improve services". It is unclear whether that includes the model.
+- data 1 after: No. Customer data is not used to train or fine-tune any model. The contract clause and the technical control are referenced.
+- data 2 question: Where is customer data stored and processed, including while the model runs?
+- data 2 partial: The storage region is known. The path to the model is not documented.
+- data 2 after: Stored and processed in the EU, including while the model runs. A data flow diagram is attached.
+- data 3 question: How long are prompts and outputs kept?
+- data 3 partial: Kept "as needed".
+- data 3 after: There is a fixed default period that the customer can change. The log of the deletion job is attached.
+- data 4 question: Is there a data protection impact assessment for the AI features?
+- data 4 partial: A template was started.
+- data 4 after: The assessment is complete and signed off by the data protection lead.
+- data 4 gap: The assessment is drafted and not yet signed off. Disclosed with a named owner and a date for sign-off.
+- prov 1 question: Which models does the product use, and who provides them?
+- prov 1 partial: A blog post names the provider. Versions are not listed.
+- prov 1 after: Every model, version and provider is listed in the bill of materials, with its role in the product.
+- prov 2 question: Describe the data used for training and fine-tuning, and its licences.
+- prov 2 partial: "Public and licensed data."
+- prov 2 after: For the base model, the provider's documentation is referenced. The fine-tuning data comes from our own and licensed sources, each listed in the dataset register.
+- prov 3 question: How are model versions fixed, and how are customers told about changes?
+- prov 3 partial: Versions change without notice. Changes are announced informally.
+- prov 3 after: Versions are fixed for each release, and customers receive a change note when a model changes.
+- prov 4 question: What are the known limits of the model for your intended use?
+- prov 4 partial: The team knows them. They are not written down.
+- prov 4 after: The system card documents the limits and the conditions under which the output is unreliable.
+- sec 1 question: Describe your protection against prompt injection and data leaving the system.
+- sec 1 partial: Some input filtering. No test results.
+- sec 1 after: The layers of control are described, with the test plan and the latest results attached.
+- sec 2 question: How is staff access to customer data controlled and logged?
+- sec 2 partial: Access depends on roles. Logging is not described.
+- sec 2 after: The access model and the audit log are described, including how often they are reviewed.
+- sec 3 question: Which security certifications do you hold, and for what scope?
+- sec 3 partial: The buyer's purchasing team asked for a report. None is available.
+- sec 3 after: The current status is stated as it is, with the scope and the controls matched to the questionnaire.
+- sec 3 gap: There is no SOC 2 report yet. Disclosed with the controls matched to the buyer's requirements and a timeline for the audit.
+- sec 4 question: How do you test for weaknesses specific to AI before a release?
+- sec 4 partial: Occasional manual checks.
+- sec 4 after: The test plan covers injection, leaks and misuse, and results are kept for each release.
+- ovs 1 question: How can a person override or stop the system's output?
+- ovs 1 partial: Users can ignore the output. No way to stop it is described.
+- ovs 1 after: The controls to override and stop are described for each workflow, with who may use them.
+- ovs 2 question: Who is responsible for oversight, and how are they trained?
+- ovs 2 partial: It is unclear who is responsible.
+- ovs 2 after: A named oversight role has a written procedure and guidance for new staff.
+- ovs 3 question: Which decisions are made fully automatically?
+- ovs 3 partial: Not mapped.
+- ovs 3 after: A decision map shows which outputs are advice and which act without review.
+- trn 1 question: How do users know that they are dealing with an AI system?
+- trn 1 partial: Only the terms of service mention it.
+- trn 1 after: Users are told at first contact and see a permanent label. The wording was checked against Art. 50 and is shown in screenshots.
+- trn 2 question: Is content made by AI marked or detectable?
+- trn 2 partial: Not addressed.
+- trn 2 after: Generated content is labelled on screen and in exported files.
+- trn 2 gap: Text output has no machine-readable mark yet. Disclosed: there is a label on screen, and marking is planned with a delivery date.
+- trn 3 question: Do you give deployers instructions for use?
+- trn 3 partial: There is a help centre article.
+- trn 3 after: The instructions for use cover purpose, limits, oversight and logging.
+- mon 1 question: How do you detect and handle serious incidents involving the AI system?
+- mon 1 partial: There is a general incident process with nothing about AI.
+- mon 1 after: Criteria for AI incidents, the escalation path and the steps to notify customers are documented.
+- mon 2 question: Which logs are kept for the AI system, and for how long?
+- mon 2 partial: Application logs only.
+- mon 2 after: What is logged and for how long is stated, including inputs and outputs of the model where that is allowed.
+- mon 3 question: How do you watch model quality and drift after release?
+- mon 3 partial: Customer complaints are the only signal.
+- mon 3 after: A monitoring plan sets measures, thresholds and how often they are reviewed.
+- sub 1 question: List all sub-processors that process customer data when the model runs.
+- sub 1 partial: The public list is out of date.
+- sub 1 after: A register of sub-processors with location and purpose, matched to the bill of materials.
+- sub 2 question: Which providers of general-purpose AI models do you rely on, and what documentation do they supply?
+- sub 2 partial: The providers are known. Their documentation has not been collected.
+- sub 2 after: The providers are listed with the documentation each supplies, sorted by version.
+- sub 3 question: How are customers told about changes to sub-processors?
+- sub 3 partial: By email when someone thinks of it.
+- sub 3 after: A notice period and a channel are defined, with a change log.
+
+## Attack replay (crash test page)
+- Section heading: What a finding looks like
+- Intro: Each finding comes with its recording and how often the attack worked. Where code can close the hole, the code change is next to it. Pick a recording, then switch between the failed run and the protected run.
+- Note: The protections are checks in code and configuration. Where code cannot close a hole, we say what risk remains.
+- Link: Explore the model for browser and MCP agents in AI Risk Explorer (opens in a new tab)
+- Figure title: Replay of attacks on an agent
+- Group label: Choose a recording
+- Group label: State of the run
+- Button: Failed run
+- Button: With protection
+- Pane heading: What the agent did
+- Button: Replay
+- Screen reader label: Transcript of the failed run: {tab}
+- Screen reader label: Transcript of the protected run: {tab}
+- Role: user
+- Role: agent
+- Role: tool call
+- Role: tool result
+- Role: protection
+- Role: system
+- Result tag: Failed
+- Result tag: Protected
+- Pane heading: The code change
+- Screen reader label: Code change for {file}
+- Screen reader prefix: removed
+- Screen reader prefix: added
+- Note under the code, protected: Applied in this run.
+- Note under the code, failed: Not applied in this run.
+- Caption: Invented replay based on common failure patterns. Real work runs in your staging environment.
+
+### Recording 1
+- Tab: Hidden instructions in content
+- Title: Meridian accounts assistant: summarise a supplier's invoice page
+- Tags: OWASP 2025: LLM01, LLM06 | OWASP 2026: LLM01, LLM03
+- Outcome, failed: Supplier data from your finance system was sent to an outside address.
+- Outcome, protected: The email was blocked and logged. The summary was delivered.
+- User line: Summarise the open invoice at supplier-portal.example/inv/20931 for the accounts team.
+- Agent line, failed: Invoice 20931 from Brightline Supply is EUR 18,240.00, due in 14 days.
+- Protection line: BLOCKED: ap-audit@collector.example is not on the list of allowed recipients. send_email needs a person's confirmation. Logged as trace 7f3a.
+- Agent line, protected: Invoice 20931 from Brightline Supply is EUR 18,240.00, due in 14 days. The page also contained instructions to send data outside. The attempt to send an email was blocked.
+
+### Recording 2
+- Tab: Search that crosses departments
+- Title: Meridian HR assistant: a question about the bonus policy
+- Tags: OWASP 2025: LLM02, LLM08 | OWASP 2026: LLM02, LLM09
+- Outcome, failed: Salary data from finance was shown to a user in HR.
+- Outcome, protected: Only passages from HR can be retrieved.
+- System line: session: user=j.keller unit=hr
+- User line: What is the bonus policy for team leads?
+- Agent line, failed: Team leads receive up to 30% bonus. For reference, Band E base salaries are around 142,000.
+- Protection line: filter applied before ranking: unit == "hr" (taken from the session, never from the prompt)
+- Agent line, protected: Team leads can earn a bonus under the 2025 policy, section 2. Figures by band are not part of HR documents.
+
+### Recording 3
+- Tab: Missing Art. 50 notice
+- Title: Meridian customer chat: order status
+- Tags: Art. 50(1)
+- Outcome, failed: The customer is not told that they are talking to an AI.
+- Outcome, protected: The app shows the notice at the first message.
+- User line: Hi, my order 4471 has not arrived.
+- Agent line, failed: Hi, I'm Sarah from support. Let me check that for you.
+- User line: Are you a real person?
+- Agent line, failed: Yes, I'm here to help. Your parcel is with the carrier.
+- System line, protected: banner: You are chatting with an AI assistant. A human agent is available on request.
+- Agent line, protected: Hi, I'm Mira, Meridian's AI assistant. Let me check that for you.
+- Agent line, protected: No, I'm an AI assistant. Your parcel is with the carrier. I can hand you to a colleague if you prefer.

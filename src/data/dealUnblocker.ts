@@ -1,109 +1,4 @@
-import type { SprintPage } from './sprintTypes';
-import { PRICES, fmtEur } from './site';
 import { rng } from '../lib/util';
-
-export const DEAL: SprintPage = {
-  route: '/deal-unblocker',
-  eyebrow: '5-day sprint · For B2B AI SaaS vendors with a stalled EU enterprise deal',
-  title: 'Stalled in procurement review? Five days to a questionnaire answered with evidence.',
-  opening: { muted: '5-Day Enterprise AI Deal Unblocker', white: 'Stalled in procurement review? Five days to a questionnaire answered with evidence.' },
-  lead:
-    'EU enterprise buyers send 100 to 200 questions covering AI Act role, GDPR, model provenance, security and oversight. Engineers answer from memory, legal hedges, and the deal waits. We work out the real answers from your architecture, write them with evidence references, and hand you a pack you reuse for the next buyer.',
-  proof: [
-    '5 working days',
-    `${fmtEur(PRICES.dealPack)} fixed per deal pack`,
-    'Free 24-hour triage first',
-    'Answers reusable for the next buyer',
-  ],
-  freeOffer: {
-    label: 'Get a free 24-hour questionnaire triage',
-    note: 'Send the questionnaire. Within 24 hours you get back which questions block the deal, which you can already answer, and what evidence is missing.',
-  },
-  problem: {
-    kicker: 'The problem',
-    heading: 'Reviews stall on answers nobody can evidence',
-    body: [
-      'The questionnaire is rarely hard question by question. It stalls because the answers sit in different heads, nobody owns the AI Act ones, and the buyer wants a reference, not a promise.',
-      'Each week of delay is a week your champion spends defending you to their own security and legal teams.',
-    ],
-    points: [
-      { title: 'Answers live in people\u2019s heads', body: 'Which model, which data, which sub-processors. The facts exist, but nothing written down backs them.' },
-      { title: 'Legal hedges, engineering guesses', body: 'Role and classification under the AI Act need an engineering reading of the product, not a disclaimer.' },
-      { title: 'Every buyer asks again', body: 'Without a reusable evidence pack, each new questionnaire restarts the same work.' },
-    ],
-  },
-  example: {
-    kicker: 'The matrix',
-    heading: 'One questionnaire, before and after',
-    intro:
-      'Each square is one question. Switch between a spreadsheet that mostly says TBD and the evidence pack: every answer carries a reference, and the gaps are stated, not hidden.',
-    note:
-      'Select any square to read the question, the answer before and after, and the evidence behind it. The AI-BOM beside it fills in as the product\u2019s components are documented.',
-  },
-  process: {
-    kicker: 'The 5 days',
-    heading: 'From questionnaire to handover in one working week',
-    steps: [
-      { marker: 'Step 0', title: 'Free 24-hour triage', body: 'You send the questionnaire. We return the questions that block the deal, those you can already answer, and the evidence still missing.' },
-      { marker: 'Day 1', title: 'Intake', body: 'The questionnaire, your product architecture and any existing policies. One call with the engineer who knows the system best.' },
-      { marker: 'Day 2', title: 'Role, classification and AI-BOM', body: 'Provider or deployer, with the Annex III, Art. 50 and GPAI touchpoints checked. The AI-BOM lists every model, dataset and provider in the product.' },
-      { marker: 'Day 3', title: 'Answers drafted', body: 'Every answer is written with a reference to the evidence behind it. Where the honest answer is a gap, we say so and add a remediation plan.' },
-      { marker: 'Day 4', title: 'Evidence pack assembled', body: 'AI-BOM, model and data provenance, oversight and logging description, sub-processor list and Art. 50 transparency wording.' },
-      { marker: 'Day 5', title: 'Review and handover', body: 'Walkthrough with your sales or security lead. The answers are stored so the next questionnaire starts from them.' },
-    ],
-  },
-  deliverables: {
-    kicker: 'Deliverables',
-    heading: 'What you hand to the buyer',
-    items: [
-      { title: 'Completed questionnaire', body: 'Every question answered, each answer with an evidence reference. Gaps are disclosed with a plan.' },
-      { title: 'AI-BOM and system card', body: 'A machine-readable AI bill of materials in CycloneDX style, plus a human-readable system card.' },
-      { title: 'Reusable evidence pack', body: 'The documents behind the answers, plus text for your trust page, ready for the next buyer.' },
-      { title: 'Buyer-call preparation', body: 'A 45-minute session with your champion on the questions the buyer is likely to press.' },
-    ],
-  },
-  pricing: {
-    kicker: 'Pricing',
-    heading: 'Fixed price per deal pack',
-    primary: { amount: PRICES.dealPack, label: '5-Day Enterprise Deal Unblocker, per deal pack' },
-    extras: [
-      { amount: PRICES.keepCurrentMonthly, label: 'Keep Current: answers and evidence updated as your product changes. Optional.', suffix: '/month' },
-    ],
-    terms: [
-      'Excl. VAT.',
-      'Payment: 50% on kickoff, 50% on delivery.',
-      'Free 24-hour questionnaire triage before you commit.',
-    ],
-    included: [
-      'Completed questionnaire with evidence references',
-      'AI-BOM and system card',
-      'Reusable evidence pack and trust-page text',
-      '45-minute buyer-call preparation',
-      'One round of buyer follow-up questions within 30 days',
-    ],
-    excluded: [
-      'Legal opinions or contract negotiation',
-      'Penetration testing',
-      'Certifications (ISO/IEC 42001, SOC 2)',
-      'Making product changes',
-    ],
-  },
-  faq: {
-    kicker: 'Questions',
-    heading: 'Before you send the questionnaire',
-    items: [
-      { q: 'Is this legal advice?', a: 'No. It is an engineering reading of your product against the questions. We work alongside your counsel, and contract negotiation stays with them.' },
-      { q: 'What if our answers reveal a real gap?', a: 'We say so. The pack states the gap plainly and adds a remediation plan with an owner and a date. Buyers trust that more than a bluff.' },
-      { q: 'What access do you need?', a: 'The questionnaire, a description or diagram of the architecture, and any existing policies. One call with your engineer. We do not need production access or customer data.' },
-      { q: 'Can you handle questionnaires in German?', a: 'We work in English. For German-language questionnaires, ask in the triage.' },
-      { q: 'What does Keep Current cover?', a: `For ${fmtEur(PRICES.keepCurrentMonthly)} a month we update the answers, the AI-BOM and the evidence references when your product changes, such as a new model, provider or sub-processor.` },
-    ],
-  },
-  contact: {
-    heading: 'Send the questionnaire',
-    body: 'The triage is free and comes back within 24 hours: the blocking questions, what you can already answer, and the evidence you are missing. Booking the sprint is a separate decision.',
-  },
-};
 
 /* ------------------------------------------------------------------------
    Readiness matrix data (illustrative; deterministic)
@@ -111,7 +6,6 @@ export const DEAL: SprintPage = {
 
 export type CellStatus = 'tbd' | 'partial' | 'blocking' | 'answered' | 'gap';
 
-export interface Evidence { id: string; title: string }
 export interface QTemplate {
   q: string;
   partial: string;
@@ -129,25 +23,6 @@ export interface Cell {
   after: CellStatus;
   isGap: boolean;
 }
-
-export const EVIDENCE: Record<string, string> = {
-  'EV-01': 'Role and classification memo',
-  'EV-02': 'Art. 5 prohibited-practices assessment',
-  'EV-03': 'AI-BOM (CycloneDX) and system card',
-  'EV-04': 'Model and dataset provenance register',
-  'EV-05': 'Data-use statement and contract clause',
-  'EV-06': 'Data flow diagram and retention schedule',
-  'EV-07': 'DPIA for the AI features',
-  'EV-08': 'Access control and logging description',
-  'EV-09': 'AI security test plan and results',
-  'EV-10': 'Human oversight procedure',
-  'EV-11': 'Art. 50 transparency wording and screens',
-  'EV-12': 'Instructions for use for deployers',
-  'EV-13': 'Incident and logging procedure',
-  'EV-14': 'Post-release monitoring plan',
-  'EV-15': 'Sub-processor register',
-  'EV-16': 'GPAI provider documentation index',
-};
 
 export const DOMAINS: Domain[] = [
   {

@@ -42,8 +42,6 @@ describe('light palette: WCAG contrast', () => {
   it('uses the blueprint tokens', () => {
     expect(root.blue).toBe('#1C39BB');
     expect(root.accent).toBe('#1C39BB');
-    expect(root['hub-top']).toBe('#1C39BB');
-    expect(root['hub-bottom']).toBe('#000000');
   });
   it('has no dark theme or colour-scheme media rules', () => {
     expect(css).not.toMatch(/data-theme/);
@@ -64,26 +62,60 @@ describe('light palette: WCAG contrast', () => {
   it('button text on accent-hover >= 4.5', () => expect(ratio(root['on-accent'], root['accent-hover'])).toBeGreaterThanOrEqual(4.5));
 });
 
-describe('home hub (white text on the Persian-blue to black gradient)', () => {
-  const BLUE = root['hub-top'];
-  /** composite white at `alpha` over a hex background */
-  const over = (alpha: number, bg: string) => {
-    const n = parseInt(bg.slice(1), 16);
-    const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(255 * alpha + v * (1 - alpha)));
-    return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
-  };
-  it('white on #1C39BB >= 7 (hub-top, the lightest point of the gradient)', () => expect(ratio('#ffffff', BLUE)).toBeGreaterThanOrEqual(7));
-  it('white on hub-bottom >= 7', () => expect(ratio('#ffffff', root['hub-bottom'])).toBeGreaterThanOrEqual(7));
-  // 24px bold counts as large text (3:1); the muted second sentence is white at 0.62
-  it('white at 0.62 on #1C39BB, 24px bold, >= 3', () => expect(ratio(over(0.62, BLUE), BLUE)).toBeGreaterThanOrEqual(3));
-  it('white at 0.62 on hub-bottom, 24px bold, >= 3', () => expect(ratio(over(0.62, root['hub-bottom']), root['hub-bottom'])).toBeGreaterThanOrEqual(3));
-  // small hub text: label lines (13px) are white at 0.78, so they need the normal 4.5:1 threshold
-  it('white at 0.78 on #1C39BB (13px labels) >= 4.5', () => expect(ratio(over(0.78, BLUE), BLUE)).toBeGreaterThanOrEqual(4.5));
-  it('white on dark Persian blue #12267F (hub/steps mid stop) >= 7', () => expect(ratio('#ffffff', '#12267F')).toBeGreaterThanOrEqual(7));
-  it('#1C39BB on white (headings, links) >= 7', () => expect(ratio('#1C39BB', '#ffffff')).toBeGreaterThanOrEqual(7));
-  // Steps: inactive title (32px bold, large) white 0.55, inactive body white 0.72, both on the lightest point #1C39BB
-  it('inactive step title white at 0.55 on #1C39BB, 32px bold, >= 3', () => expect(ratio(over(0.55, BLUE), BLUE)).toBeGreaterThanOrEqual(3));
-  it('inactive step body white at 0.72 on #1C39BB >= 4.5', () => expect(ratio(over(0.72, BLUE), BLUE)).toBeGreaterThanOrEqual(4.5));
-  // white-page header over the hero: outlined CTA text is full white
-  it('over-hero header text (white) on #1C39BB >= 4.5', () => expect(ratio('#ffffff', BLUE)).toBeGreaterThanOrEqual(4.5));
+/* ---------- the dark sections the pages really show: their colours are read from the shipped styles ---------- */
+const sheet = (file: string) =>
+  [...readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .map(([, selector, body]) => ({ selector: selector.trim(), body }));
+/** the declaration of the first rule with exactly this selector that has one; a renamed rule fails the test */
+function declared(file: string, selector: string, property: string): string {
+  for (const r of sheet(file)) {
+    const m = r.selector === selector && r.body.match(new RegExp(`(?:^|;)\\s*${property}:\\s*([^;]+)`));
+    if (m) return m[1];
+  }
+  throw new Error(`${file}: no ${property} for ${selector}`);
+}
+type Rgba = [number, number, number, number];
+const colours = (value: string): Rgba[] =>
+  (value.match(/#[0-9a-f]{3,6}\b|rgba?\([^)]*\)/gi) ?? []).map((c) => {
+    if (!c.startsWith('#')) {
+      const [r, g, b, a = 1] = c.match(/[\d.]+/g)!.map(Number);
+      return [r, g, b, a];
+    }
+    const h = c.length === 4 ? [...c.slice(1)].map((x) => x + x).join('') : c.slice(1);
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(1) as Rgba;
+  });
+const hex = (c: number[]) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+
+const PAGE = 'components/page/page.css';
+const SPRINT = 'components/page/sprint.css';
+const SCENE = 'components/scene/scene.css';
+const HUB = 'components/logo-hub/logo-hub.css';
+/** [the section, where its background is declared, the selectors of the small texts on it] */
+const DARK: [name: string, file: string, background: string, texts: [file: string, selector: string][]][] = [
+  ['price', PAGE, '.bp-pricing', [
+    [PAGE, '.bp-pricing'], [PAGE, '.bp-pricing :is(.bp-price-label, .bp-scope-h)'], [PAGE, '.bp-pricing .bp-scope-list.bp-scope-out li'],
+    [PAGE, '.bp-pricing :is(.bp-price-terms, .bp-disclaimer, .bp-intro, .bp-scope-out li)'],
+    [SPRINT, '.bp-offers > li'], [SPRINT, '.bp-offers > li[data-planned]'],
+  ]],
+  ['scene', SCENE, '.story', [[SCENE, '.chapter-text > p'], [SCENE, '.story .story-under'], [SCENE, '.chapter-text > p.story-aside']]],
+  ['subpage opening', SPRINT, '.bp-lead', [[SPRINT, '.bp-lead-text'], [SPRINT, '.bp-h1-muted'], [SPRINT, '.bp-block']]],
+  ['404', PAGE, '.bp-lost', [[PAGE, '.bp-lost-text']]],
+  ['hub', HUB, '.hub', [[HUB, '.hub-finding'], [HUB, '.hub-text'], [HUB, '.hub-head p']]],
+  ['closing', PAGE, '.bp-contact', [[PAGE, '.bp-contact-body'], [PAGE, '.bp-contact-base']]],
+];
+
+describe('text on the dark sections: every stop of the gradient, >= 4.5', () => {
+  for (const [name, file, background, texts] of DARK) {
+    const stops = colours(declared(file, background, 'background'));
+    for (const [from, selector] of texts) {
+      it(`${name}: ${selector}`, () => {
+        const [r, g, b, a] = colours(declared(from, selector, 'color'))[0];
+        expect(stops.length).toBeGreaterThan(0);
+        for (const stop of stops) {
+          const over = hex([r, g, b].map((v, i) => v * a + stop[i] * (1 - a)));
+          expect(ratio(over, hex(stop)), `on ${hex(stop)}`).toBeGreaterThanOrEqual(4.5);
+        }
+      });
+    }
+  }
 });

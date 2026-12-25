@@ -4,7 +4,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
-import { loadPage } from './pages/registry';
+import { splitLang } from './i18n';
 import { routeParts } from './lib/util';
 import './styles.css';
 
@@ -15,11 +15,8 @@ const app = (
   </React.StrictMode>
 );
 
-function start() {
-  // The prerendered HTML is already in #root: hydrate it. In `vite dev` #root is empty: render from scratch.
-  if (root.hasChildNodes()) hydrateRoot(root, app);
-  else createRoot(root).render(app);
-}
-
-// Load this route's page chunk first, so the first client render matches the prerendered HTML (no empty frame).
-loadPage('/' + routeParts(location.pathname).join('/')).then(start, start);
+// The prerendered HTML is already in #root: hydrate it. In `vite dev` #root is empty, and an unknown /de/ address gets the
+// English 404.html from the host: both are rendered from scratch.
+const { lang } = splitLang('/' + routeParts(location.pathname).join('/'));
+if (root.hasChildNodes() && document.documentElement.lang === lang) hydrateRoot(root, app);
+else createRoot(root).render(app);

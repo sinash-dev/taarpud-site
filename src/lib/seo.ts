@@ -3,25 +3,29 @@
  * Pure (no DOM), so scripts/postbuild.ts and the client-side route change share one source.
  */
 import type { RouteMeta } from '../data/routes';
-import { CONTACT_EMAIL, LINKEDIN_URL, PRICES, SITE, isPlaceholderEmail } from '../data/site';
+import { langPath } from '../i18n';
+import { CONTACT_EMAIL, LINKEDIN_URL, PRICES, SHOW_GERMAN, SITE, isPlaceholderEmail } from '../data/site';
 
-/** Full <title>: "Page · Taarpud". The home page uses its own title as it is. */
-export function pageTitle(r: Pick<RouteMeta, 'path' | 'title'>): string {
-  return r.path === '/' || r.title.includes(SITE.name) ? r.title : `${r.title} · ${SITE.name}`;
-}
+/** Full <title>: the approved copy writes it whole. */
+export const pageTitle = (r: Pick<RouteMeta, 'title'>): string => r.title;
 
 /** Absolute canonical URL of a route: "/crash-test" -> "https://…/crash-test/". */
 export const routeUrl = (path: string) => SITE.url + (path === '/' ? '' : path.replace(/^\/+|\/+$/g, '') + '/');
 export const ogImageUrl = (og: string) => `${SITE.url}og/${og}.png`;
+/** The same page in each language, for hreflang. English is the default. With one language there is nothing to list. */
+export function alternates(r: Pick<RouteMeta, 'page'>): [string, string][] {
+  if (!SHOW_GERMAN) return [];
+  const en = routeUrl(langPath(r.page, 'en'));
+  return [['en', en], ['de', routeUrl(langPath(r.page, 'de'))], ['x-default', en]];
+}
 export const LOGO_URL = `${SITE.url}og/logo.png`;
 export const ORG_ID = `${SITE.url}#org`;
 
-/** The four sales pages and the price each one quotes (keys of PRICES, never numbers). */
-const SERVICES: Record<string, { name: string; serviceType: string; price: keyof typeof PRICES }> = {
-  '/': { name: '1-Week EU AI Act High-Risk De-Scoping Sprint', serviceType: 'EU AI Act de-scoping', price: 'descopeFounding' },
-  '/deal-unblocker': { name: '5-Day Enterprise AI Deal Unblocker', serviceType: 'AI compliance questionnaire response', price: 'dealPack' },
-  '/crash-test': { name: '1-Week AI Agent & GenAI Crash-Test', serviceType: 'AI security testing', price: 'crashFounding' },
-  '/shadow-ai': { name: '1-Week Shadow AI & LeanIX Register Discovery', serviceType: 'AI application discovery', price: 'shadowUpTo500' },
+/** The sprint pages and the price each one quotes (keys of PRICES, never numbers). The scan's paid offers are on request. */
+const SERVICES: Record<string, keyof typeof PRICES> = {
+  '/de-scoping-sprint': 'descopeFounding',
+  '/deal-unblocker': 'dealPack',
+  '/crash-test': 'crashFounding',
 };
 
 function organization() {
@@ -38,19 +42,18 @@ function organization() {
 }
 
 /** JSON-LD document for a route. */
-export function jsonLd(r: Pick<RouteMeta, 'path' | 'title' | 'description'>): Record<string, unknown> {
+export function jsonLd(r: Pick<RouteMeta, 'path' | 'page' | 'title' | 'description' | 'heading'>): Record<string, unknown> {
   const graph: Record<string, unknown>[] = [organization()];
-  const svc = SERVICES[r.path];
+  const svc = SERVICES[r.page];
   const u = routeUrl(r.path);
   if (svc) {
-    const price = PRICES[svc.price];
+    const price = PRICES[svc];
     graph.push({
       '@type': 'Service',
       '@id': `${u}#service`,
-      name: svc.name,
+      name: r.heading,
       description: r.description,
       url: u,
-      serviceType: svc.serviceType,
       areaServed: 'EU',
       provider: { '@id': ORG_ID },
       offers: {
@@ -61,14 +64,14 @@ export function jsonLd(r: Pick<RouteMeta, 'path' | 'title' | 'description'>): Re
         priceSpecification: { '@type': 'PriceSpecification', price, priceCurrency: 'EUR', valueAddedTaxIncluded: false },
       },
     });
-  } else if (r.path === '/legal') {
+  } else if (r.page === '/legal') {
     graph.push({ '@type': 'WebPage', '@id': `${u}#webpage`, url: u, name: pageTitle(r), description: r.description, publisher: { '@id': ORG_ID } });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 /** JSON for a <script type="application/ld+json">: "<" is escaped so the text can never close the tag. */
-export const jsonLdText = (r: Pick<RouteMeta, 'path' | 'title' | 'description'>) =>
+export const jsonLdText = (r: Pick<RouteMeta, 'path' | 'page' | 'title' | 'description' | 'heading'>) =>
   JSON.stringify(jsonLd(r)).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
 export const escAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -89,10 +92,12 @@ export function headTags(r: RouteMeta, opts: HeadOptions = {}): string[] {
   const img = ogImageUrl(r.og);
   const m = (k: string, v: string, attr = 'name') => `<meta ${attr}="${k}" content="${escAttr(v)}" />`;
   return [
-    ...(opts.bare ? [] : [`<link rel="canonical" href="${u}" />`]),
+    ...(opts.bare
+      ? []
+      : [`<link rel="canonical" href="${u}" />`, ...alternates(r).map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}" />`)]),
     m('og:type', 'website', 'property'),
     m('og:site_name', SITE.name, 'property'),
-    m('og:locale', 'en_GB', 'property'),
+    m('og:locale', r.lang === 'de' ? 'de_DE' : 'en_GB', 'property'),
     m('og:title', title, 'property'),
     m('og:description', r.description, 'property'),
     ...(opts.bare ? [] : [m('og:url', u, 'property')]),
@@ -100,12 +105,12 @@ export function headTags(r: RouteMeta, opts: HeadOptions = {}): string[] {
     m('og:image:type', 'image/png', 'property'),
     m('og:image:width', '1200', 'property'),
     m('og:image:height', '630', 'property'),
-    m('og:image:alt', opts.ogAlt ?? `${SITE.name}: ${r.title}`, 'property'),
+    m('og:image:alt', opts.ogAlt ?? r.title, 'property'),
     m('twitter:card', 'summary_large_image'),
     m('twitter:title', title),
     m('twitter:description', r.description),
     m('twitter:image', img),
-    m('twitter:image:alt', opts.ogAlt ?? `${SITE.name}: ${r.title}`),
+    m('twitter:image:alt', opts.ogAlt ?? r.title),
     ...(opts.noindex ? ['<meta name="robots" content="noindex" />'] : []),
     ...(opts.bare ? [] : [`<script type="application/ld+json">${jsonLdText(r)}</script>`]),
   ];

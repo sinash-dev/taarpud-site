@@ -4,8 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#1C39BB" />
     <title>Taarpud</title>
+    <!-- the home page lays itself out for the moving scene from the first paint; without it, still pictures stay -->
+    <script>
+      if (window.WebGLRenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-height: 599px)').matches) {
+        var d = document.documentElement;
+        d.classList.add('js-live');
+        setTimeout(function () { if (!d.dataset.story) d.classList.remove('js-live'); }, 8000);
+      }
+    </script>
     <meta name="description" content="Engineering-led EU AI Act de-scoping sprints: fewer obligations, smaller scope, fixed price." />
   </head>
   <body>

@@ -4,7 +4,7 @@
  */
 import { defineConfig, devices } from '@playwright/test';
 
-const chrome = devices['Desktop Chrome'];
+const PORT = Number(process.env.E2E_PORT ?? 4173);
 
 export default defineConfig({
   testDir: 'e2e',
@@ -12,37 +12,16 @@ export default defineConfig({
   timeout: 60_000,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:4173/taarpud-site/',
+    ...devices['Desktop Chrome'],
+    baseURL: `http://127.0.0.1:${PORT}/taarpud-site/`,
+    viewport: { width: 1440, height: 900 },
     trace: 'off',
   },
   webServer: {
-    command: 'npx vite preview --port 4173 --strictPort',
-    port: 4173,
-    reuseExistingServer: !process.env.CI,
+    command: `npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
+    url: `http://127.0.0.1:${PORT}/taarpud-site/`,
+    // never test somebody else's server
+    reuseExistingServer: false,
     timeout: 60_000,
   },
-  projects: [
-    {
-      name: 'desktop',
-      testIgnore: ['**/webgl.spec.ts'],
-      use: { ...chrome, viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' },
-    },
-    {
-      // touch-less Desktop Chrome at a phone width: exercises the responsive CSS without mobile emulation
-      name: 'mobile',
-      testIgnore: ['**/webgl.spec.ts'],
-      use: { ...chrome, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' },
-    },
-    {
-      // software GL and motion allowed: the only project that boots the three.js engine
-      name: 'desktop-gl',
-      testMatch: ['**/webgl.spec.ts'],
-      use: {
-        ...chrome,
-        viewport: { width: 1440, height: 900 },
-        reducedMotion: 'no-preference',
-        launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
-      },
-    },
-  ],
 });

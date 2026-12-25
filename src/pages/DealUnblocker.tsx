@@ -1,7 +1,26 @@
-import { SalesPage } from '../components/page/SalesPage';
 import { ReadinessMatrix } from '../components/figures/ReadinessMatrix';
-import { DEAL } from '../data/dealUnblocker';
+import { SalesPage } from '../components/page/SalesPage';
+import { copy } from '../content/copy';
+import type { Lang } from '../i18n';
+import { BestEffort } from '../site/FindingRows';
 
-export function DealUnblocker() {
-  return <SalesPage data={DEAL} figure={<ReadinessMatrix />} />;
+export function DealUnblocker({ lang }: { lang: Lang }) {
+  const c = copy(lang, 'figures');
+  return (
+    <SalesPage
+      lang={lang}
+      id="deal-unblocker"
+      figure={{
+        heading: c.get('Question matrix', 'Section heading'),
+        intro: <p>{c.get('Question matrix', 'Intro')}</p>,
+        node: (
+          <>
+            <ReadinessMatrix lang={lang} />
+            <BestEffort />
+          </>
+        ),
+        notes: <p>{c.get('Question matrix', 'Note')}</p>,
+      }}
+    />
+  );
 }

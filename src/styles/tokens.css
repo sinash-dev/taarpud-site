@@ -34,6 +34,10 @@
   --radius-label: 2px; --radius-control: 2px; --radius-panel: 2px;
   --section-gap: clamp(64px, 9vw, 128px);
   --gutter: clamp(20px, 4vw, 48px);
+  /* where every page's content starts: the edge of a centred 1240px column. The % is the full width of whoever uses it,
+     so this is only for boxes as wide as the page. */
+  --page-w: 1240px;
+  --edge: max(var(--gutter), calc((100% - var(--page-w)) / 2 + var(--gutter)));
   --header-h: 64px;
   /* motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

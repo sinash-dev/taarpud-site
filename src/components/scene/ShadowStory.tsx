@@ -1,18 +1,16 @@
 /**
- * "Why the register misses it" as a pinned picture: the heading is state 0, each of the two reasons the next state. The
- * texts are the copy's; the labels are the two group words and the rows of the invented sample result.
+ * "Why the inventory does not show it" as a pinned picture: the heading is state 0, then the four reasons two by two. The
+ * texts are the copy's; the labels name the two groups and the page's three cases.
  */
-import { BEST_EFFORT } from '../../content/finding';
-import { home, product } from '../../content/pages';
-import { UI } from '../../content/ui';
+import { product, words } from '../../content/pages';
 import type { Lang } from '../../i18n';
 import { REGISTER_SCENE as scene } from './register';
 import { MarkList } from './SprintStory';
 import { type Label, Story, type StoryLayout } from './Story';
 import './scene.css';
 
-/** the rows of the sample result, in the order of product(lang).result.rows */
-const ROW: Record<string, number> = { 'flag-callsense': 0, 'flag-hrsuite': 1, 'found-helpdesk': 2 };
+/** the case of product(lang).cases.items behind each mark */
+const CASE: Record<string, number> = { 'flag-hrsuite': 0, 'flag-meetivar': 1, 'ask-credit': 2 };
 
 const LAYOUT: StoryLayout = {
   // the two red flags have their names at the top: the blocks keep below them
@@ -24,26 +22,26 @@ const LAYOUT: StoryLayout = {
 };
 
 export function shadowWords(lang: Lang) {
-  const ui = UI[lang];
-  const rows = product(lang).result.rows;
+  const w = words(lang);
+  const { items } = product(lang).cases;
   const x = (key: string) => {
     const block = scene.marks(2).find((m) => m.key === key)!.block;
     return scene.frame(2).blocks[block].x;
   };
   const labels = (_: number, key: string): Label => {
-    if (key === 'register') return { dy: 40, dx: -1, text: <strong>{ui.built}</strong> };
-    if (key === 'bought') return { dy: -130, dx: 1, text: <strong>{ui.bought}</strong> };
-    const row = rows[ROW[key]];
-    const text = <><strong>{row.app}</strong><span>{row.found}</span><small>{row.source}</small></>;
-    if (key === 'found-helpdesk') return { dy: -110, dx: -1, text };
-    const other = key === 'flag-callsense' ? 'flag-hrsuite' : 'flag-callsense';
+    if (key === 'register') return { dy: 40, dx: -1, text: <strong>{w.onRegister}</strong> };
+    if (key === 'bought') return { dy: -130, dx: 1, text: <strong>{w.notOnRegister}</strong> };
+    if (key === 'found-procurement') return { dy: -110, dx: -1, text: <><strong>Procurement chat</strong><span>{w.ai}</span><small>{w.inHouse}</small></> };
+    const c = items[CASE[key]];
+    const text = <><strong>{c.application}</strong><span>{c.status}</span><small>{c.origin}</small></>;
+    if (key === 'ask-credit') return { dy: 60, dx: 1, tone: 'ask', text };
+    const other = key === 'flag-meetivar' ? 'flag-hrsuite' : 'flag-meetivar';
     return { place: x(key) < x(other) ? 'left' : 'right', tone: 'flag', text };
   };
   const lines = (
     <>
-      <p className="story-block">{ui.oneApp}</p>
-      <p className="story-invented">{home(lang).sample.label}</p>
-      <p className="story-legal" lang="en">{BEST_EFFORT}</p>
+      <p className="story-block">{w.block}</p>
+      <p className="story-invented">{w.sample}</p>
     </>
   );
   return { labels, lines };
@@ -51,10 +49,12 @@ export function shadowWords(lang: Lang) {
 
 export function ShadowStory({ lang }: { lang: Lang }) {
   const { why } = product(lang);
-  const words = shadowWords(lang);
+  const words_ = shadowWords(lang);
+  const point = (p: { title: string; body: string }) => <div key={p.title} className="story-reason"><h3>{p.title}</h3><p>{p.body}</p></div>;
   const texts = [
-    <><h2 id="bp-problem">{why.heading}</h2><p className="story-lead">{why.text}</p></>,
-    ...why.points.map((p) => <><h3>{p.title}</h3><p>{p.body}</p></>),
+    <h2 id="bp-problem">{why.heading}</h2>,
+    <>{why.points.slice(0, 2).map(point)}</>,
+    <>{why.points.slice(2).map(point)}</>,
   ];
   return (
     <Story
@@ -63,10 +63,10 @@ export function ShadowStory({ lang }: { lang: Lang }) {
       name="story-sprint story-shadow"
       scene={scene}
       layout={LAYOUT}
-      labels={words.labels}
-      chapters={texts.map((text, state) => ({ content: <>{text}<MarkList scene={scene} state={state} labels={words.labels} /></> }))}
-      strip={words.lines}
-      under={() => words.lines}
+      labels={words_.labels}
+      chapters={texts.map((text, state) => ({ content: <>{text}<MarkList scene={scene} state={state} labels={words_.labels} /></> }))}
+      strip={words_.lines}
+      under={() => words_.lines}
       span={8}
     />
   );

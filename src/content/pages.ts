@@ -1,8 +1,15 @@
 /** What each page shows, taken from the copy files. The same code serves both languages. */
-import { type Count, countSample } from '../data/sample';
+import { type AppState, SAMPLE_APPS, countSample } from '../data/sample';
 import type { Lang } from '../i18n';
-import { copy, file } from './copy';
-import { finding } from './finding';
+import { copy } from './copy';
+
+/** A result row, as the copy files write it: "App | What we found | Evidence". */
+const finding = (line: string) => {
+  const [app, found, evidence] = line.split(' | ');
+  // the row may say where the application comes from, after its name; its state is the sample's
+  const state: AppState = SAMPLE_APPS.find((a) => app === a.name || app.startsWith(`${a.name}, `))?.state ?? 'ai';
+  return { app, state, found, evidence };
+};
 
 /** Splits "Label (opens in a new tab)" so the note in brackets can be kept for screen readers. */
 export const splitNote = (text: string): [string, string] => {
@@ -54,49 +61,100 @@ export function closingDefault(lang: Lang) {
   return { heading: t.heading, text: t.text, button: t.button, second: t.second };
 }
 
+/** The words more than one picture uses (shared.md). */
+export function words(lang: Lang) {
+  const c = copy(lang, 'shared');
+  const counts = countSample();
+  const vars = { containAi: counts.ai, scanned: counts.scanned, open: counts.ask };
+  const sample = (key: string) => c.get('Sample', key, vars);
+  const status = (key: string) => c.get('Status words', key);
+  const picture = (key: string) => c.get('Picture labels', key);
+  return {
+    sample: sample('Tag'),
+    block: sample('Block caption'),
+    inventory: sample('Inventory caption'),
+    classified: sample('Classified caption'),
+    questions: sample('Questions caption'),
+    register: sample('Register caption'),
+    prohibited: status('Prohibited'),
+    highRisk: status('High-risk'),
+    ai: status('Contains AI'),
+    open: status('Open question'),
+    unassessed: status('Not assessed'),
+    noAi: status('No AI'),
+    onRegister: picture('On register'),
+    notOnRegister: picture('Not on register'),
+    vendor: picture('Origin vendor'),
+    inHouse: picture('Origin in-house'),
+    legend: picture('Legend'),
+    appList: picture('Application list'),
+  };
+}
+
+const numbered = <T>(n: number, item: (i: number) => T): T[] => Array.from({ length: n }, (_, i) => item(i + 1));
+/** "Point 1 title" / "Point 1 text" ... */
+const pairs = (c: ReturnType<typeof copy>, section: string, stem: string, n: number, title = 'title') =>
+  numbered(n, (i) => ({ title: c.get(section, `${stem} ${i} ${title}`), body: c.get(section, `${stem} ${i} text`) }));
+
 export function home(lang: Lang) {
   const c = copy(lang, 'home');
-  const counts = countSample();
-  const sample = { containAi: counts.ai, scanned: counts.scanned };
-  const s = (key: string) => c.get('Sample result', key, sample);
-  const names = s('Count labels').split(' | ');
-  const countLabels = Object.fromEntries((['scanned', 'ai', 'flag', 'ask'] as const).map((k, i) => [k, names[i]])) as Record<Count, string>;
-  const states = ['flag', 'flag', 'ai', 'unchecked'] as const;
-  const step = (n: number) => ({ mark: String(n), title: c.get('How it works', `Step ${n} title`), text: c.get('How it works', `Step ${n} text`) });
+  const get = (section: string) => (key: string) => c.get(section, key);
+  const o = get('Opening');
+  const d = get('Dashboard');
+  const t = get('Three stages');
+  const w = get('Why it matters');
+  const x = get('Expert sprints');
   const pages = ['/de-scoping-sprint', '/deal-unblocker', '/crash-test', '/shadow-ai'] as const;
   return {
     meta: pageMeta(c),
     opening: {
-      h1: c.get('Opening', 'Heading'),
-      text: c.get('Opening', 'Paragraph'),
-      button: c.get('Opening', 'Main button'),
-      under: c.get('Opening', 'Line under the button'),
-      note: c.get('Opening', 'Note'),
+      h1: o('Heading'),
+      lead: o('Lead'),
+      button: o('Main button'),
+      under: o('Line under the button'),
+      offer: o('Offer line'),
+      second: o('Second button'),
     },
-    position: { line: c.get('Position line', 'Line'), text: c.get('Position line', 'Paragraph') },
-    sample: {
-      label: s('Label above the sample'),
-      heading: s('Heading'),
-      text: s('Paragraph'),
-      note: s('Note under the counts'),
-      counts,
-      countLabels,
-      columns: s('Column headings').split(' | '),
-      rows: states.map((state, i) => finding(s(`Row ${i + 1}`), state)),
-      explain: [
-        [finding(s('Row 1'), 'flag').evidence, s('Explanation of Known')],
-        [finding(s('Row 4'), 'unchecked').evidence, s('Explanation of Not checked')],
-      ],
-      button: s('Button'),
+    coreLine: c.get('Core line', 'Line'),
+    steps: numbered(4, (n) => ({
+      mark: String(n),
+      title: c.get('Four steps', `Step ${n} title`),
+      text: c.get('Four steps', `Step ${n} text`),
+      outcome: c.get('Four steps', `Step ${n} outcome`),
+    })),
+    outcomeLabel: c.get('Four steps', 'Outcome label'),
+    dashboard: {
+      heading: d('Heading'),
+      lead: d('Lead'),
+      button: d('Button'),
+      second: d('Second link'),
+      sample: d('Sample tag'),
+      signOff: d('Sign-off line'),
     },
-    how: { heading: c.get('How it works', 'Heading'), steps: [1, 2, 3, 4].map(step), note: c.get('How it works', 'Note') },
+    stages: {
+      heading: t('Heading'),
+      lead: t('Lead'),
+      list: pairs(c, 'Three stages', 'Stage', 3),
+      inHouse: { title: t('In-house title'), body: t('In-house text') },
+    },
+    why: {
+      heading: w('Heading'),
+      lead: w('Lead'),
+      points: pairs(c, 'Why it matters', 'Point', 3),
+      stake: w('Stake line'),
+      frameworksHeading: w('Frameworks heading'),
+      frameworks: w('Frameworks').split(' | '),
+      boardLabel: w('Board label'),
+      boardLine: w('Board line'),
+    },
     sprints: {
-      heading: c.get('Expert sprints', 'Heading'),
-      text: c.get('Expert sprints', 'Paragraph'),
+      heading: x('Heading'),
+      text: x('Lead'),
       items: pages.map((page, i) => {
-        const item = (key: string) => c.get('Expert sprints', `Item ${i + 1} ${key}`);
-        return { page, hash: page === '/shadow-ai' ? '#pricing' : '', finding: item('finding'), title: item('title'), text: item('text'), link: item('link') };
+        const item = (key: string) => x(`Item ${i + 1} ${key}`);
+        return { page, hash: page === '/shadow-ai' ? '#pricing' : '', finding: item('finding'), title: item('title'), text: item('text'), price: item('price'), link: item('link') };
       }),
+      priceNote: x('Price note'),
     },
     closing: {
       heading: c.get('Closing', 'Heading'),
@@ -109,6 +167,8 @@ export function home(lang: Lang) {
 
 export function product(lang: Lang) {
   const c = copy(lang, 'shadow-ai');
+  const w = words(lang);
+  const get = (section: string) => (key: string) => c.get(section, key);
   const offer = (section: string) => {
     const has = (key: string) => c.entries(`Offers/${section}`).some(([k]) => k === key);
     const opt = (key: string) => (has(key) ? c.get(`Offers/${section}`, key) : undefined);
@@ -119,47 +179,51 @@ export function product(lang: Lang) {
       text: c.get(`Offers/${section}`, 'Paragraph'),
       points: c.series(`Offers/${section}`, 'Included'),
       limit: opt('Limit'),
-      excluded: opt('Not included'),
-      excludedLabel: opt('Not included label'),
+      scope: opt('Scope'),
+      scopeLabel: opt('Scope label'),
       button: opt('Button'),
     };
   };
-  const look = (key: string) => c.get('What a result looks like', key);
-  const states = ['flag', 'flag', 'ai', 'unchecked'] as const;
-  const register = 'What the full register contains';
+  const o = get('Opening');
+  const a = get('Three applications');
+  /** a status word of the copy, as the state its block has */
+  const stateOf = (status: string): AppState => (status === w.open ? 'ask' : 'flag');
   return {
     meta: pageMeta(c),
-    opening: {
-      h1: c.get('Opening', 'Heading'),
-      text: c.get('Opening', 'Paragraph'),
-      button: c.get('Opening', 'Main button'),
-      second: c.get('Opening', 'Second link'),
+    opening: { h1: o('Heading'), lead: o('Lead'), button: o('Main button'), second: o('Second link') },
+    cases: {
+      heading: a('Heading'),
+      lead: a('Lead'),
+      sample: a('Sample tag'),
+      items: numbered(3, (n) => {
+        const k = (key: string) => a(`Case ${n} ${key}`);
+        return {
+          title: k('title'), application: k('application'), origin: k('origin'), status: k('status'), state: stateOf(k('status')),
+          text: k('text'), reason: k('reason'), question: k('question'),
+        };
+      }),
+      reasonLabel: a('Reason label'),
+      questionLabel: a('Question label'),
+      closingLine: a('Closing line'),
+      boardLabel: a('Board label'),
+      boardLine: a('Board line'),
     },
-    result: {
-      heading: look('Heading'),
-      text: look('Paragraph'),
-      columns: look('Column headings').split(' | '),
-      rows: states.map((state, i) => finding(look(`Row ${i + 1}`), state)),
-    },
-    register: {
-      heading: c.get(register, 'Heading'),
-      items: [1, 2, 3, 4].map((n) => ({ title: c.get(register, `Item ${n} title`), body: c.get(register, `Item ${n} text`) })),
-    },
-    why: {
-      heading: c.get('Why it gets missed', 'Heading'),
-      text: c.get('Why it gets missed', 'Paragraph'),
-      points: [1, 2].map((n) => ({ title: c.get('Why it gets missed', `Point ${n} title`), body: c.get('Why it gets missed', `Point ${n} text`) })),
+    why: { heading: c.get('Why it gets missed', 'Heading'), points: pairs(c, 'Why it gets missed', 'Point', 4) },
+    differently: {
+      heading: c.get('What we do differently', 'Heading'),
+      lead: c.get('What we do differently', 'Lead'),
+      points: pairs(c, 'What we do differently', 'Point', 4),
     },
     offers: {
       heading: c.get('Offers', 'Heading'),
-      text: c.get('Offers', 'Paragraph'),
-      free: offer('Free scan'),
-      full: offer('Full register'),
-      watch: offer('Monthly watch'),
+      text: c.get('Offers', 'Lead'),
+      free: offer('Free screening'),
+      full: offer('Full service'),
+      watch: offer('Continuous watch'),
     },
     faq: {
       heading: c.get('Questions', 'Heading'),
-      items: [1, 2, 3, 4, 5].map((n) => ({ q: c.get('Questions', `Q${n}`), a: c.get('Questions', `A${n}`) })),
+      items: c.entries('Questions').filter(([k]) => /^Q\d+$/.test(k)).map(([k]) => ({ q: c.get('Questions', k), a: c.get('Questions', `A${k.slice(1)}`) })),
     },
     closing: {
       heading: c.get('Closing', 'Heading'),
@@ -175,7 +239,6 @@ export function sprint(lang: Lang, id: SprintId) {
   const c = copy(lang, id);
   const has = (section: string, key: string) => c.entries(section).some(([k]) => k === key);
   const opt = (section: string, key: string) => (has(section, key) ? c.get(section, key) : undefined);
-  const idea = c.sections.has('The idea') ? 'The idea' : 'The problem';
   const days = 'How the five days run';
   // the copy keys carry the order; the names shown come from the shared timeline texts
   const dayName = (stem: string) => {
@@ -183,9 +246,14 @@ export function sprint(lang: Lang, id: SprintId) {
     return copy(lang, 'shared').get('Timeline names', key);
   };
   const cost = 'What it costs';
+  const why = 'Why Taarpud';
+  const points = (section: string) => ({
+    heading: c.get(section, 'Heading'),
+    text: opt(section, 'Paragraph'),
+    points: pairs(c, section, 'Point', 3),
+  });
   const questions: { q: string; a: string }[] = [];
   for (let n = 1; has('Questions', `Q${n}`); n++) questions.push({ q: c.get('Questions', `Q${n}`), a: c.get('Questions', `A${n}`) });
-  const row = opt('Opening', 'Finding row');
   return {
     id,
     meta: pageMeta(c),
@@ -193,34 +261,37 @@ export function sprint(lang: Lang, id: SprintId) {
       label: c.get('Opening', 'Label'),
       h1: c.get('Opening', 'Heading'),
       findingLabel: c.get('Opening', 'Finding label'),
-      row: row ? finding(row, id === 'crash-test' ? 'ai' : 'flag') : undefined,
+      rows: has('Opening', 'Finding row') ? [finding(c.get('Opening', 'Finding row'))] : [],
       lines: c.series('Opening', 'Finding line'),
       text: c.get('Opening', 'Paragraph'),
       status: opt('Opening', 'Status line'),
       button: c.get('Opening', 'Main button'),
+      figureLink: c.get('Opening', 'Figure link'),
       second: c.get('Opening', 'Second link'),
     },
-    idea: {
-      heading: c.get(idea, 'Heading'),
-      text: c.get(idea, 'Paragraph'),
-      points: [1, 2, 3].map((n) => ({ title: c.get(idea, `Point ${n} title`), body: c.get(idea, `Point ${n} text`) })),
-    },
+    problem: c.sections.has('The problem') ? points('The problem') : undefined,
+    idea: c.sections.has('The idea') ? points('The idea') : undefined,
     items: {
       heading: c.get('What you get', 'Heading'),
-      list: [1, 2, 3, 4].map((n) => ({ title: c.get('What you get', `Item ${n} title`), body: c.get('What you get', `Item ${n} text`) })),
+      list: pairs(c, 'What you get', 'Item', 4),
     },
     days: {
       heading: c.get(days, 'Heading'),
+      inHandLabel: c.get(days, 'In hand label'),
       steps: c
         .entries(days)
         .filter(([key]) => key.endsWith(' title'))
         .map(([key]) => {
           const stem = key.slice(0, -' title'.length);
-          return { mark: dayName(stem), span: stem.startsWith('Days ') ? 2 : 1, title: c.get(days, key), text: c.get(days, `${stem} text`) };
+          return {
+            mark: dayName(stem), span: stem.startsWith('Days ') ? 2 : 1, title: c.get(days, key), text: c.get(days, `${stem} text`),
+            inHand: c.get(days, `${stem} in hand`),
+          };
         }),
     },
     cost: {
       heading: c.get(cost, 'Heading'),
+      text: c.get(cost, 'Paragraph'),
       prices: [
         { label: c.get(cost, 'Price label'), value: c.get(cost, 'Price'), main: true },
         ...(has(cost, 'Standard price') ? [{ label: c.get(cost, 'Standard price label'), value: c.get(cost, 'Standard price'), main: false }] : []),
@@ -231,6 +302,10 @@ export function sprint(lang: Lang, id: SprintId) {
       included: c.series(cost, 'Included'),
       excludedHeading: c.get(cost, 'Excluded heading'),
       excluded: c.series(cost, 'Excluded'),
+    },
+    why: {
+      heading: c.get(why, 'Heading'),
+      points: pairs(c, why, 'Point', 3),
     },
     faq: { heading: c.get('Questions', 'Heading'), items: questions },
     closing: { heading: c.get('Closing', 'Heading'), text: c.get('Closing', 'Paragraph'), button: c.get('Closing', 'Main button') },
@@ -266,44 +341,4 @@ export function notFound(lang: Lang) {
     button: c.get('Content', 'Button'),
     second: c.get('Content', 'Second link'),
   };
-}
-
-/* ---------- the guide ---------- */
-export type Block =
-  | { type: 'h2' | 'h3'; text: string; id: string }
-  | { type: 'p'; text: string }
-  | { type: 'ul' | 'ol'; items: string[] };
-
-const slug = (text: string) =>
-  text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-/** The guide uses headings, paragraphs and two kinds of list, nothing else. */
-export function parseGuide(markdown: string) {
-  let title = '';
-  const blocks: Block[] = [];
-  for (const line of markdown.split(/\r?\n/)) {
-    if (!line.trim()) continue;
-    const heading = line.match(/^(#{1,3}) (.+)$/);
-    const item = line.match(/^(-|\d+\.) (.+)$/);
-    if (heading) {
-      if (heading[1] === '#') title = heading[2];
-      else blocks.push({ type: heading[1] === '##' ? 'h2' : 'h3', text: heading[2], id: slug(heading[2]) });
-    } else if (item) {
-      const type = item[1] === '-' ? 'ul' : 'ol';
-      const last = blocks.at(-1);
-      if (last && last.type === type) last.items.push(item[2]);
-      else blocks.push({ type, items: [item[2]] });
-    } else blocks.push({ type: 'p', text: line });
-  }
-  return { title, blocks };
-}
-
-export function guide(lang: Lang) {
-  const frame = copy(lang, 'guide');
-  const body = parseGuide(file(lang, 'guide-body'));
-  // the language switch keeps the anchor, so a German heading takes the id of the English heading at its position
-  const ids = parseGuide(file('en', 'guide-body')).blocks.flatMap((b) => ('id' in b ? [b.id] : []));
-  let n = 0;
-  const blocks = body.blocks.map((b) => ('id' in b ? { ...b, id: ids[n++] } : b));
-  return { ...body, blocks, meta: pageMeta(frame), contents: frame.get('Page', 'Contents label') };
 }

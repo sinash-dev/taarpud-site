@@ -126,7 +126,7 @@ export function LogoHub({ lang }: { lang: Lang }) {
             return { ...b, y: bob + lift[a], color: hot.current === a ? 0x6f88ee : 0x3654cf, fill: 1, edge: 1 };
           }),
         };
-        const pad = narrow.matches ? { x: 12, y: 8 } : { x: Math.min(340, width * 0.29), y: 16 };
+        const pad = narrow.matches ? { x: 12, y: 8 } : { x: Math.min(300, width * 0.26), y: 12 };
         const tr = fit(base, { left: pad.x, top: pad.y, right: width - pad.x, bottom: height - pad.y });
         const fly = flying.current;
         if (fly) {
@@ -269,6 +269,7 @@ export function LogoHub({ lang }: { lang: Lang }) {
                     <span className="hub-title">{items[i].title}<span aria-hidden="true"> →</span></span>
                   </a>
                   <p className="hub-text">{items[i].text}</p>
+                  <p className="hub-price">{items[i].price}</p>
                   <a className="hub-more" href={href} onClick={go} {...hover}>{items[i].link}</a>
                 </li>
               );
@@ -276,6 +277,7 @@ export function LogoHub({ lang }: { lang: Lang }) {
           </ul>
         </nav>
       </div>
+      <p className="hub-note">{home(lang).sprints.priceNote}</p>
     </section>
   );
 }

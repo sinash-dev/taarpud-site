@@ -1,6 +1,6 @@
 /* The home page's scene. Without html.js-live it is a normal page: each chapter is its text and its still picture. */
 /* --col: the text's column, counted from the page's left edge; the picture starts where it ends */
-.story { --col: clamp(360px, 34vw, 500px); position: relative; color: #fff; background: linear-gradient(180deg, #1c39bb 0%, #12267f 45%, #050a24 100%); }
+.story{ --col: clamp(360px, 34vw, 500px); position: relative; color: #fff; background: linear-gradient(180deg, #1c39bb 0%, #12267f 45%, #050a24 100%); }
 .story-stage, .story-foot { display: none; }
 .chapter { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); align-items: center; gap: 24px; padding: 64px var(--edge); }
 :where(.story-home) .chapter[data-ch='0'] { min-height: 100svh; padding-top: calc(var(--header-h) + 24px); }
@@ -20,10 +20,8 @@
 .story .story-under { margin: 8px 0 18px; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
 .story .story-price { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
 .story .story-kicker { margin: 0 0 16px; color: #fff; font: 700 15px/1.4 var(--font-sans); letter-spacing: -0.01em; }
-.story .story-n { display: inline-block; margin: 0 0 14px; padding: 2px 8px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 2px; font: 700 13px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
+.story .story-n { margin: 0 0 12px; color: #cbd8ff; font: 700 14px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
 .chapter-text > p.story-aside { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.78); }
-.chapter-text > p.story-onlist { margin-top: 28px; font-size: 20px; font-weight: 700; color: #fff; }
-.chapter-text > p.story-result { margin: 24px 0 16px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.35); color: #fff; font: 700 clamp(24px, 2.2vw, 30px)/1.2 var(--font-sans); letter-spacing: -0.03em; text-wrap: balance; }
 .story-counts { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255, 255, 255, 0.28); border: 1px solid rgba(255, 255, 255, 0.28); }
 .story-counts li { margin: 0; display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #122576; }
 .story-counts b { font: 800 34px/1 var(--font-sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
@@ -45,17 +43,14 @@
 .story-legend .story-key { width: 18px; height: 24px; }
 .story-legend .story-key svg { width: 18px; }
 .story p.story-invented { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.82); }
-.story p.story-legal { margin: 0; padding: 5px 12px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 2px; font-size: 13px; font-weight: 700; color: #fff; }
 
 /* ---------- live: one pinned canvas, royal blue to near black, darker with every state ---------- */
-html.js-live .story { display: grid; grid-template-columns: minmax(0, 1fr); }
-html.js-live .story-stage { display: block; grid-area: 1 / 1; position: sticky; align-self: start; overflow: hidden; background: linear-gradient(180deg, #1c39bb 0%, #12267f 42%, #03050f 100%); }
+html.js-live .story:where(:not([data-lost])){ display: grid; grid-template-columns: minmax(0, 1fr); }
+html.js-live :where(.story:not([data-lost])) .story-stage{ display: block; grid-area: 1 / 1; position: sticky; align-self: start; overflow: hidden; background: linear-gradient(180deg, #1c39bb 0%, #12267f 42%, #03050f 100%); }
 .story-stage::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 8%, #000 100%); opacity: calc(var(--dark, 0) * 0.65); pointer-events: none; }
-html.js-live .chapter-still { display: none; }
-/* without the live picture the still one has these lines under it, to be seen */
-html:not(.js-live) .story-said { display: none; }
+html.js-live :where(.story:not([data-lost])) .chapter-still{ display: none; }
 /* the lines under the picture come after the texts in the page and lie over the picture's foot, pinned as it is */
-html.js-live .story-foot { display: block; position: sticky; grid-area: 1 / 1; align-self: start; z-index: 2; pointer-events: none; }
+html.js-live :where(.story:not([data-lost])) .story-foot{ display: block; position: sticky; grid-area: 1 / 1; align-self: start; z-index: 2; pointer-events: none; }
 .story-canvas > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .story-tags { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .story-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -64,6 +59,7 @@ html.js-live .story-foot { display: block; position: sticky; grid-area: 1 / 1; a
 .story .story-tag { position: absolute; top: 14px; margin: 0; display: flex; flex-direction: column; max-width: min(300px, 42%); opacity: 0; visibility: hidden; line-height: 1.35; transition: opacity 250ms var(--ease-out), visibility 250ms; }
 .story .story-tag[data-on='true'], .story .story-group[data-on='true'] { opacity: 1; visibility: visible; }
 .story-tag[data-slot='left'] { left: 8px; }
+.story .story-tag[data-slot='low'] { left: 8px; top: auto; bottom: 96px; }
 /* never across the page margin */
 .story-tag[data-slot='right'] { right: var(--gutter); text-align: right; }
 /* (the canvas ends one gutter beyond the content's right edge, so this label ends on that edge) */
@@ -71,11 +67,10 @@ html.js-live .story-foot { display: block; position: sticky; grid-area: 1 / 1; a
 .story-tag span { font-size: 15px; font-weight: 600; }
 .story-tag-flag span { color: #ffd9d4; }
 .story-tag small { font-size: 14px; color: rgba(255, 255, 255, 0.82); }
-.story .story-tag[data-slot='chip'] { left: 0; top: 0; max-width: none; white-space: nowrap; padding: 6px 12px; background: rgba(4, 8, 30, 0.9); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 2px; }
+.story .story-tag:is([data-slot='chip'], [data-slot='above'], [data-slot='below']) { left: 0; top: 0; max-width: none; white-space: nowrap; padding: 6px 12px; background: rgba(4, 8, 30, 0.82); border-radius: 2px; }
 .story-tag-ask span { font-size: 14px; color: #cbd8ff; }
-.story-tag-flag[data-slot='chip'] { border-color: #ff8a80; }
 /* the label a state is about */
-.story .story-tag-key[data-slot='chip'] { background: #fff; border-color: #fff; padding: 10px 16px; }
+.story .story-tag-key:is([data-slot='chip'], [data-slot='below']) { background: #fff; padding: 10px 16px; }
 .story .story-tag-key strong { color: #12267f; font-size: 19px; }
 .story .story-tag-key span { color: #12267f; }
 .story .story-group { position: absolute; left: 0; top: 0; margin: 0; display: flex; align-items: center; gap: 14px; opacity: 0; visibility: hidden; white-space: nowrap; text-align: right; line-height: 1.25; transition: opacity 250ms var(--ease-out), visibility 250ms; }
@@ -85,33 +80,31 @@ html.js-live .story-foot { display: block; position: sticky; grid-area: 1 / 1; a
 .story-group[data-group='flag'] b { color: #ffb0a8; }
 .story-strip p { max-width: 60ch; }
 .story-strip { position: absolute; z-index: 2; left: calc(var(--edge) + var(--col)); right: var(--edge); bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-.story:not([data-legal='true']) .story-strip > :not(.story-caption) { visibility: hidden; }
-/* before the scan the caption takes the legend's place, so the two can never lie on each other */
-.story p.story-caption { position: absolute; inset: 0 0 auto; margin: 0; font-size: 15px; font-weight: 700; visibility: hidden; }
-.story[data-state='1'][data-legal='false'] p.story-caption { visibility: visible; }
+.story:not([data-legal='true']) .story-strip > * { visibility: hidden; }
 /* the legend shrinks to what the picture still needs: one entry for the questions, none beside the labelled groups */
 .story-home[data-state='3'] .story-strip .story-legend li:not([data-look='ask']) { display: none; }
 .story-home[data-state='4'] .story-strip .story-legend { display: none; }
+/* in the list every block still looks alike */
+.story-home[data-state='1'] .story-strip .story-legend { visibility: hidden; }
 
 /* ---------- wide and live: the text is pinned with the picture and changes as one block, without sliding ---------- */
 @media (min-width: 900px) {
   /* one step of scrolling per state */
-  html.js-live .story { height: calc(100svh + (var(--states) - 1) * var(--step, 80svh)); }
-  html.js-live :is(.story-stage, .story-foot) { top: 0; height: 100svh; }
-  html.js-live .story-chapters { grid-area: 1 / 1; position: sticky; top: 0; align-self: start; height: 100svh; z-index: 1; min-width: 0; pointer-events: none; }
-  html.js-live .chapter { position: absolute; inset: var(--header-h) 0 0; min-height: 0; padding: 0 var(--edge); border: 0; opacity: 0; transition: opacity 80ms linear; }
-  html.js-live .chapter[data-shown='true'], html.js-live .story:not([data-state]) .chapter[data-ch='0'] { opacity: 1; transition: opacity 130ms linear 70ms; }
-  html.js-live .chapter[data-shown='true'] .chapter-text, html.js-live .story:not([data-state]) .chapter[data-ch='0'] .chapter-text { pointer-events: auto; }
+  html.js-live .story:where(:not([data-lost])){ height: calc(100svh + (var(--states) - 1) * var(--step, 80svh)); }
+  html.js-live :where(.story:not([data-lost])) :is(.story-stage, .story-foot){ top: 0; height: 100svh; }
+  html.js-live :where(.story:not([data-lost])) .story-chapters{ grid-area: 1 / 1; position: sticky; top: 0; align-self: start; height: 100svh; z-index: 1; min-width: 0; pointer-events: none; }
+  html.js-live :where(.story:not([data-lost])) .chapter{ position: absolute; inset: var(--header-h) 0 0; min-height: 0; padding: 0 var(--edge); border: 0; opacity: 0; transition: opacity 80ms linear; }
+  html.js-live :where(.story:not([data-lost])) .chapter[data-shown='true'], html.js-live .story:where(:not([data-lost])):not([data-state]) .chapter[data-ch='0']{ opacity: 1; transition: opacity 130ms linear 70ms; }
+  html.js-live :where(.story:not([data-lost])) .chapter[data-shown='true'] .chapter-text, html.js-live .story:where(:not([data-lost])):not([data-state]) .chapter[data-ch='0'] .chapter-text{ pointer-events: auto; }
   /* the pinned picture starts at --col: the text ends before it */
-  html.js-live .chapter-text { max-width: min(520px, calc(var(--col) - 8px)); }
+  html.js-live :where(.story:not([data-lost])) .chapter-text{ max-width: min(520px, calc(var(--col) - 8px)); }
   .story-canvas { position: absolute; z-index: 1; top: var(--header-h); bottom: 0; left: calc(var(--edge) + var(--col)); right: calc(var(--edge) - var(--gutter)); }
   /* on the wide live page the labels stand in the picture; the lists stay for screen readers */
-  html.js-live .story-listed, html.js-live .story-onlist { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
+  html.js-live :where(.story:not([data-lost])) .story-listed{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 @media (min-width: 900px) and (max-height: 760px) {
   .story h3 { font-size: 28px; }
   .chapter-text > p { font-size: 15px; line-height: 1.5; }
-  .chapter-text > p.story-result { margin: 14px 0 10px; padding-top: 12px; font-size: 22px; }
   .story .story-n { margin-bottom: 8px; }
   .story-counts b { font-size: 26px; }
   .story-counts li { padding-block: 4px; }
@@ -130,44 +123,107 @@ html.js-live .story-foot { display: block; position: sticky; grid-area: 1 / 1; a
   .story-cta .bp-btn { width: 100%; }
   .story .story-kicker { margin-bottom: 16px; }
 
-  html.js-live .story { --stage-h: max(40svh, 240px); display: flex; flex-direction: column; background: #050a24; }
-  html.js-live .story > * { flex: none; }
-  html.js-live .story-stage { order: -2; }
-  html.js-live .story-home .story-stage { margin-top: var(--header-h); }
-  html.js-live :is(.story-stage, .story-foot) { top: var(--header-h); align-self: stretch; height: var(--stage-h); }
-  html.js-live .story-stage { z-index: 2; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
-  html.js-live .story-foot { order: -1; margin-top: calc(-1 * var(--stage-h)); z-index: 3; }
-  html.js-live .chapter { min-height: calc(60svh - var(--header-h)); padding: 24px var(--edge); align-content: start; }
+  html.js-live .story:where(:not([data-lost])){ --stage-h: max(40svh, 240px); display: flex; flex-direction: column; background: #050a24; }
+  html.js-live .story:where(:not([data-lost])) > *{ flex: none; }
+  html.js-live :where(.story:not([data-lost])) .story-stage{ order: -2; }
+  html.js-live .story-home:where(:not([data-lost])) .story-stage{ margin-top: var(--header-h); }
+  html.js-live :where(.story:not([data-lost])) :is(.story-stage, .story-foot){ top: var(--header-h); align-self: stretch; height: var(--stage-h); }
+  html.js-live :where(.story:not([data-lost])) .story-stage{ z-index: 2; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
+  html.js-live :where(.story:not([data-lost])) .story-foot{ order: -1; margin-top: calc(-1 * var(--stage-h)); z-index: 3; }
+  html.js-live :where(.story:not([data-lost])) .chapter{ min-height: calc(60svh - var(--header-h)); padding: 24px var(--edge); align-content: start; }
   /* the opening is as tall as its text: no empty screen after it */
-  html.js-live :where(.story-home) .chapter[data-ch='0'] { min-height: 0; padding-top: 16px; padding-bottom: 8px; }
-  html.js-live .story-canvas { position: absolute; z-index: 1; inset: 0; }
+  html.js-live :where(.story:not([data-lost])) :where(.story-home) .chapter[data-ch='0']{ min-height: 0; padding-top: 16px; padding-bottom: 8px; }
+  html.js-live :where(.story:not([data-lost])) .story-canvas{ position: absolute; z-index: 1; inset: 0; }
   /* on the picture: the two red flags by name, and the number at each group */
-  html.js-live .story-leaders path:not([data-tone='flag']), html.js-live .story-tag[data-slot='chip'] { display: none; }
-  html.js-live .story-group span, html.js-live .story-strip .story-legend, html.js-live .story p.story-caption { display: none; }
-  html.js-live .story .story-tag { top: 4px; max-width: 48%; }
-  html.js-live .story-tag[data-slot='left'] { left: 10px; }
-  html.js-live .story-tag[data-slot='right'] { right: 10px; }
-  html.js-live .story-tag strong { font-size: 12px; }
-  html.js-live .story-tag-flag span, html.js-live .story-tag-flag small { display: none; }
-  html.js-live .story-group b { font-size: 16px; }
-  .chapter-text > p.story-result { margin: 14px 0 10px; padding-top: 14px; font-size: 21px; }
+  html.js-live :where(.story:not([data-lost])) .story-leaders path:not([data-tone='flag']), html.js-live :where(.story:not([data-lost])) .story-tag:is([data-slot='chip'], [data-slot='above'], [data-slot='below'], .story-tag-ask){ display: none; }
+  html.js-live :where(.story:not([data-lost])) .story-group span, html.js-live :where(.story:not([data-lost])) .story-strip .story-legend{ display: none; }
+  html.js-live .story:where(:not([data-lost])) .story-tag{ top: 4px; max-width: 48%; }
+  html.js-live :where(.story:not([data-lost])) .story-tag[data-slot='left']{ left: 10px; }
+  html.js-live :where(.story:not([data-lost])) .story-tag[data-slot='right']{ right: 10px; }
+  html.js-live :where(.story:not([data-lost])) .story-tag strong{ font-size: 12px; }
+  html.js-live :where(.story:not([data-lost])) .story-tag-flag span, html.js-live :where(.story:not([data-lost])) .story-tag-flag small{ display: none; }
+  html.js-live :where(.story:not([data-lost])) .story-group b{ font-size: 16px; }
   .story-counts li { padding: 6px 10px; }
   .story-counts b { font-size: 26px; }
   .story h3 { font-size: 26px; }
-  html.js-live .story-strip { left: 0; right: 0; bottom: 6px; gap: 3px; padding-inline: 8px; }
-  html.js-live .story p.story-invented { font-size: 12px; line-height: 1.3; }
-  html.js-live .story p.story-legal { padding: 2px 6px; font-size: 12px; line-height: 1.35; }
+  html.js-live :where(.story:not([data-lost])) .story-strip{ left: 0; right: 0; bottom: 6px; gap: 3px; padding-inline: 8px; }
+  html.js-live .story:where(:not([data-lost])) p.story-invented{ font-size: 12px; line-height: 1.3; }
   /* the legend moves under the text, where there is room */
-  html.js-live .story-home .chapter[data-ch='2'] .chapter-still { display: flex; }
-  html.js-live .story-home .chapter[data-ch='2'] .chapter-still > :not(.story-legend) { display: none; }
+  html.js-live .story-home:where(:not([data-lost])) .chapter[data-ch='2'] .chapter-still{ display: flex; }
+  html.js-live .story-home:where(:not([data-lost])) .chapter[data-ch='2'] .chapter-still > :not(.story-legend){ display: none; }
 }
 @media (max-width: 899px) and (max-height: 699px) {
-  html.js-live .story { --stage-h: max(42svh, 220px); }
+  html.js-live .story:where(:not([data-lost])){ --stage-h: max(42svh, 220px); }
   .story h1 { font-size: 28px; }
+}
+/*
+ * The dashboard comes up into the empty foot of the last step, and the three stages into the dashboard's own foot, so no
+ * screenful of bare dark stands before or after it. What the dashboard then covers is moved up first.
+ */
+@media (min-width: 900px) {
+  html.js-live .dash{ position: relative; z-index: 4; margin-top: calc(-1 * clamp(0px, 50svh - 330px, 120px)); padding-block: 12px 24px; }
+  html.js-live .story-home:where(:not([data-lost]))[data-state='4'] .story-strip{ bottom: calc(20px + clamp(0px, 50svh - 330px, 120px)); }
+  html.js-live .story.story-stages:where(:not([data-lost])){ margin-top: calc(-1 * clamp(0px, 50svh - 310px, 140px)); }
 }
 /* a small laptop or tablet: the rows of the register stand close, so their labels take one size less */
 @media (min-width: 900px) and (max-width: 1099px) {
   .story-group small { display: none; }
   .story-group span { font-size: 15px; }
   .story-group b { font-size: 30px; }
+}
+
+/* ---------- the opening: the core line along its lower edge ---------- */
+.chapter-foot { grid-column: 1 / -1; align-self: end; min-width: 0; }
+.story p.core-line { margin: 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.92); font: 600 clamp(19px, 2.1vw, 30px)/1.3 var(--font-sans); letter-spacing: -0.025em; text-wrap: balance; }
+/* the pinned chapters have no padding of their own: without this the line sits on the screen's edge */
+html.js-live .story-home:where(:not([data-lost])) .chapter[data-ch='0']{ padding-bottom: 28px; }
+:where(.story-home) .chapter[data-ch='0'] { grid-template-columns: minmax(0, 620px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding-bottom: 28px; }
+.story-home .chapter[data-ch='0'] h1 { margin-bottom: 16px; font-size: clamp(36px, 4vw, 58px); }
+.story-home .chapter[data-ch='0'] p.story-lead { max-width: 54ch; margin-bottom: 20px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }
+.story-home .story-cta { flex-direction: row; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.story-home .story-cta .bp-btn { width: auto; min-width: 220px; }
+.story-home .story .story-price, .story-home p.story-price { margin: 0 0 4px; }
+.story-home .chapter-text > p.story-under { max-width: 58ch; margin: 0; }
+
+/* ---------- the four steps ---------- */
+.story-home .chapter-text h2 { margin: 0 0 14px; color: #fff; font: 700 clamp(30px, 2.9vw, 42px)/1.12 var(--font-sans); letter-spacing: -0.035em; text-wrap: balance; }
+/* what a reader in a hurry takes away: one line under a hairline, in the largest words of the text */
+.story-get, .story-hand { margin: 22px 0 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.45); }
+.story .story-get p, .story .story-hand p { margin: 0; color: #fff; }
+.story .story-get p.story-get-label, .story .story-hand p.story-hand-label { font: 600 14px/1.5 var(--font-sans); color: #cbd8ff; }
+.story .story-get-what { font-size: 21px; font-weight: 800; line-height: 1.3; letter-spacing: -0.025em; }
+.story .story-hand-what { font-size: 19px; font-weight: 800; line-height: 1.3; letter-spacing: -0.025em; }
+.story-reason + .story-reason { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.35); }
+.story-shadow .story-reason h3 { margin-bottom: 8px; font-size: clamp(22px, 2vw, 28px); }
+@media (min-width: 900px) and (max-height: 760px) {
+  .story-home .chapter[data-ch='0'], html.js-live .story-home:where(:not([data-lost])) .chapter[data-ch='0']{ padding-bottom: 16px; }
+  .story-home .chapter[data-ch='0'] h1 { margin-bottom: 10px; font-size: 40px; }
+  .story-home .chapter[data-ch='0'] p.story-lead { margin-bottom: 12px; font-size: 16px; }
+  .story-home .story-cta { margin-bottom: 8px; }
+  .story-home .chapter-text h2 { font-size: 28px; margin-bottom: 10px; }
+  .story-get { margin: 14px 0 8px; padding-top: 10px; }
+  .story .story-get-what { font-size: 17px; }
+  .story-hand { margin-top: 10px; padding-top: 8px; }
+  .story .story-hand-what { font-size: 15px; }
+  .story-reason + .story-reason { margin-top: 14px; padding-top: 12px; }
+}
+@media (max-width: 899px) {
+  :where(.story-home) .chapter[data-ch='0'] { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .story-home .chapter[data-ch='0'] h1 { font-size: clamp(30px, 8.4vw, 52px); }
+  .story-home .chapter[data-ch='0'] p.story-lead { font-size: 16px; }
+  .story-home .story-cta .bp-btn { width: 100%; }
+  .story-home .chapter-text h2 { font-size: 26px; }
+  .story .story-get-what, .story .story-hand-what { font-size: 17px; }
+}
+@media (max-width: 899px) and (max-height: 699px) { .story-home .chapter[data-ch='0'] h1 { font-size: 28px; } }
+
+/* a phone: the opening is set close and its buttons stand side by side, so the offer and the data line are on the first screen */
+@media (max-width: 599px) {
+  html.js-live .story-home:where(:not([data-lost])) .chapter[data-ch='0'] { padding-top: 12px; }
+  .story-home .chapter[data-ch='0'] h1 { margin-bottom: 8px; }
+  .story-home .chapter[data-ch='0'] p.story-lead { margin-bottom: 12px; font-size: 15px; line-height: 1.45; }
+  .story-home .story-cta { flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; }
+  .story-home .story-cta .bp-btn { flex: 1 1 0; min-width: 0; width: auto; padding-inline: 4px; font-size: 13px; text-align: center; white-space: nowrap; }
+  .story-home .story p.story-price, .story-home p.story-price { margin: 0 0 4px; font-size: 13px; }
+  .story-home .chapter-text > p.story-under { font-size: 13px; line-height: 1.4; }
 }

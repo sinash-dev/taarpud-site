@@ -7,19 +7,21 @@ export interface Price {
 }
 
 /** Dark pricing, left aligned: the price with its terms and button, beside it what is included and what is not. */
-export function Pricing({ heading, prices, terms, included, excluded, cta, note }: {
+export function Pricing({ heading, intro, prices, terms, included, excluded, cta, note }: {
   heading: string;
+  intro: string;
   prices: Price[];
   terms: string;
   included: { heading: string; items: string[] };
   excluded: { heading: string; items: string[] };
   cta: { label: string; href: string };
-  note: string;
+  note?: string;
 }) {
   return (
     <section className="bp-pricing" id="pricing" data-tone="blue" aria-labelledby="bp-pricing">
       <div className="bp-wrap">
         <h2 id="bp-pricing" className="bp-h2">{heading}</h2>
+        <p className="bp-intro bp-price-intro">{intro}</p>
         <div className="bp-price-grid">
           <div className="bp-price-main">
             {prices.filter((p) => p.main).map((p) => (

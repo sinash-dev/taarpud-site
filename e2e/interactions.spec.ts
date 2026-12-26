@@ -13,6 +13,14 @@ test.describe('figures and closing screen', () => {
     await expect(panel.locator('h3')).toHaveText('Insurance pricing');
   });
 
+  test('worked case: the two lists open on demand', async ({ page }) => {
+    await page.goto('de-scoping-sprint/');
+    const item = page.locator('.wc-lists li').filter({ hasText: 'Conformity assessment' });
+    await expect(item).toBeHidden();
+    await page.getByText('Show both lists, item by item').click();
+    await expect(item).toBeVisible();
+  });
+
   test('questionnaire matrix: state, detail and arrow keys', async ({ page }) => {
     await page.goto('deal-unblocker/');
     const fig = page.locator('.rm');
@@ -72,7 +80,7 @@ test.describe('the scan is one click away', () => {
       await page.setViewportSize(viewport);
       for (const route of [...ROUTES, '404.html']) {
         await page.goto(route);
-        const name = route.startsWith('de/') ? 'App-Liste scannen' : 'Scan your app list';
+        const name = route.startsWith('de/') ? 'App-Liste scannen' : 'Screen your inventory';
         const link = page.locator('.bp-nav-scan');
         await expect(link, route).toHaveText(new RegExp(name));
         await expect(link, route).toBeInViewport({ ratio: 1 });

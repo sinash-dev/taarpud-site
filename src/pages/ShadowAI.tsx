@@ -1,31 +1,32 @@
 /**
- * The scan's product page: what the register misses (the picture), why, what a result looks like, the three offers and
- * what the full register contains.
+ * The Shadow AI page: the picture of the opening, three cases as three blocks, why it gets missed (pinned), what we do
+ * differently, the three offers as three volumes, the questions.
  */
+import { BoardLine } from '../components/page/BoardLine';
+import { CaseBlock } from '../components/page/CaseBlock';
 import { Faq } from '../components/page/Faq';
 import { Lead } from '../components/page/Lead';
-import { Table } from '../components/page/Table';
 import { splitFirstSentence } from '../components/page/util';
+import { Volume } from '../components/page/Volumes';
 import { RegisterPicture } from '../components/scene/RegisterPicture';
 import { ShadowStory } from '../components/scene/ShadowStory';
-import { home, product, shell } from '../content/pages';
+import { product, shell } from '../content/pages';
 import { ctaHref, scanHref } from '../data/site';
 import type { Lang } from '../i18n';
-import { BestEffort, FindingRows } from '../site/FindingRows';
 import { extProps, pageHref } from '../site/links';
 import { Page } from '../site/Page';
 import '../components/page/sprint.css';
+import '../components/page/sales.css';
 
 export function ShadowAI({ lang }: { lang: Lang }) {
   const t = product(lang);
   const s = shell(lang);
-  const sample = home(lang).sample;
   const scan = scanHref();
   const ask = ctaHref();
   const offers = [
-    { ...t.offers.free, href: scan, main: true },
-    { ...t.offers.full, href: ask, main: false },
-    { ...t.offers.watch, href: undefined, main: false },
+    { ...t.offers.free, volume: 'free' as const, href: scan },
+    { ...t.offers.full, volume: 'full' as const, href: ask },
+    { ...t.offers.watch, volume: 'watch' as const, href: ask },
   ];
   const [first, rest] = splitFirstSentence(t.opening.h1);
   return (
@@ -43,7 +44,7 @@ export function ShadowAI({ lang }: { lang: Lang }) {
         eyebrow={s.names['/shadow-ai']}
         muted={rest ? first : undefined}
         white={rest || first}
-        lead={t.opening.text}
+        lead={t.opening.lead}
         cta={(
           <>
             <div className="bp-open-cta">
@@ -54,32 +55,53 @@ export function ShadowAI({ lang }: { lang: Lang }) {
           </>
         )}
         picture={<RegisterPicture lang={lang} />}
-        finding={(
-          <>
-            <p className="bp-finding-label">{sample.label}</p>
-            <FindingRows rows={t.result.rows.filter((r) => r.state === 'flag')} />
-            <BestEffort />
-          </>
-        )}
       />
+
+      <section className="bp-cases" id="example" data-tone="white" aria-labelledby="bp-example">
+        <div className="bp-wrap">
+          <div className="bp-split">
+            <h2 id="bp-example" className="bp-h2">{t.cases.heading}</h2>
+            <p className="bp-intro">{t.cases.lead}</p>
+          </div>
+          <p className="bp-invented">{t.cases.sample}</p>
+          <ul className="cases">
+            {t.cases.items.map((c) => (
+              <li key={c.application} data-state={c.state}>
+                <CaseBlock state={c.state} />
+                <div>
+                  <h3>{c.title}</h3>
+                  <p className="case-line"><span>{c.application}</span> <span>{c.origin}</span> <strong>{c.status}</strong></p>
+                  <p>{c.text}</p>
+                  <p className="ask-label">{t.cases.questionLabel}</p>
+                  <p className="case-question">{c.question}</p>
+                  <details>
+                    <summary>{t.cases.reasonLabel}</summary>
+                    <p>{c.reason}</p>
+                  </details>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="bp-closing-line">{t.cases.closingLine}</p>
+        </div>
+      </section>
+
+      <section className="bp-us" data-tone="blue" aria-label={t.cases.boardLabel}>
+        <div className="bp-wrap">
+          <BoardLine lang={lang} label={t.cases.boardLabel} line={t.cases.boardLine} />
+        </div>
+      </section>
 
       <ShadowStory lang={lang} />
 
-      <section className="bp-figure" id="example" data-tone="white" aria-labelledby="bp-example">
+      <section className="bp-why" data-tone="white" aria-labelledby="differently-h">
         <div className="bp-wrap">
           <div className="bp-split">
-            <h2 id="bp-example" className="bp-h2">{t.result.heading}</h2>
-            <p className="bp-intro">{t.result.text}</p>
+            <h2 id="differently-h" className="bp-h2">{t.differently.heading}</h2>
+            <p className="bp-intro">{t.differently.lead}</p>
           </div>
-          <FindingRows rows={t.result.rows} columns={t.result.columns} />
-          <BestEffort />
-          <dl className="bp-explain">
-            {sample.explain.map(([word, text]) => (
-              <div key={word}>
-                <dt>{word}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
+          <dl className="why-list">
+            {t.differently.points.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.body}</dd></div>)}
           </dl>
         </div>
       </section>
@@ -90,34 +112,25 @@ export function ShadowAI({ lang }: { lang: Lang }) {
             <h2 id="bp-pricing" className="bp-h2">{t.offers.heading}</h2>
             <p className="bp-intro">{t.offers.text}</p>
           </div>
-          <ul className="bp-offers">
+          <ul className="volumes">
             {offers.map((o) => (
-              <li key={o.name} data-main={o.main || undefined} data-planned={o.button ? undefined : true}>
-                <h3 className="bp-price-label">{o.name}</h3>
-                {o.label && <p className="bp-offer-label">{o.label}</p>}
-                <p className="bp-offer-price">{o.price}</p>
+              <li key={o.name} data-offer={o.volume}>
+                <Volume of={o.volume} />
+                <h3>{o.name}</h3>
+                <p className="volume-price">{o.price}{o.label && <span> · {o.label}</span>}</p>
                 <p>{o.text}</p>
-                {o.points.length > 0 && <ul className="bp-scope-list">{o.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-                {o.limit && <p className="bp-offer-limit">{o.limit}</p>}
-                {o.excluded && (
-                  <p className="bp-offer-limit">
-                    <strong>{o.excludedLabel}:</strong> {o.excluded}
-                  </p>
-                )}
-                {o.button && o.href && (
-                  <p className="bp-offer-action">
-                    <a className={o.main ? 'bp-btn bp-btn-blue' : 'bp-btn bp-btn-line'} href={o.href} {...extProps(o.href)}>{o.button}</a>
+                {o.points.length > 0 && <ul>{o.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+                {o.limit && <p className="volume-limit">{o.limit}</p>}
+                {o.button && (
+                  <p className="volume-action">
+                    <a className={o.volume === 'full' ? 'bp-btn bp-btn-solid' : o.volume === 'free' ? 'bp-btn bp-btn-line' : 'bp-link'} href={o.href} {...extProps(o.href)}>{o.button}</a>
                   </p>
                 )}
               </li>
             ))}
           </ul>
-          <p className="bp-disclaimer bp-offers-note">{s.notAdvice}</p>
         </div>
       </section>
-
-      <span id="bp-process" />
-      <Table id="process" headingId="bp-deliv" heading={t.register.heading} items={t.register.items} />
 
       <Faq heading={t.faq.heading} items={t.faq.items} />
     </Page>

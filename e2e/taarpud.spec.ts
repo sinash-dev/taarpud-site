@@ -79,7 +79,7 @@ test('every internal link and anchor resolves', async ({ page, request }) => {
 
 test('anchors that existed before are still there', async ({ page }) => {
   for (const [route, ids] of [
-    ['shadow-ai/', ['pricing', 'process', 'example', 'contact']],
+    ['shadow-ai/', ['pricing', 'example', 'contact']],
     ['de-scoping-sprint/', ['pricing', 'process', 'example', 'contact']],
     ['deal-unblocker/', ['pricing', 'process', 'example', 'contact']],
     ['crash-test/', ['pricing', 'process', 'example', 'contact']],
@@ -126,15 +126,15 @@ test.describe('keyboard', () => {
     return page.evaluate(() => (document.activeElement as HTMLElement).innerText.trim() || document.activeElement!.getAttribute('aria-label'));
   };
 
-  const BAR = ['Shadow AI Scan', 'Expert sprints', 'Read the guide', ...(GERMAN ? ['Deutsch'] : []), 'Scan your app list'];
+  const BAR = ['Shadow AI', 'Expert sprints', 'Read the AI register guide', ...(GERMAN ? ['Deutsch'] : []), 'Screen your inventory'];
 
   test('home: skip link, the top bar, then the two buttons of the first screen', async ({ page }) => {
     await page.goto('');
     expect(await press(page)).toBe('Skip to the content');
     expect(await press(page)).toBe('Taarpud');
     for (const name of BAR) expect(await press(page)).toBe(name);
-    expect(await press(page)).toBe('Scan your app list');
-    expect(await press(page)).toBe('Open an example in the scan');
+    expect(await press(page)).toBe('Screen your inventory');
+    expect(await press(page)).toBe('See the dashboard');
   });
 
   test('top bar: the sprint menu opens with the keyboard, Escape closes it and returns to it', async ({ page }) => {
@@ -156,7 +156,7 @@ test.describe('keyboard', () => {
     const bar = page.locator('.bp-nav');
     await expect(bar.locator(':is(a, summary):visible')).toHaveCount(3);
     await bar.locator('summary:visible').click();
-    for (const name of ['Shadow AI Scan', 'De-scoping sprint', 'Deal Unblocker', 'Crash-Test', 'Read the guide', ...(GERMAN ? ['Deutsch'] : [])]) {
+    for (const name of ['Shadow AI', 'De-scoping sprint', 'Deal Unblocker', 'Crash-Test', 'Read the AI register guide', ...(GERMAN ? ['Deutsch'] : [])]) {
       await expect(bar.getByRole('link', { name })).toBeVisible();
     }
     expect(await violations(page)).toEqual([]);
@@ -177,7 +177,10 @@ test.describe('keyboard', () => {
     for (const route of PAGES) {
       await page.goto(route);
       // roving buttons (tabindex -1) are reached with the arrow keys, see interactions.spec.ts
-      const total = await page.locator(':is(a[href], button, summary, [tabindex="0"]):not([tabindex="-1"]):visible').count();
+      const targets = page.locator(':is(a[href], button, input, select, summary, [tabindex="0"]):not([tabindex="-1"]):visible');
+      // the guide's contents stand open for readers without JavaScript and fold when the page wakes up: count what stays
+      let total = -1;
+      await expect.poll(async () => { const before = total; total = await targets.count(); return total === before; }, { intervals: [300] }).toBe(true);
       const seen = new Set<number>();
       for (let i = 0; i < total + 2; i++) {
         await page.keyboard.press('Tab');
@@ -196,7 +199,7 @@ test.describe('keyboard', () => {
 
 test('nothing is stored in the browser', async ({ page }) => {
   await page.goto('');
-  await page.getByRole('link', { name: 'Shadow AI Scan', exact: false }).first().click();
+  await page.getByRole('link', { name: 'Shadow AI', exact: false }).first().click();
   await expect(page).toHaveURL(/shadow-ai\/$/);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
 });
@@ -240,16 +243,16 @@ test('Manrope and IBM Plex Mono come from this site', async ({ page }) => {
 
 test('the scan and example buttons open the scan published with the site, in the same tab', async ({ page }) => {
   await page.goto('');
-  for (const [name, want] of [['Scan your app list', '/taarpud-site/scan/'], ['Open an example in the scan', '/taarpud-site/scan/#example']] as const) {
+  for (const [name, want] of [['Screen your inventory', '/taarpud-site/scan/'], ['Open the sample in Taarpud Scan', '/taarpud-site/scan/#example']] as const) {
     const links = await page.getByRole('link', { name }).evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('target')]));
     expect(links.length, name).toBeGreaterThan(0);
     for (const link of links) expect(link, name).toEqual([want, null]);
   }
 });
 
-for (const link of ['.bp-nav-scan', '.bp-contact-cta a[href$="#example"]']) {
+for (const [link, from] of [['.bp-nav-scan', 'guide/'], ['.dash-after a[href$="#example"]', '']] as const) {
   test(`${link}: the way into the scan is a full page load, not the site's router`, async ({ page }) => {
-    await page.goto('guide/');
+    await page.goto(from);
     await page.evaluate(() => ((window as unknown as { mark: number }).mark = 1));
     await page.locator(link).click();
     await expect(page).toHaveURL(/\/taarpud-site\/scan\/(#example)?$/);
@@ -257,16 +260,12 @@ for (const link of ['.bp-nav-scan', '.bp-contact-cta a[href$="#example"]']) {
   });
 }
 
-test('every sample result carries the best-effort line, English inside German pages', async ({ page }) => {
-  // home: the pictures of states 2 to 4 and the table; shadow AI: the opening picture, the rows and the still picture of
-  // each state of its story; a sprint: what leads there, the still picture of every step and the detailed figure
-  // (without WebGL, as here, the stills are what shows)
-  for (const [route, results] of [['', 4], ['de/', 4], ['shadow-ai/', 5], ['de/shadow-ai/', 5], ['de-scoping-sprint/', 8], ['de/de-scoping-sprint/', 8], ['deal-unblocker/', 8], ['crash-test/', 7]] as const) {
-    if (!shown(route)) continue;
+test('the marketing pages use their own sign-off wording', async ({ page }) => {
+  // the scan under scan/ has its own wording and is not one of these routes
+  for (const route of [...ROUTES.filter((r) => !r.startsWith('de/')), '404.html']) {
     await page.goto(route);
-    const lines = page.getByText('Best-effort engineering analysis — legal sign-off required', { exact: false }).filter({ visible: true });
-    await expect(lines, route).toHaveCount(results);
-    for (const line of await lines.all()) expect(await line.evaluate((e) => e.closest('[lang]')!.getAttribute('lang')), route).toBe('en');
+    expect(await page.locator('body').textContent(), route).not.toMatch(/best[- ]effort|sign-off required/i);
+    await expect(page.locator('.best-effort, .story-legal'), route).toHaveCount(0);
   }
 });
 
@@ -350,7 +349,7 @@ test('phone: the replay button stays one line, a count label stays under its num
 test('anchors of the old site still land on their section', async ({ page }) => {
   for (const [route, ids] of [
     ['', ['hub', 'bp-contact-h']],
-    ['shadow-ai/', ['bp-h1', 'bp-problem', 'bp-process', 'bp-example', 'bp-deliv', 'bp-pricing', 'bp-faq', 'bp-contact-h']],
+    ['shadow-ai/', ['bp-h1', 'bp-problem', 'bp-example', 'bp-pricing', 'bp-faq', 'bp-contact-h']],
     ...['de-scoping-sprint/', 'deal-unblocker/', 'crash-test/'].map(
       (r) => [r, ['bp-h1', 'bp-problem', 'bp-process', 'bp-example', 'bp-deliv', 'bp-pricing', 'bp-faq', 'bp-contact-h']] as const,
     ),

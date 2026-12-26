@@ -16,9 +16,11 @@ const TAG: Record<CellStatus, string> = { tbd: '', partial: 'tag-accent', blocki
 
 const statusOf = (c: Cell, s: MatrixState): CellStatus => (s === 'before' ? c.before : c.after);
 
-function Counter({ label, value, of, tone }: { label: string; value: number; of?: number; tone?: string }) {
+/** one count, with the sign its squares carry: the counts are the grid's legend */
+function Counter({ label, value, status, of, tone }: { label: string; value: number; status: CellStatus; of?: number; tone?: string }) {
   return (
     <div className={`rm-count ${tone ?? ''}`}>
+      <span className="rm-sw" data-s={status} aria-hidden="true">{GLYPH[status]}</span>
       <span className="rm-count-v mono">
         {value}
         {of != null && <span className="rm-count-of"> / {of}</span>}
@@ -99,18 +101,12 @@ export function ReadinessMatrix({ lang }: { lang: Lang }) {
       <div className="stage-body rm-body">
         <div className="rm-main">
           <div className="rm-counts" role="status" aria-live="polite">
-            <Counter label={answeredL} value={sum.answered} of={TOTAL} tone={state === 'after' ? 'is-good' : ''} />
-            <Counter label={partialL} value={sum.partial} />
-            <Counter label={blockingL} value={sum.blocking} tone={sum.blocking ? 'is-bad' : ''} />
-            <Counter label={tbdL} value={sum.tbd} />
-            <Counter label={gapsL} value={sum.gaps} tone={sum.gaps ? 'is-accent' : ''} />
+            <Counter status="answered" label={answeredL} value={sum.answered} of={TOTAL} tone={state === 'after' ? 'is-good' : ''} />
+            <Counter status="partial" label={partialL} value={sum.partial} />
+            <Counter status="blocking" label={blockingL} value={sum.blocking} tone={sum.blocking ? 'is-bad' : ''} />
+            <Counter status="tbd" label={tbdL} value={sum.tbd} />
+            <Counter status="gap" label={gapsL} value={sum.gaps} tone={sum.gaps ? 'is-accent' : ''} />
           </div>
-
-          <ul className="rm-legend" aria-hidden="true">
-            {(['answered', 'gap', 'partial', 'blocking', 'tbd'] as CellStatus[]).map((s) => (
-              <li key={s}><span className="rm-sw" data-s={s}>{GLYPH[s]}</span>{WORD[s]}</li>
-            ))}
-          </ul>
 
           <div className="rm-domains" ref={gridRef} role="group" aria-label={t('Group label')}>
             {DOMAINS.map((d) => {
@@ -177,6 +173,8 @@ export function ReadinessMatrix({ lang }: { lang: Lang }) {
             </div>
           </div>
 
+          <details className="rm-more">
+            <summary>{t('Bill of materials label')}</summary>
           <div className="rm-bom" aria-labelledby={bomId}>
             <div className="rm-bom-h">
               <span id={bomId} className="mono">ai-bom.cdx.json</span>
@@ -199,6 +197,7 @@ export function ReadinessMatrix({ lang }: { lang: Lang }) {
               })}
             </code></pre>
           </div>
+          </details>
         </aside>
       </div>
 

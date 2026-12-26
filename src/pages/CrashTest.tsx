@@ -4,7 +4,6 @@ import { copy } from '../content/copy';
 import { splitNote } from '../content/pages';
 import { observatoryLink } from '../data/site';
 import type { Lang } from '../i18n';
-import { BestEffort } from '../site/FindingRows';
 
 export function CrashTest({ lang }: { lang: Lang }) {
   const c = copy(lang, 'figures');
@@ -19,7 +18,6 @@ export function CrashTest({ lang }: { lang: Lang }) {
         node: (
           <>
             <ExploitReplay lang={lang} />
-            <BestEffort />
           </>
         ),
         notes: (

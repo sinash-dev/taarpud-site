@@ -3,13 +3,13 @@ import { expect, test, type Page } from '@playwright/test';
 import { shown } from './routes';
 import { SPRINT_STATES } from './sprints';
 
-const LEGAL = 'Best-effort engineering analysis — legal sign-off required';
-const INVENTED = 'Invented example. These apps, vendors and sources do not exist.';
+const SAMPLE = 'Sample data';
 const BASE = '/taarpud-site/';
 test.use({ launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
 test.describe.configure({ mode: 'parallel', timeout: 180_000 });
 
-const story = (page: Page) => page.locator('.story');
+/** the first pinned story of the page: on the home page the one of the four steps */
+const story = (page: Page) => page.locator('.story').first();
 const live = async (page: Page, route = '') => {
   await page.goto(route);
   await expect(story(page)).toHaveAttribute('data-renderer', 'webgl', { timeout: 30_000 });
@@ -38,7 +38,7 @@ for (const motion of ['no-preference', 'reduce'] as const) {
 /* ---------- 2. a collapsing toolbar changes the height only ---------- */
 /** where the heading of a state stands on the screen, scrolled so that the reader is at that state */
 const readAt = async (page: Page, state: number) => {
-  const heading = page.locator('.chapter').nth(state).locator('.chapter-text h3');
+  const heading = page.locator('.chapter').nth(state).locator('.chapter-text :is(h2, h3)');
   await heading.evaluate((h) => scrollTo({ top: h.getBoundingClientRect().top + scrollY - innerHeight * 0.6, behavior: 'instant' }));
   await page.waitForTimeout(500);
   return heading;
@@ -73,19 +73,10 @@ test('a new width may switch the layout, and the reader stays with the same step
   await page.setViewportSize({ width: 960, height: 560 });
   await page.waitForTimeout(1000);
   expect(await isLive(page)).toBe(false);
-  await expect(page.locator('.chapter').nth(3).locator('h3')).toBeInViewport();
+  await expect(page.locator('.chapter').nth(3).locator('h2')).toBeInViewport();
 });
 
-/* ---------- 3. findings are never read without their legal line ---------- */
-test('home: every chapter with sample findings says it is invented and needs sign-off, at the top of the page', async ({ page }) => {
-  await live(page);
-  for (const state of [2, 3, 4]) {
-    const read = await page.locator(`.chapter[data-ch="${state}"]`).ariaSnapshot();
-    expect(read, `state ${state}`).toContain(LEGAL);
-    expect(read, `state ${state}`).toContain(INVENTED);
-  }
-});
-
+/* ---------- 3. the lines under a picture are read with it ---------- */
 for (const route of Object.keys(SPRINT_STATES).filter((r) => r !== 'shadow-ai/')) {
   test(`${route}: the lines under the picture are read after the section's heading, and the picture stays on top`, async ({ page }) => {
     for (const [width, height] of [[1440, 900], [375, 812]] as const) {
@@ -105,7 +96,7 @@ for (const route of Object.keys(SPRINT_STATES).filter((r) => r !== 'shadow-ai/')
 for (const route of ['', 'crash-test/']) {
   test(`${route || 'home'}: reduced motion switched on later stops the moving pictures`, async ({ page }) => {
     await page.goto(route);
-    await page.locator('.story').scrollIntoViewIfNeeded();
+    await story(page).scrollIntoViewIfNeeded();
     await expect(story(page)).toHaveAttribute('data-renderer', 'webgl', { timeout: 30_000 });
     if (!route) {
       await page.locator('.hub-stage').scrollIntoViewIfNeeded();
@@ -118,10 +109,10 @@ for (const route of ['', 'crash-test/']) {
   });
 }
 
-/* ---------- 6. the detailed figures carry their legal line ---------- */
+/* ---------- 6. the detailed figures say their data is invented ---------- */
 for (const [route, words] of [
-  ['de-scoping-sprint/', ['Synthetic sample case.', LEGAL]], ['de/de-scoping-sprint/', ['Erfundener Beispielfall.', LEGAL]],
-  ['crash-test/', [LEGAL]], ['de/crash-test/', [LEGAL]],
+  ['de-scoping-sprint/', ['Sample data']], ['de/de-scoping-sprint/', ['Erfundener Beispielfall.']],
+  ['deal-unblocker/', ['Sample data']], ['crash-test/', ['Sample data']],
 ] as const) {
   if (!shown(route)) continue;
   test(`${route}: the detailed figure is marked`, async ({ page }) => {
@@ -154,7 +145,7 @@ for (const [width, height] of [[1440, 900], [375, 812]] as const) {
     await page.setViewportSize({ width, height });
     await live(page, '#how');
     await expect(story(page)).toHaveAttribute('data-progress', '1.00', { timeout: 10_000 });
-    await expect(page.locator('#how h3')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#how h2')).toBeInViewport({ ratio: 1 });
     // and again from elsewhere on the same page
     await page.evaluate(() => { history.replaceState(null, '', location.pathname); scrollTo(0, document.body.scrollHeight); });
     await page.evaluate(() => { location.hash = 'how'; });

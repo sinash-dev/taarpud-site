@@ -15,7 +15,7 @@ export interface SampleApp {
 const SPECIAL: Record<number, [string, AppState]> = {
   2: ['Payroll core', 'ai'],
   5: ['Legacy time tracking', 'unchecked'],
-  8: ['CallSense meeting analytics', 'flag'],
+  8: ['Meetivar meeting analytics', 'flag'],
   10: ['Helpdesk Cloud', 'ai'],
   13: ['Canteen ordering', 'unchecked'],
   15: ['Route planner', 'ask'],

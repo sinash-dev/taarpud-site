@@ -1,4 +1,4 @@
-/** The local preview build: both ways into the scan on the home page lead to the local scan. */
+/** The local preview build: the ways into the scan on the home page lead to the local scan. */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LANGS, langPath } from '../i18n';
 
@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 describe('home page of the preview build', () => {
-  it.each(LANGS)('%s: the scan buttons open the scan, the example buttons open its example', async (lang) => {
+  it.each(LANGS)('%s: the scan buttons open the scan, the example link opens its example', async (lang) => {
     vi.stubEnv('VITE_SCAN_URL', 'http://localhost:5180/');
     vi.resetModules();
     const { render } = await import('../entry-server');
@@ -18,10 +18,11 @@ describe('home page of the preview build', () => {
     const hrefs = (label: string) =>
       [...main.matchAll(/<a [^>]*?href="([^"]*)"[^>]*>([^<]*)<\/a>/g)].filter((a) => a[2] === label).map((a) => a[1]);
     const t = home(lang);
-    // the top bar, the scene and the closing screen
-    expect(hrefs(t.opening.button)).toEqual(Array(3).fill('http://localhost:5180/'));
-    // the example: scene and sample section, then the closing screen
-    expect(hrefs(t.sample.button)).toEqual(Array(2).fill('http://localhost:5180/#example'));
-    expect(hrefs(t.closing.second)).toEqual(['http://localhost:5180/#example']);
+    // the top bar, the opening, the dashboard and the closing screen
+    const scan = [...new Set([t.opening.button, t.dashboard.button, t.closing.button])].flatMap(hrefs);
+    expect(scan.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(scan)).toEqual(new Set(['http://localhost:5180/']));
+    // the example stands beside the dashboard
+    expect(hrefs(t.dashboard.second)).toEqual(['http://localhost:5180/#example']);
   }, 30_000); // loads the whole site afresh
 });

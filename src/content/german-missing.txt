@@ -1,0 +1,214 @@
+crash-test / Opening / Figure link
+crash-test / How the five days run / In hand label
+crash-test / How the five days run / Before we start in hand
+crash-test / How the five days run / Day 1 in hand
+crash-test / How the five days run / Days 2 and 3 in hand
+crash-test / How the five days run / Day 4 in hand
+crash-test / How the five days run / Day 5 in hand
+crash-test / What it costs / Paragraph
+crash-test / Why Taarpud / Heading
+crash-test / Why Taarpud / Point 1 title
+crash-test / Why Taarpud / Point 1 text
+crash-test / Why Taarpud / Point 2 title
+crash-test / Why Taarpud / Point 2 text
+crash-test / Why Taarpud / Point 3 title
+crash-test / Why Taarpud / Point 3 text
+crash-test / Questions / Q6
+crash-test / Questions / A6
+crash-test / Questions / Q7
+crash-test / Questions / A7
+de-scoping-sprint / Opening / Figure link
+de-scoping-sprint / The problem / Heading
+de-scoping-sprint / The problem / Paragraph
+de-scoping-sprint / The problem / Point 1 title
+de-scoping-sprint / The problem / Point 1 text
+de-scoping-sprint / The problem / Point 2 title
+de-scoping-sprint / The problem / Point 2 text
+de-scoping-sprint / The problem / Point 3 title
+de-scoping-sprint / The problem / Point 3 text
+de-scoping-sprint / How the five days run / In hand label
+de-scoping-sprint / How the five days run / Before we start in hand
+de-scoping-sprint / How the five days run / Day 1 in hand
+de-scoping-sprint / How the five days run / Day 2 in hand
+de-scoping-sprint / How the five days run / Day 3 in hand
+de-scoping-sprint / How the five days run / Day 4 in hand
+de-scoping-sprint / How the five days run / Day 5 in hand
+de-scoping-sprint / What it costs / Paragraph
+de-scoping-sprint / Why Taarpud / Heading
+de-scoping-sprint / Why Taarpud / Point 1 title
+de-scoping-sprint / Why Taarpud / Point 1 text
+de-scoping-sprint / Why Taarpud / Point 2 title
+de-scoping-sprint / Why Taarpud / Point 2 text
+de-scoping-sprint / Why Taarpud / Point 3 title
+de-scoping-sprint / Why Taarpud / Point 3 text
+de-scoping-sprint / Questions / Q5
+de-scoping-sprint / Questions / A5
+de-scoping-sprint / Questions / Q6
+de-scoping-sprint / Questions / A6
+de-scoping-sprint / Questions / Q7
+de-scoping-sprint / Questions / A7
+deal-unblocker / Opening / Figure link
+deal-unblocker / How the five days run / In hand label
+deal-unblocker / How the five days run / Before we start in hand
+deal-unblocker / How the five days run / Day 1 in hand
+deal-unblocker / How the five days run / Day 2 in hand
+deal-unblocker / How the five days run / Day 3 in hand
+deal-unblocker / How the five days run / Day 4 in hand
+deal-unblocker / How the five days run / Day 5 in hand
+deal-unblocker / What it costs / Paragraph
+deal-unblocker / Why Taarpud / Heading
+deal-unblocker / Why Taarpud / Point 1 title
+deal-unblocker / Why Taarpud / Point 1 text
+deal-unblocker / Why Taarpud / Point 2 title
+deal-unblocker / Why Taarpud / Point 2 text
+deal-unblocker / Why Taarpud / Point 3 title
+deal-unblocker / Why Taarpud / Point 3 text
+deal-unblocker / Questions / Q5
+deal-unblocker / Questions / A5
+deal-unblocker / Questions / Q6
+deal-unblocker / Questions / A6
+deal-unblocker / Questions / Q7
+deal-unblocker / Questions / A7
+home / Opening / Lead
+home / Opening / Offer line
+home / Opening / Second button
+home / Core line / Line
+home / Four steps / Step 1 title
+home / Four steps / Step 1 text
+home / Four steps / Step 1 outcome
+home / Four steps / Step 2 title
+home / Four steps / Step 2 text
+home / Four steps / Step 2 outcome
+home / Four steps / Step 3 title
+home / Four steps / Step 3 text
+home / Four steps / Step 3 outcome
+home / Four steps / Step 4 title
+home / Four steps / Step 4 text
+home / Four steps / Step 4 outcome
+home / Four steps / Outcome label
+home / Dashboard / Heading
+home / Dashboard / Lead
+home / Dashboard / Button
+home / Dashboard / Second link
+home / Dashboard / Sample tag
+home / Dashboard / Sign-off line
+home / Three stages / Heading
+home / Three stages / Lead
+home / Three stages / Stage 1 title
+home / Three stages / Stage 1 text
+home / Three stages / Stage 2 title
+home / Three stages / Stage 2 text
+home / Three stages / Stage 3 title
+home / Three stages / Stage 3 text
+home / Three stages / In-house title
+home / Three stages / In-house text
+home / Why it matters / Heading
+home / Why it matters / Lead
+home / Why it matters / Point 1 title
+home / Why it matters / Point 1 text
+home / Why it matters / Point 2 title
+home / Why it matters / Point 2 text
+home / Why it matters / Point 3 title
+home / Why it matters / Point 3 text
+home / Why it matters / Stake line
+home / Why it matters / Frameworks heading
+home / Why it matters / Frameworks
+home / Why it matters / Board label
+home / Why it matters / Board line
+home / Expert sprints / Lead
+home / Expert sprints / Item 1 price
+home / Expert sprints / Item 2 price
+home / Expert sprints / Item 3 price
+home / Expert sprints / Item 4 price
+home / Expert sprints / Price note
+shadow-ai / Opening / Lead
+shadow-ai / Three applications / Heading
+shadow-ai / Three applications / Lead
+shadow-ai / Three applications / Sample tag
+shadow-ai / Three applications / Case 1 title
+shadow-ai / Three applications / Case 1 application
+shadow-ai / Three applications / Case 1 origin
+shadow-ai / Three applications / Case 1 status
+shadow-ai / Three applications / Case 1 text
+shadow-ai / Three applications / Case 1 reason
+shadow-ai / Three applications / Case 1 question
+shadow-ai / Three applications / Case 2 title
+shadow-ai / Three applications / Case 2 application
+shadow-ai / Three applications / Case 2 origin
+shadow-ai / Three applications / Case 2 status
+shadow-ai / Three applications / Case 2 text
+shadow-ai / Three applications / Case 2 reason
+shadow-ai / Three applications / Case 2 question
+shadow-ai / Three applications / Case 3 title
+shadow-ai / Three applications / Case 3 application
+shadow-ai / Three applications / Case 3 origin
+shadow-ai / Three applications / Case 3 status
+shadow-ai / Three applications / Case 3 text
+shadow-ai / Three applications / Case 3 reason
+shadow-ai / Three applications / Case 3 question
+shadow-ai / Three applications / Reason label
+shadow-ai / Three applications / Question label
+shadow-ai / Three applications / Closing line
+shadow-ai / Three applications / Board label
+shadow-ai / Three applications / Board line
+shadow-ai / Why it gets missed / Point 3 title
+shadow-ai / Why it gets missed / Point 3 text
+shadow-ai / Why it gets missed / Point 4 title
+shadow-ai / Why it gets missed / Point 4 text
+shadow-ai / What we do differently / Heading
+shadow-ai / What we do differently / Lead
+shadow-ai / What we do differently / Point 1 title
+shadow-ai / What we do differently / Point 1 text
+shadow-ai / What we do differently / Point 2 title
+shadow-ai / What we do differently / Point 2 text
+shadow-ai / What we do differently / Point 3 title
+shadow-ai / What we do differently / Point 3 text
+shadow-ai / What we do differently / Point 4 title
+shadow-ai / What we do differently / Point 4 text
+shadow-ai / Offers / Lead
+shadow-ai / Offers/Free screening / Name
+shadow-ai / Offers/Free screening / Price
+shadow-ai / Offers/Free screening / Paragraph
+shadow-ai / Offers/Free screening / Included 1
+shadow-ai / Offers/Free screening / Included 2
+shadow-ai / Offers/Free screening / Included 3
+shadow-ai / Offers/Free screening / Limit
+shadow-ai / Offers/Free screening / Button
+shadow-ai / Offers/Full service / Name
+shadow-ai / Offers/Full service / Price
+shadow-ai / Offers/Full service / Paragraph
+shadow-ai / Offers/Full service / Included 1
+shadow-ai / Offers/Full service / Included 2
+shadow-ai / Offers/Full service / Included 3
+shadow-ai / Offers/Full service / Included 4
+shadow-ai / Offers/Full service / Included 5
+shadow-ai / Offers/Full service / Button
+shadow-ai / Offers/Continuous watch / Name
+shadow-ai / Offers/Continuous watch / Label
+shadow-ai / Offers/Continuous watch / Price
+shadow-ai / Offers/Continuous watch / Paragraph
+shadow-ai / Offers/Continuous watch / Button
+shadow-ai / Questions / Q6
+shadow-ai / Questions / A6
+shadow-ai / Questions / Q7
+shadow-ai / Questions / A7
+shared / Sample / Tag
+shared / Sample / Block caption
+shared / Sample / Inventory caption
+shared / Sample / Classified caption
+shared / Sample / Questions caption
+shared / Sample / Register caption
+shared / Status words / Prohibited
+shared / Status words / High-risk
+shared / Status words / Contains AI
+shared / Status words / Open question
+shared / Status words / Not assessed
+shared / Status words / No AI
+shared / Picture labels / On register
+shared / Picture labels / Not on register
+shared / Picture labels / Origin vendor
+shared / Picture labels / Origin in-house
+shared / Picture labels / Legend
+shared / Picture labels / Scroll
+shared / Picture labels / Filter
+shared / Picture labels / Application list

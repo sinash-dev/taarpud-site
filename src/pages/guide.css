@@ -1,0 +1,186 @@
+/*
+ * The guide as a reference work: a dark head with ten blocks, one column of about 68 characters, hairlines instead of boxes.
+ * In the main style sheet (registry.ts imports it), so every rule starts at a class of the guide.
+ */
+
+/* ---------- head ---------- */
+.g-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-7); margin-top: var(--space-6); }
+.g-lead { flex: 1 1 24rem; max-width: 34ch; margin: 0; font-size: var(--fs-lead); line-height: 1.5; color: rgba(255, 255, 255, 0.92); }
+.g-aid { margin: var(--space-3) 0 0; text-align: right; font: 700 14px/1.4 var(--font-sans); color: rgba(255, 255, 255, 0.8); }
+.g-row { display: flex; align-items: flex-end; gap: 2px; }
+.g-row a { display: block; width: 46px; color: rgba(255, 255, 255, 0.78); text-align: center; text-decoration: none; font: 600 13px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
+.g-row a:hover, .g-row a[data-here] { color: #fff; text-decoration: none; }
+.g-row .g-cube { width: 46px; height: auto; transition: transform var(--dur-2) var(--ease-out); }
+.g-row a:hover .g-cube { transform: translateY(-4px); }
+.g-row .g-cube g { stroke: #fff; }
+
+/* ---------- contents ---------- */
+.g-cube { overflow: visible; }
+.g-cube g { stroke: #fff; }
+.guide-toc summary { list-style: none; cursor: pointer; }
+.guide-toc summary::-webkit-details-marker { display: none; }
+.guide-toc ul { list-style: none; margin: 0; padding: 0; font-size: var(--fs-label); line-height: 1.4; }
+.guide-toc li { margin: 0; }
+.guide-toc a { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.guide-toc a:hover { color: var(--blue); text-decoration: underline; }
+.g-list > li > a { min-height: 44px; padding: 3px 0; }
+.g-list > li > a .g-cube { flex: none; width: 24px; height: auto; }
+.g-list > li > a .g-cube g { stroke: var(--blue); }
+.guide-toc ul ul { margin: 0 0 var(--space-2); padding-left: 34px; }
+.guide-toc ul ul a { padding: 5px 0; font-weight: 500; color: var(--muted); }
+/* the sections of the part being read; all of them until the script knows where the reader is */
+.guide-toc[data-live] li:not([data-here]) > ul { display: none; }
+.guide-toc li[data-here] > a { font-weight: 800; }
+.guide-toc a[aria-current] { color: var(--blue); font-weight: 800; }
+.guide-toc ul ul a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+
+/* ---------- reading column ---------- */
+.guide-body { min-width: 0; font-size: 17px; line-height: 1.65; overflow-wrap: break-word; }
+.guide-body :is(p, ul, ol, dl) { max-width: 36.5rem; }
+.guide-body a:not(.bp-btn) { text-underline-offset: 0.2em; }
+.g-h { display: flex; align-items: baseline; gap: var(--space-3); max-width: 36.5rem; }
+.g-h h2 { margin: 0; font-size: clamp(27px, 3.2vw, 36px); }
+.g-h h3 { margin: 0; font-size: 21px; line-height: 1.3; }
+.g-h[data-level='h2'] { margin: var(--space-3) 0 var(--space-5); }
+.g-h[data-level='h3'] { margin: var(--space-7) 0 var(--space-3); }
+.g-h[data-level='h2'] + .g-h { margin-top: 0; }
+.g-h h2 { scroll-margin-top: 56px; }
+/* a part begins: a long pause, a hairline and its block in the row of ten */
+.g-strip { width: 240px; max-width: 100%; height: auto; margin: var(--space-8) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line-strong); box-sizing: content-box; }
+.g-strip g { stroke: var(--blue); }
+.g-anchor { flex: none; min-width: 24px; text-align: center; font: 600 18px/1.3 var(--font-sans); text-decoration: none; opacity: 0; }
+.g-h:hover .g-anchor, .g-anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .g-anchor { opacity: 1; } }
+.g-toast { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 50; margin: 0; font: 700 14px/1.2 var(--font-sans); color: #fff; }
+.g-toast:not(:empty) { padding: 12px 18px; border-radius: 2px; background: var(--ink); }
+
+.guide-body ol { padding-left: 1.6em; }
+.guide-body ol > li::marker { color: var(--blue); font-weight: 800; }
+.guide-body ul > li::marker { color: var(--blue); }
+.guide-body li { margin-bottom: 0.5em; padding-left: 0.2em; }
+.guide-body .g-group { margin: var(--space-5) 0 var(--space-2); }
+.g-action { margin: var(--space-5) 0; }
+.guide-body .bp-btn { text-decoration: none; }
+
+/* the line for the board: large, between two hairlines */
+.g-board { max-width: 36.5rem; margin: var(--space-6) 0; padding: var(--space-5) 0; border-block: 1px solid var(--line-strong); }
+.g-board blockquote { margin: 0; }
+.g-board p { margin: 0 0 var(--space-3); font: 700 clamp(21px, 2.4vw, 27px)/1.35 var(--font-sans); letter-spacing: -0.025em; color: var(--blue); text-wrap: balance; }
+/* a text to send: a sheet, the one surface of the page to work with */
+.g-template { display: flex; flex-direction: column; max-width: 36.5rem; margin: var(--space-4) 0 var(--space-6); padding: var(--space-5) var(--space-6); border: 1px solid var(--line-strong); border-radius: 2px; box-shadow: 8px 8px 0 #dbe2fb; color: var(--ink); font-size: 16px; }
+.g-template blockquote { margin: 0; }
+.g-template blockquote p { margin: 0 0 12px; }
+.g-gap { color: var(--blue); font-weight: 700; }
+.guide .copy-btn { align-self: flex-start; min-height: 40px; padding: 6px 18px; border: 1px solid var(--blue); border-radius: 2px; background: #fff; color: var(--blue); font: 700 14px/1.2 var(--font-sans); }
+.guide .copy-btn:hover { background: var(--blue); color: #fff; }
+.guide .copy-btn:active { transform: translateY(2px); }
+
+/* invented examples: drawn between broken lines, like a construction drawing */
+.g-example { margin-top: var(--space-7); border-block: 1px dashed var(--blue); padding-block: var(--space-5) var(--space-3); }
+.g-example > .g-h[data-level='h3'] { margin-top: 0; }
+.guide-body .g-note { color: var(--blue); font: 700 14px/1.5 var(--font-sans); }
+
+/* questions: a quiet list */
+.g-qa { margin: 0 0 var(--space-5); }
+.g-qa > div { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.g-qa dt { font-weight: 700; color: var(--ink); }
+.g-qa dd { margin: var(--space-1) 0 0; }
+
+.guide-body .g-check { list-style: none; padding: 0; }
+.guide-body .g-check li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.g-check label { display: flex; align-items: flex-start; gap: 14px; padding: 9px 0; cursor: pointer; }
+.g-check input { flex: none; width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--blue); }
+
+/* ---------- tables ---------- */
+.guide-body table { width: 100%; margin: var(--space-3) 0 var(--space-6); border-collapse: collapse; font-size: 15px; line-height: 1.5; text-align: left; }
+.guide-body :is(th, td) { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.guide-body :is(th, td):last-child { padding-right: 0; }
+.guide-body thead :is(th, td) { border-bottom: 2px solid var(--ink); font-size: 14px; color: var(--ink); vertical-align: bottom; }
+.guide-body tbody th { font-weight: 700; color: var(--ink); }
+/* the matrix: the roles read upwards, so ten columns fit without a frame to scroll */
+.guide-body .g-matrix :is(th, td) { padding: 9px 2px; text-align: center; }
+.guide-body .g-matrix :is(th, td):first-child { width: 38%; padding-right: 12px; text-align: left; }
+.g-matrix thead th:not(:first-child) span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.g-matrix td { color: var(--muted); }
+.g-matrix td[data-mark='A'] { color: var(--blue); font-weight: 800; }
+.g-matrix td[data-mark='R'] { color: var(--ink); font-weight: 800; }
+
+/* ---------- narrow: the contents are a bar that opens, the tables stack ---------- */
+@media screen and (max-width: 959px) {
+  .guide-toc { position: sticky; top: var(--header-h); z-index: 40; margin-bottom: var(--space-5); }
+  /* the bar runs from edge to edge, its words start where the text starts */
+  .guide-toc::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background: #fff; border-bottom: 1px solid var(--line-strong); }
+  .bp-simple-main .guide { padding-top: 0; }
+  .guide-toc summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 0; font: 800 14px/1.3 var(--font-sans); color: var(--blue); }
+  .guide-toc summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-left: auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .guide-toc details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .guide-toc summary > span:first-child { flex: none; }
+  .g-where { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; color: var(--muted); }
+  .g-list { position: absolute; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); max-height: calc(100vh - var(--header-h) - 80px); max-height: calc(100dvh - var(--header-h) - 80px); overflow: auto; overscroll-behavior: contain; padding: 0 var(--gutter) var(--space-4) !important; background: #fff; border-bottom: 2px solid var(--blue); }
+  .guide-toc ul ul a { padding: 9px 0; }
+  .guide-body .g-h h2 { scroll-margin-top: 104px; }
+  .guide-body .g-h h3 { scroll-margin-top: 48px; }
+  .g-row a, .g-row .g-cube { width: calc((100vw - 2 * var(--gutter) - 18px) / 10); max-width: 46px; }
+}
+@media screen and (max-width: 719px) {
+  .g-aid { text-align: left; }
+  .g-template { padding: var(--space-4); box-shadow: 5px 5px 0 #dbe2fb; margin-right: 5px; }
+  .guide-body table, .guide-body :is(.g-stack, .g-matrix) :is(tbody, tr, th, td) { display: block; width: 100%; }
+  .guide-body :is(.g-stack, .g-matrix) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .guide-body :is(.g-stack, .g-matrix) { border-top: 2px solid var(--ink); }
+  .guide-body :is(.g-stack, .g-matrix) tr { padding: var(--space-3) 0; border-bottom: 1px solid var(--line-strong); }
+  .guide-body :is(.g-stack, .g-matrix) :is(th, td) { padding: 3px 0; border: 0; }
+  .g-stack td::before { content: attr(data-label); display: block; font: 700 13px/1.5 var(--font-sans); color: var(--muted); }
+  /* one entry for each task, the nine roles in two columns under it */
+  .guide-body .g-matrix tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-5); }
+  .guide-body .g-matrix :is(th, td):first-child { grid-column: 1 / -1; width: 100%; }
+  .guide-body .g-matrix td { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; white-space: nowrap; }
+  .g-matrix td::before { content: attr(data-label); min-width: 0; font-weight: 500; color: var(--muted); text-align: left; white-space: normal; }
+}
+
+/* ---------- a phone: a part is its title until it is opened; paper has everything ---------- */
+.g-h h2 button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.g-h h2 button::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: auto; border: solid var(--blue); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.g-h h2 button[aria-expanded='true']::after { transform: translateY(2px) rotate(225deg); }
+.g-h:has(h2 button) h2 { flex: 1; min-width: 0; }
+@media screen and (max-width: 719px) {
+  .g-part[data-folded] > .g-sec:not(:first-child), .g-part[data-folded] > .g-sec > :not(.g-h) { display: none; }
+  .g-part[data-folded] { border-top: 1px solid var(--line-strong); }
+  .g-part[data-folded] .g-h { margin: 0; padding-block: 10px; }
+  .g-part[data-folded] .g-h h2 { font-size: 21px; line-height: 1.3; }
+  .g-part[data-folded] .g-anchor { display: none; }
+}
+
+/* ---------- wide: contents beside the text ---------- */
+@media screen and (min-width: 960px) {
+  .guide { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); column-gap: var(--space-8); align-items: start; }
+  .guide-toc { position: sticky; top: calc(var(--header-h) + 16px); }
+  .guide-toc summary { pointer-events: none; margin-bottom: var(--space-3); font: 800 15px/1.4 var(--font-sans); color: var(--ink); }
+  .g-where { display: none; }
+  .g-list { max-height: calc(100vh - var(--header-h) - 88px); overflow: auto; padding: 4px 4px 4px 2px !important; }
+  /* open before and without the script */
+  .guide-toc details::details-content { content-visibility: visible; display: block; }
+}
+
+/* ---------- paper ---------- */
+@media print {
+  .bp:has(.guide) :is(.bp-nav, .bp-contact, .skip, .guide-toc, .copy-btn, .g-anchor, .g-action, .g-strip, .g-blocks, .g-toast) { display: none !important; }
+  .bp:has(.guide) .bp-head { margin: 0 0 12pt; padding: 0; background: none; }
+  .bp:has(.guide) :is(.bp-head h1, .g-lead) { color: #000; }
+  .bp:has(.guide) .bp-wrap { max-width: none; padding: 0; }
+  .bp:has(.guide) .bp-simple-main { padding: 0; }
+  .guide-body { font-size: 10.5pt; line-height: 1.5; }
+  .guide-body :is(p, ul, ol, dl), .g-h, .g-board, .g-template { max-width: none; }
+  .guide-body .g-h[data-level='h2'] { margin-top: 20pt; padding-top: 8pt; border-top: 2pt solid var(--blue); }
+  .guide-body .g-h { break-after: avoid; }
+  .guide-body tr, .g-check li, .g-board, .g-template, .g-qa > div { break-inside: avoid; }
+  .g-template { box-shadow: none; }
+  .guide-body table { font-size: 9pt; }
+  /* the checklist on its own page, in two columns */
+  .g-sheet { break-before: page; columns: 2; column-gap: 24pt; font-size: 9.5pt; line-height: 1.35; }
+  .g-sheet .g-h { column-span: all; margin-top: 0; }
+  .g-sheet .g-check label { padding: 3pt 0; gap: 8pt; }
+  .g-sheet .g-check input { width: 10pt; height: 10pt; margin-top: 1pt; }
+  .guide-body .g-sheet .g-group { margin: 0 0 2pt; break-after: avoid; }
+  .g-sheet .g-check { margin-bottom: 10pt; break-inside: avoid; }
+}

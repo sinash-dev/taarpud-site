@@ -56,7 +56,7 @@
 - Heading: Beyond the list of tools: what the AI in them does
 - Lead: Discovery tools show that an application is in use. The EU AI Act asks which feature, for which purpose, in which risk class.
 - Point 1 title: Bought software: read at the source
-- Point 1 text: We find AI where vendors describe it, in their own documentation, down to the single feature. A person verifies each finding.
+- Point 1 text: We find AI where vendors describe it, in their own documentation, down to the single feature. Every finding shows its source and whether a person has confirmed it.
 - Point 2 title: In-house tools: asked in plain words
 - Point 2 text: Owners give no legal opinion. They say whether the tool learns from data, what it is used for and whether it affects decisions about people.
 - Point 3 title: Classified by rules

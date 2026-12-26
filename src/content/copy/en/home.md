@@ -17,7 +17,7 @@
 
 ## Four steps
 - Step 1 title: Start with the inventory you already have
-- Step 1 text: Import the Excel or CSV export you already have. Taarpud proposes the columns for application, vendor, owner and identifier, and you confirm them on one screen. Mark the tools your own teams built. There is no connector to approve and nothing to install.
+- Step 1 text: Import the Excel or CSV export you already have. Taarpud proposes the columns for application, vendor, owner and identifier, and you can change any of them. Mark the tools your own teams built. There is no connector to approve and nothing to install.
 - Step 1 outcome: Your portfolio, bought and built, ready to assess.
 - Step 2 title: Your EU AI Act exposure, red flags first
 - Step 2 text: An add-on that ranks applicants, a forecast your own team built, an assistant that drafts emails: the EU AI Act treats them very differently. Taarpud classifies each AI use and puts those that need a decision at the top.
@@ -43,8 +43,8 @@
 - Lead: Ask a language model for a risk class twice and you may get two answers. No compliance officer can sign that.
 - Stage 1 title: AI reads the documentation
 - Stage 1 text: Product pages, help articles, release notes: AI does the reading no team has time for and records where each statement stands.
-- Stage 2 title: An analyst verifies the finding
-- Stage 2 text: A person opens the source and confirms or rejects it. Every vendor finding is checked this way.
+- Stage 2 title: A person confirms the finding
+- Stage 2 text: A person opens the source and confirms or rejects it. Every finding shows its source and whether a person has confirmed it.
 - Stage 3 title: A rule engine classifies the use
 - Stage 3 text: Fixed rules for the EU AI Act assign the risk class. The same facts always give the same result.
 - In-house title: And the tools you built yourselves?

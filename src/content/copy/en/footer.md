@@ -8,7 +8,7 @@
 - Text when no booking link is set: Send us an email and we will suggest times for a call.
 
 ## Statements
-- Position line: AI reads, people verify, rules classify. Every finding shows its evidence.
+- Position line: AI reads, people confirm, rules classify. Every finding shows its source and whether a person has confirmed it.
 - Privacy line: The self-service screening runs in your browser. Your inventory is not uploaded.
 - Not legal advice: Taarpud provides governance analysis, not legal advice. We work alongside your counsel.
 

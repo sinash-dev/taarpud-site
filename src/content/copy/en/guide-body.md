@@ -258,22 +258,20 @@ Add what you find as ordinary rows with an identifier. For in-house tools, put y
 ### How Taarpud reaches a result
 
 1. **AI reads.** It works through vendor documentation at a scale no team can manage and proposes facts: this product has this function, described on this page.
-2. **An analyst verifies.** A person compares each finding with the source before it enters the library.
+2. **A person confirms.** A finding counts as "Known" only after a person has compared it with the source. Until then it is marked "Indicated".
 3. **Rules classify.** A rule engine for the EU AI Act turns the facts into a class. The same facts always give the same result.
 
-For in-house applications the facts come from targeted questions to the application owner and the BPO. The same rules classify both. No AI model runs while you screen: the library and the rules are already in the page.
+For in-house applications the facts come from targeted questions to the application owner and the BPO. The same rules classify both. No AI model runs while you screen: the library, a product catalogue and the rules are already in the page.
 
 ### Run your first screening
 
 The self-service screening, Taarpud Scan, runs in your browser without an account and is free for up to 25 applications. For a larger inventory, ask us for a price.
 
 1. Open [Taarpud Scan](/scan/) and drop your file on "Import your application inventory", or press "Choose a file".
-2. Check the field mapping. If you only see a summary, press "Change the field mapping". Columns that were not recognised are yours to map; identifier, name and vendor matter most.
-3. Set the "Date the scan refers to". It appears in the files you export.
-4. Settle what the page asks. For duplicates, choose "Keep both", "Keep all" or a single row.
-5. Enter your name and press "Start the screening". The name is recorded as the person who confirmed the columns.
-6. Open "Coverage of your inventory" first, then read the figures and the red flags.
-7. Press "Save scan". The browser keeps nothing by itself.
+2. The page recognises the columns and shows the result at once. "How we read your file" tells you what it understood and which rows it left out.
+3. If a column was read wrongly, press "Change the field mapping". Identifier, name and vendor matter most. There you can also set the "Date the scan refers to" and your name, which appear in the files you export.
+4. Open "Coverage of your inventory" first, then read the figures and the red flags.
+5. Press "Save scan". The browser keeps nothing by itself.
 
 To see a finished result first, choose "Open the invented example". One of the three sample inventories shows typical data problems.
 
@@ -291,9 +289,9 @@ Do this for harmless tools as well, because a "No" with name and date is evidenc
 
 ### Coverage: read this first
 
-The screening tells you how many of your applications it found in the library of verified products. If that is less than half, a notice above the figures says so. Applications outside the library appear as "Not checked". They may well contain AI.
+The library of products a person has checked is being built up. For applications outside it, fixed rules read the words of your own inventory and compare name and vendor with a product catalogue. What they find is marked "Indicated": no person has confirmed it yet, and a notice above the figures says how many findings that concerns.
 
-The public library is being built up, and each entry has to pass verification first. A first run on your own inventory can therefore show most or all applications as "Not checked". Three ways to close the gap:
+"No sign of AI" means that name, vendor and description gave no hint. The application may still contain AI. Three ways to close the gap:
 
 - ask the BPO, with the questions the page prepares for bought applications as well
 - correct vendor and product names, because internal nicknames prevent a match. If the page suggests a product, confirm it with "Yes, this is the product"
@@ -328,7 +326,8 @@ One application can appear in several figures, so do not add them up.
 | "Contains AI" | AI is present, no red flag from the known facts | Register it, check transparency duties |
 | "No AI feature found in the vendor's documentation" | A person read the vendor's pages on the date shown | Register the result with that date and screen again later |
 | "The name suggests AI: check it" | A word in the name or description is only a hint | If it means nothing, press "The name does not mean AI". Otherwise ask the vendor or the BPO |
-| "Not checked" | No verified evidence yet | Ask the BPO or have it researched |
+| "No sign of AI in your inventory" | Your inventory gave no hint; this is no proof | Ask the BPO if you need certainty |
+| "Not checked" | No evidence yet | Ask the BPO or have it researched |
 
 Look for "AI found, not declared in your inventory": it is the finding that justifies the exercise in front of your sponsor.
 
@@ -689,6 +688,7 @@ Enterprise customers ask their suppliers about models, data, oversight and class
 |---|---|---|
 | "Known" | A person checked the fact against the vendor's own page. Link and date are shown | Function and vendor information |
 | "Confirmed" | A person who typed the name shown answered a question or confirmed the red flag | Actual use, in-house applications |
+| "Indicated" | Fixed rules read it from your inventory or our product catalogue. No person has confirmed it | A first overview, and the questions to ask |
 | "Not checked" | No confirmation. A hint from a name, an entry in your own file or a "Not sure" remains here | The next question to ask |
 
 If a BPO states "no AI" for an application outside the library, the statement is recorded with the name, and the application stays "Not checked".

@@ -4,7 +4,7 @@
  * scripts, without motion, and when the script never arrives. No canvas: 42 blocks as SVG.
  */
 import { useEffect, useState } from 'react';
-import { UI } from '../../content/ui';
+import { words } from '../../content/pages';
 import type { Lang } from '../../i18n';
 import { prefersReducedMotion } from '../../lib/util';
 import { Blocks } from './Picture';
@@ -24,7 +24,7 @@ const VIEW: Box = {
 };
 
 export function RegisterPicture({ lang }: { lang: Lang }) {
-  const ui = UI[lang];
+  const w = words(lang);
   const [p, setP] = useState(END);
   const [run, setRun] = useState(false);
   useEffect(() => {
@@ -44,12 +44,12 @@ export function RegisterPicture({ lang }: { lang: Lang }) {
   }, []);
   return (
     <>
-      <p className="bp-group">{ui.bought}</p>
+      <p className="bp-group">{w.notOnRegister}</p>
       <div className="reg-live" data-progress={p.toFixed(2)} data-run={run || undefined}>
         <Blocks frame={REGISTER_SCENE.frame(p)} box={VIEW} />
       </div>
-      <p className="bp-group">{ui.built}</p>
-      <p className="bp-block">{ui.oneApp}</p>
+      <p className="bp-group">{w.onRegister}</p>
+      <p className="bp-block">{w.block}</p>
     </>
   );
 }

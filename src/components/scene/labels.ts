@@ -40,3 +40,21 @@ export function arrange(wishes: readonly Wish[], bounds: Box): (Spot | null)[] {
     return { x: best.x, y: best.y };
   });
 }
+
+/** Labels in one row: each as near its wished x as it can stand, in the order of the wishes, inside left..right. */
+export function spread(wishes: readonly { x: number; w: number }[], left: number, right: number): number[] {
+  const order = wishes.map((_, i) => i).sort((a, b) => wishes[a].x - wishes[b].x);
+  const out: number[] = [];
+  let edge = left - GAP;
+  for (const i of order) {
+    out[i] = Math.max(wishes[i].x, edge + GAP);
+    edge = out[i] + wishes[i].w;
+  }
+  // what ran over the right end moves back, and takes its neighbours with it
+  edge = right + GAP;
+  for (const i of [...order].reverse()) {
+    out[i] = Math.min(out[i], edge - GAP - wishes[i].w);
+    edge = out[i];
+  }
+  return out;
+}

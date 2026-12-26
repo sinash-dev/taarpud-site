@@ -34,6 +34,9 @@ export const visibleTexts = (page: Page) =>
       // the pinned picture covers only its own story's texts, which scroll under it
       // (the lines under the picture lie on it, after the texts in the page)
       if (cover && !el.closest('.story-stage, .story-foot') && stage!.parentElement!.contains(el)) clip.top = Math.max(clip.top, cover.bottom);
+      // on a narrow screen the guide's contents bar is opaque and stays on top; its text scrolls under it
+      const contents = innerWidth < 960 && el.closest('.guide-body') ? document.querySelector('.guide-toc') : null;
+      if (contents) clip.top = Math.max(clip.top, contents.getBoundingClientRect().bottom);
       const range = document.createRange();
       range.selectNodeContents(n);
       elements.push(el);

@@ -1,21 +1,24 @@
-/** A white section: the heading at the left, what it says beside it, and the points side by side, all open. */
+/** Three points as free text in large type: no cards, a hairline between them. */
 import type { ReactNode } from 'react';
 
-export function Points({ headingId, heading, text, points, children }: {
+export function Points({ headingId, heading, text, points, tone = 'white', picture }: {
   headingId: string;
   heading: string;
-  text: string;
+  text?: string;
   points: { title: string; body: string }[];
-  children?: ReactNode;
+  /** `white` reads down the page, `blue` leads into the pinned scene */
+  tone?: 'white' | 'blue';
+  /** a picture of blocks beside the points; without one the titles stand beside their texts */
+  picture?: ReactNode;
 }) {
   return (
-    <section className="bp-points" data-tone="white" aria-labelledby={headingId}>
+    <section className="bp-points sp-says" data-tone={tone} data-picture={picture ? 'true' : undefined} aria-labelledby={headingId}>
       <div className="bp-wrap">
-        <div className="bp-split">
+        <div className="sp-says-head">
           <h2 id={headingId} className="bp-h2">{heading}</h2>
-          <p className="bp-intro">{text}</p>
+          {text && <p className="bp-intro">{text}</p>}
         </div>
-        <ul className="bp-point-list" data-n={points.length}>
+        <ul>
           {points.map((p) => (
             <li key={p.title}>
               <h3>{p.title}</h3>
@@ -23,7 +26,7 @@ export function Points({ headingId, heading, text, points, children }: {
             </li>
           ))}
         </ul>
-        {children}
+        {picture && <div className="sp-says-picture">{picture}</div>}
       </div>
     </section>
   );

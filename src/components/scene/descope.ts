@@ -65,6 +65,8 @@ const TILE = { w: 0.64, h: 1 };
 const AWAY: Spot = { x: 7.2, z: 4.6 };
 /** how thick its plate is once it is out of the high-risk area */
 const THIN = 0.2;
+/** how high it is lifted on the way out */
+const LIFT = 3.2;
 /** the two that stay, side by side and touching: one common ground */
 const JOINED: readonly Spot[] = [{ x: -PLATE.w / 2, z: HOMES[0].z }, { x: PLATE.w / 2, z: HOMES[1].z }];
 /** the set closes its ranks: a narrower pitch than on the separate components */
@@ -182,11 +184,13 @@ function cut(t: number): Block[] {
   const h = mix(PLATE.h, THIN, sink);
   const x = mix(HOMES[MOVED].x, AWAY.x, move);
   const z = mix(HOMES[MOVED].z, AWAY.z, move);
+  // it is lifted out of the system and set down apart: the one thing that leaves the ground on this page
+  const up = LIFT * Math.sin(Math.PI * move);
   return a.map((from, i) => {
-    if (i === MOVED) return { ...blend(from, b[i], fade), x, z, h };
+    if (i === MOVED) return { ...blend(from, b[i], fade), x, z, h, y: up };
     const k = i - COMPONENTS;
     if (i < COMPONENTS || ownerOf(k) !== MOVED) return from;
-    return { ...blend(from, b[i], fade), x: x + LOCAL[k].x, z: z + LOCAL[k].z, y: h };
+    return { ...blend(from, b[i], fade), x: x + LOCAL[k].x, z: z + LOCAL[k].z, y: h + up };
   });
 }
 

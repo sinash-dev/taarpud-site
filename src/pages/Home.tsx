@@ -1,45 +1,46 @@
-/** The scene (42 blocks, 42 apps), one invented result on white, the sprints. */
+/**
+ * The opening and four steps over the block scene, the dashboard, the three stages, why it matters, why us, the sprints.
+ * Dark and white alternate.
+ */
+import { Dashboard } from '../components/dashboard/Dashboard';
 import { LogoHub } from '../components/LogoHub';
+import { BoardLine } from '../components/page/BoardLine';
+import { Stages } from '../components/page/Stages';
 import { HomeStory } from '../components/scene/HomeStory';
 import { home } from '../content/pages';
-import { exampleHref } from '../data/site';
 import type { Lang } from '../i18n';
-import { BestEffort, FindingRows } from '../site/FindingRows';
-import { extProps } from '../site/links';
 import { Page } from '../site/Page';
+import '../components/page/sprint.css';
+import '../components/page/sales.css';
 
 export function Home({ lang }: { lang: Lang }) {
   const t = home(lang);
-  const example = { href: exampleHref(), ...extProps(exampleHref()) };
   return (
     <Page lang={lang} page="/">
       <HomeStory lang={lang} />
 
-      <section className="bp-sample" id="result" data-tone="white" aria-labelledby="sample-h">
+      <Dashboard lang={lang} text={t.dashboard} />
+
+      <Stages lang={lang} {...t.stages} />
+
+      <section className="bp-why" id="why-it-matters" data-tone="white" aria-labelledby="why-h">
         <div className="bp-wrap">
-          <p className="bp-invented">{t.sample.label}</p>
-          <h2 id="sample-h" className="bp-sample-h">{t.sample.text}</h2>
-          <FindingRows rows={t.sample.rows} columns={t.sample.columns} />
-          <BestEffort />
-          <dl className="bp-explain">
-            {t.sample.explain.map(([word, text]) => (
-              <div key={word}>
-                <dt>{word}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
+          <h2 id="why-h" className="bp-h2 bp-h2-large">{t.why.heading}</h2>
+          <p className="bp-why-lead">{t.why.lead}</p>
+          <dl className="why-list">
+            {t.why.points.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.body}</dd></div>)}
           </dl>
-          <p className="bp-sample-cta"><a className="bp-btn bp-btn-blue" {...example}>{t.sample.button}</a></p>
-          <div className="bp-about">
-            <div>
-              <h2>{t.position.line}</h2>
-              <p>{t.position.text}</p>
-            </div>
-            <div>
-              <p>{t.opening.text}</p>
-              <p>{t.opening.note}</p>
-            </div>
+          <p className="bp-stake">{t.why.stake}</p>
+          <div className="bp-frameworks">
+            <h3>{t.why.frameworksHeading}</h3>
+            <ul>{t.why.frameworks.map((f) => <li key={f}>{f}</li>)}</ul>
           </div>
+        </div>
+      </section>
+
+      <section className="bp-us" data-tone="blue" aria-label={t.why.boardLabel}>
+        <div className="bp-wrap">
+          <BoardLine lang={lang} label={t.why.boardLabel} line={t.why.boardLine} />
         </div>
       </section>
 

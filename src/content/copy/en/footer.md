@@ -1,19 +1,19 @@
 # Footer (English, every page; each page file supplies the closing heading, text and button above it)
 
 ## Contact
-- Label: Write to us
+- Label: Talk to us
 - Button: Copy email address
 - Button after copying: Copied
 - Screen reader message: The email address has been copied.
-- Text when no booking link is set: Send us an email and we will reply with possible times.
+- Text when no booking link is set: Send us an email and we will suggest times for a call.
 
 ## Statements
-- Position line: AI finds, rules decide, every claim has a source.
-- Privacy line: The page sends nothing. The emails you send to colleagues carry a link with app names.
-- Not legal advice: Taarpud provides engineering governance analysis, not legal advice. We work alongside your legal adviser.
+- Position line: AI reads, people verify, rules classify. Every finding shows its evidence.
+- Privacy line: The self-service screening runs in your browser. Your inventory is not uploaded.
+- Not legal advice: Taarpud provides governance analysis, not legal advice. We work alongside your counsel.
 
 ## Links
-- Link: Shadow AI Scan
+- Link: Shadow AI
 - Link: Expert sprints
 - Link: AI Risk Explorer, our free open lab
 - Link: Impressum and privacy

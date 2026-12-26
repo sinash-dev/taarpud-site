@@ -45,14 +45,13 @@ for (const [route, state] of STRONGEST) {
 
 for (const route of ['shadow-ai/', 'de/shadow-ai/'].filter(shown)) {
   for (const [width, height] of [[1440, 900], [1280, 720]] as const) {
-    test(`${route} ${width}x${height}: the first screen shows the headline, the button, both red flags and the legal line`, async ({ page }) => {
+    test(`${route} ${width}x${height}: the first screen shows the headline and both buttons`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(route);
       await expect(page.locator('h1')).toBeInViewport({ ratio: 1 });
       await expect(page.locator('.bp-lead .bp-btn-solid')).toBeInViewport({ ratio: 1 });
-      await expect(page.locator('.bp-lead-find .row-found')).toHaveCount(2);
-      for (const row of await page.locator('.bp-lead-find .row-found').all()) await expect(row).toBeInViewport({ ratio: 1 });
-      await expect(page.locator('.bp-lead-find').getByText('Best-effort engineering analysis — legal sign-off required')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.bp-lead .bp-btn-line')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.bp-lead-picture svg:visible').first()).toBeInViewport({ ratio: 0.9 });
     });
   }
 }

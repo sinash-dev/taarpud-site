@@ -4,7 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { shown } from './routes';
 import { SPRINT_STATES } from './sprints';
 
-const LEGAL = /Best-effort engineering analysis — legal sign-off required/;
+/** one quiet "Sample data" marks every example */
+const SAMPLE = /sample data/i;
 const SPRINTS = ['de-scoping-sprint/', 'deal-unblocker/', 'crash-test/'] as const;
 const BOTH = [...SPRINTS, ...SPRINTS.map((s) => `de/${s}`)].filter(shown);
 /** every page with a pinned picture */
@@ -37,15 +38,21 @@ for (const [width, height] of [[1440, 900], [1280, 720], [375, 812]] as const) {
       await expect(page.locator('.bp-lead .bp-btn-solid')).toBeInViewport({ ratio: 1 });
       await expect(page.locator('.bp-lead-find .bp-finding-label')).toBeInViewport({ ratio: 1 });
       for (const item of await page.locator('.bp-lead-find .row-found, .bp-lead-find .bp-asked li').all()) await expect(item).toBeInViewport({ ratio: 1 });
-      await expect(page.locator('.bp-lead-find').getByText(LEGAL)).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.bp-lead-find .bp-finding-label')).toContainText(SAMPLE);
+      await expect(page.locator('.bp-lead .bp-open-cta a[href="#example"]')).toHaveCount(1);
+      await expect(page.locator('body')).not.toContainText(/sign-off required/i);
     });
   }
 }
 
 for (const [width, height, screens] of [[1440, 900, 9], [375, 812, 12]] as const) {
+  // the sprint pages carry the problem, why us and every question since the sales texts: about ten screens
+  const sprintScreens = width >= 900 ? 11 : 15;
   for (const route of STORIES) {
     // the spec gives the limit for the sprint pages; a German line is longer, and gets a tenth on top
-    const limit = route.startsWith('de/') ? screens * 1.1 : screens;
+    // Shadow AI shows its cases and offers as large blocks
+    const own = route.includes('shadow-ai') ? (width < 900 ? 14 : 10) : sprintScreens;
+    const limit = route.startsWith('de/') ? own * 1.1 : own;
     test(`${route} ${width} wide: at most ${limit.toFixed(1)} screens long`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(route);
@@ -67,7 +74,9 @@ for (const route of STORIES) {
         await expect(story(page)).toHaveAttribute('data-state', String(state));
         if (width >= 900) await expect(page.locator('.chapter-text').nth(state)).toBeInViewport({ ratio: 0.99 });
         else await expect(page.locator('.chapter').nth(state).locator('.chapter-text :is(h2, h3)').last()).toBeInViewport({ ratio: 1 });
-        await expect(page.locator('.story-strip').getByText(LEGAL), `state ${state}`).toBeInViewport({ ratio: 1 });
+        await expect(page.locator('.story-strip').getByText(SAMPLE), `state ${state}`).toBeInViewport({ ratio: 1 });
+        // what a reader who only skims takes from the step
+        if (width >= 900 && !route.includes('shadow-ai')) await expect(page.locator('.story-hand-what').nth(state)).toBeInViewport({ ratio: 1 });
       }
     });
   }
@@ -142,7 +151,7 @@ for (const route of STORIES) {
 /** the free triage: no labels on the blocks, the count table with its block icons says what they are */
 const unlabelled = (route: string, state: number) => route.endsWith('deal-unblocker/') && state === 0;
 
-/** every step as a normal page: its text, a still picture, its labels as a list, the legal line */
+/** every step as a normal page: its text, a still picture, its labels as a list, the sample mark */
 const asPage = async (page: Page, route: string) => {
   const states = SPRINT_STATES[route];
   await expect(page.locator('.chapter')).toHaveCount(states);
@@ -156,7 +165,7 @@ const asPage = async (page: Page, route: string) => {
       await expect(chapter.locator('.story-marks li')).toHaveCount(0);
       await expect(chapter.locator('.story-statuses .story-key svg')).toHaveCount(5);
     }
-    await expect(chapter.getByText(LEGAL).filter({ visible: true })).toBeVisible();
+    await expect(chapter.getByText(SAMPLE).filter({ visible: true }).first()).toBeVisible();
   }
   await expect(page.locator('.story canvas')).toHaveCount(0);
 };
@@ -182,7 +191,7 @@ for (const route of [...SPRINTS, 'shadow-ai/']) {
 }
 
 test('de-scoping: 78 obligations, then 52, the rest subject to counsel; in both languages', async ({ page }) => {
-  for (const [route, unit, words] of [['de-scoping-sprint/', 'obligations', '26 no longer apply, subject to counsel.'], ['de/de-scoping-sprint/', 'Pflichten', '26 entfallen, vorbehaltlich der Prüfung durch die Rechtsberatung.']] as const) {
+  for (const [route, unit, words] of [['de-scoping-sprint/', 'obligations', '26 can fall away with this design, subject to counsel.'], ['de/de-scoping-sprint/', 'Pflichten', '26 entfallen, vorbehaltlich der Prüfung durch die Rechtsberatung.']] as const) {
     if (!shown(route)) continue;
     await page.goto(route);
     const chapter = (n: number) => page.locator('.chapter').nth(n);
@@ -195,6 +204,21 @@ test('de-scoping: 78 obligations, then 52, the rest subject to counsel; in both 
   }
 });
 
+test('de-scoping: day 3 strikes the old count through beside the new one, and only day 3', async ({ page }) => {
+  await page.goto('de-scoping-sprint/');
+  await expect(page.locator('.chapter').nth(3).locator('.story-total s')).toHaveText('78');
+  await expect(page.locator('.story-total s')).toHaveCount(1);
+});
+
+for (const route of SPRINTS) {
+  test(`${route}: five questions are shown, the others open behind one line`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.locator('.bp-faq .bp-acc-row').filter({ visible: true })).toHaveCount(5);
+    await page.getByText('More questions').click();
+    await expect.poll(() => page.locator('.bp-faq .bp-acc-row').filter({ visible: true }).count()).toBeGreaterThan(5);
+  });
+}
+
 test('deal unblocker: the counts of every step add up to the 145 questions', async ({ page }) => {
   await page.goto('deal-unblocker/');
   for (let n = 0; n < SPRINT_STATES['deal-unblocker/']; n++) {
@@ -203,27 +227,37 @@ test('deal unblocker: the counts of every step add up to the 145 questions', asy
   }
 });
 
-test('shadow AI: the story has three states, and the last one names both red flags with their source', async ({ page }) => {
+test('shadow AI: the story has three states, and the last one names the three cases with their status', async ({ page }) => {
   for (const route of ['shadow-ai/', 'de/shadow-ai/'].filter(shown)) {
     await page.goto(route);
     await expect(page.locator('.chapter')).toHaveCount(3);
-    const flags = await page.locator('.bp-lead-find .row').evaluateAll((rows) =>
-      rows.map((r) => ['.row-app', '.row-found', '.row-source'].map((s) => r.querySelector(s)!.textContent!.trim())));
-    expect(flags).toHaveLength(2);
+    const cases = await page.locator('.cases > li').evaluateAll((items) =>
+      items.map((c) => ({ app: c.querySelector('.case-line span')!.textContent!, status: c.querySelector('.case-line strong')!.textContent! })));
+    expect(cases).toHaveLength(3);
     for (const state of [0, 1, 2]) {
       await toState(page, state);
       await page.waitForTimeout(500);
-      const red = page.locator('.story-tag-flag[data-on="true"]');
-      await expect(red).toHaveCount(state === 2 ? 2 : 0);
+      await expect(page.locator('.story-tag-flag[data-on="true"]')).toHaveCount(state === 2 ? 2 : 0);
       if (state < 2) continue;
-      for (const [app, found, source] of flags) {
-        const tag = red.filter({ hasText: app });
+      for (const { app, status } of cases) {
+        const tag = page.locator('.story-tag[data-on="true"]').filter({ hasText: app });
         await expect(tag.locator('strong')).toBeInViewport({ ratio: 1 });
-        await expect(tag).toContainText(found);
-        await expect(tag).toContainText(source);
+        await expect(tag).toContainText(status);
       }
     }
   }
+});
+
+test('shadow AI: the three case blocks lie dark until they are reached; without motion they stand', async ({ page }) => {
+  await page.goto('shadow-ai/');
+  await expect(page.locator('.case-block').first()).toHaveAttribute('data-up', '0.00');
+  for (const block of await page.locator('.case-block').all()) {
+    await block.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(block).toHaveAttribute('data-up', '1.00', { timeout: 10_000 });
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  for (const block of await page.locator('.case-block').all()) await expect(block).toHaveAttribute('data-up', '1.00');
 });
 
 test('shadow AI: the AI among the bought apps lights up once; without motion it is lit from the start', async ({ page }) => {

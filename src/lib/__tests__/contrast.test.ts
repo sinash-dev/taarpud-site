@@ -90,12 +90,13 @@ const PAGE = 'components/page/page.css';
 const SPRINT = 'components/page/sprint.css';
 const SCENE = 'components/scene/scene.css';
 const HUB = 'components/logo-hub/logo-hub.css';
+const SALES = 'components/page/sales.css';
 /** [the section, where its background is declared, the selectors of the small texts on it] */
 const DARK: [name: string, file: string, background: string, texts: [file: string, selector: string][]][] = [
   ['price', PAGE, '.bp-pricing', [
     [PAGE, '.bp-pricing'], [PAGE, '.bp-pricing :is(.bp-price-label, .bp-scope-h)'], [PAGE, '.bp-pricing .bp-scope-list.bp-scope-out li'],
     [PAGE, '.bp-pricing :is(.bp-price-terms, .bp-disclaimer, .bp-intro, .bp-scope-out li)'],
-    [SPRINT, '.bp-offers > li'], [SPRINT, '.bp-offers > li[data-planned]'],
+    [SALES, '.volumes > li'], [SALES, '.volumes .volume-limit'], [SALES, ".volumes [data-offer='watch']"],
   ]],
   ['scene', SCENE, '.story', [[SCENE, '.chapter-text > p'], [SCENE, '.story .story-under'], [SCENE, '.chapter-text > p.story-aside']]],
   ['subpage opening', SPRINT, '.bp-lead', [[SPRINT, '.bp-lead-text'], [SPRINT, '.bp-h1-muted'], [SPRINT, '.bp-block']]],

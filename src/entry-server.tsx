@@ -2,6 +2,10 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
 import { setServerPath } from './lib/util';
+import { Guide } from './pages/Guide';
+import { provideGuide } from './pages/registry';
+
+provideGuide(Guide);
 
 export { ROUTES, notFoundRoute } from './data/routes';
 /** from the bundle, not the source: only the bundle knows the build's switches (SHOW_GERMAN) */

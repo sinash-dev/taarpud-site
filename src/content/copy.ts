@@ -7,8 +7,9 @@ import { PRICES, SHOW_GERMAN } from '../data/site';
 import type { Lang } from '../i18n';
 
 // two globs: with German off nothing reads the second one, and the build drops its texts
-const EN = import.meta.glob('./copy/en/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const DE = import.meta.glob('./copy/de/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+// the guide's long body is left out: guidePage.ts reads it, in the guide's own chunk
+const EN = import.meta.glob(['./copy/en/*.md', '!./copy/en/guide-body.md'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const DE = import.meta.glob(['./copy/de/*.md', '!./copy/de/guide-body.md'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const FILES: Record<string, string> = SHOW_GERMAN ? { ...EN, ...DE } : EN;
 
 /** Paid prices as each language writes them: €3,500 and 3.500 €. */
@@ -55,8 +56,39 @@ export function file(lang: Lang, name: string): string {
   return text;
 }
 
+function read(lang: Lang, name: string): Map<string, Entry[]> {
+  return parseCopy(file(lang, name));
+}
+
+/**
+ * German is hidden and its files keep the structure they had: what they lack is read from the English file, in the English
+ * order. content.test.ts lists those entries.
+ */
+function sectionsOf(lang: Lang, name: string): Map<string, Entry[]> {
+  const own = read(lang, name);
+  if (lang === 'en') return own;
+  // the one section only German has
+  const notice = 'Notice above the English legal text';
+  const out = new Map<string, Entry[]>(name === 'legal' && own.has(notice) ? [[notice, own.get(notice)!]] : []);
+  for (const [section, entries] of read('en', name)) {
+    const theirs = new Map(own.get(section));
+    out.set(section, entries.map(([key, value]): Entry => [key, theirs.get(key) ?? value]));
+  }
+  return out;
+}
+
+/** "file / section / key" for every English entry its German file does not have. */
+export const missingGerman = (names: readonly string[]) =>
+  names.flatMap((name) => {
+    const own = read('de', name);
+    return [...read('en', name)].flatMap(([section, entries]) => {
+      const theirs = new Set((own.get(section) ?? []).map(([key]) => key));
+      return entries.filter(([key]) => !theirs.has(key)).map(([key]) => `${name} / ${section} / ${key}`);
+    });
+  });
+
 export function copy(lang: Lang, name: string) {
-  const sections = parseCopy(file(lang, name));
+  const sections = sectionsOf(lang, name);
   const entries = (section: string) => {
     const found = sections.get(section);
     if (!found) throw new Error(`no section "${section}" in ${lang}/${name}.md`);

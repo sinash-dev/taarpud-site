@@ -3,14 +3,12 @@
  * labels come from the copy and ui.ts, every number from the picture's own data.
  */
 import type { ReactNode } from 'react';
-import { BEST_EFFORT } from '../../content/finding';
 import { copy } from '../../content/copy';
 import { sprint, type SprintId } from '../../content/pages';
 import { UI } from '../../content/ui';
 import { TRACES } from '../../data/crashTest';
 import type { CellStatus } from '../../data/dealUnblocker';
 import type { Lang } from '../../i18n';
-import { Text } from '../../site/Text';
 import { CRASH_SCENE, TOOLS } from './crash';
 import { DEAL_SCENE, lookOf as statusLook } from './deal';
 import { DESCOPE_SCENE } from './descope';
@@ -48,34 +46,37 @@ export function sprintWords(lang: Lang, id: SprintId) {
   const f = copy(lang, 'figures');
   const scene = SPRINT_SCENES[id];
   const name = (text: ReactNode, more?: ReactNode): ReactNode => <><strong>{text}</strong>{more && <span>{more}</span>}</>;
-  const legal = <p className="story-legal" lang="en">{BEST_EFFORT}</p>;
 
   if (id === 'de-scoping-sprint') {
     const S = 'Before-and-after stage';
     const n = (state: number) => scene.numbers!(state);
     const vars = { before: n(0).before, after: n(0).after, dropped: n(0).dropped };
-    const row = sprint(lang, id).opening.row!;
+    const row = sprint(lang, id).opening.rows[0];
     const unit = f.get(S, 'Unit');
     const dropped = f.get(S, 'Line under the count, after', vars);
     const [before, after] = f.all(S, 'Button');
     return {
       block: ui.oneObligation,
-      labels: (_: number, key: string): Label => {
+      labels: (_: number, key: string): Label | undefined => {
         if (key === 'finding') return { tone: 'flag', text: name(row.app, row.found) };
         // the outlines and their component stand low and near: one label under the plate, one over it
-        if (key === 'dropped') return { dy: 120, dx: -1, text: <span>{dropped}</span> };
+        // what falls away is said once, in the step's own count beside the picture
+        if (key === 'dropped') return undefined;
         if (key === 'set') return { tone: 'key', dy: 90, dx: -1, text: name(`${vars.after} ${unit}`) };
         return { dy: key === 'component-3' ? -90 : undefined, text: name(ui.component.replace('{n}', key.split('-')[1])) };
       },
       counts: (state: number): ReactNode => state >= 2 && (
-        <div className="story-total">
-          {state > 2 && <p className="story-total-h">{f.get(S, 'Section heading')}</p>}
-          <p data-count="standing"><b>{n(state).standing}</b> {unit}</p>
-          <p>{state === 2 ? before : after}</p>
-          <p className="story-total-note">{state === 2 ? f.get(S, 'Line under the count, before') : dropped}</p>
+        // the cut is the page's moment: the old count struck through, the new one large beside it
+        <div className="story-total" data-cut={state === 3 ? 'true' : undefined}>
+          {state === 3 && <p className="story-total-h">{f.get(S, 'Section heading')}</p>}
+          <div className="story-total-count">
+            {state === 3 && <s>{n(state).before}</s>}
+            <p data-count="standing"><b>{n(state).standing}</b> {unit}</p>
+          </div>
+          <p className="story-total-note"><strong>{state === 2 ? before : after}.</strong> {state === 2 ? f.get(S, 'Line under the count, before') : dropped}</p>
         </div>
       ),
-      note: <p className="story-legal"><Text>{f.get(S, 'Disclaimer')}</Text></p>,
+      note: <p className="story-invented">{f.get(S, 'Disclaimer')}</p>,
     };
   }
 
@@ -102,7 +103,7 @@ export function sprintWords(lang: Lang, id: SprintId) {
           ))}
         </ul>
       ),
-      note: <><p className="story-invented">{f.get(M, 'Caption')}</p>{legal}</>,
+      note: <p className="story-invented">{f.get(M, 'Caption')}</p>,
     };
   }
 
@@ -114,12 +115,14 @@ export function sprintWords(lang: Lang, id: SprintId) {
   };
   return {
     block: ui.onePart,
-    labels: (_: number, key: string): Label => ({
+    labels: (state: number, key: string): Label => ({
       tone: key === 'test' ? 'key' : undefined,
+      // from the day the guard stands, the labels would lie on the parts: they go outside the field, with lines to them
+      place: state < 3 ? undefined : key === 'test' ? 'below' : 'above',
       text: key.startsWith('tool-') ? name(<span translate="no" lang="en">{toolName(key)}</span>) : name(key === 'data-export' ? <span lang="en">{words[key]}</span> : words[key]),
     }),
     counts: (): ReactNode => null,
-    note: <><p className="story-invented">{f.get(R, 'Caption')}</p>{legal}</>,
+    note: <p className="story-invented">{f.get(R, 'Caption')}</p>,
   };
 }
 
@@ -155,6 +158,10 @@ export function SprintStory({ lang, id }: { lang: Lang; id: SprintId }) {
         <p className="story-n">{step.mark}</p>
         <h3>{step.title}</h3>
         <p>{step.text}</p>
+        <div className="story-hand">
+          <p className="story-hand-label">{t.days.inHandLabel}</p>
+          <p className="story-hand-what">{step.inHand}</p>
+        </div>
         {words.counts(state)}
         <MarkList scene={scene} state={state} labels={words.labels} />
       </>

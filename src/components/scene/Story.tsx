@@ -7,7 +7,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { Lang } from '../../i18n';
 import { REDUCED_MOTION } from '../../lib/util';
-import { arrange } from './labels';
+import { arrange, spread } from './labels';
 import { Blocks } from './Picture';
 import {
   type Block, type Box, type Frame, type Transform, FRAME_DEG, assemble, bounds, clamp01, fitAt, mix, progressFromScroll, topOf,
@@ -33,8 +33,11 @@ const ASSEMBLE_MS = 1400;
 /** One label of a settled state. The picture says which block carries it (marks), the page says what it reads. */
 export interface Label {
   text: ReactNode;
-  /** a fixed place top left or top right with a leader line, a count beside a row, or a free chip beside its block */
-  place?: 'left' | 'right' | 'row' | 'chip';
+  /**
+   * a fixed place with a leader line (top left, top right, low left), a place above or below all the blocks with a leader
+   * line, a count beside a row, or a free chip beside its block
+   */
+  place?: 'left' | 'right' | 'low' | 'above' | 'below' | 'row' | 'chip';
   tone?: string;
   /** chip: the side and height it would like, from the top of its block */
   dx?: -1 | 1;
@@ -66,6 +69,8 @@ export function Key({ look }: { look: Partial<Block> & Pick<Block, 'h' | 'color'
 export interface Chapter {
   content: ReactNode;
   id?: string;
+  /** across the foot of the chapter, under text and picture */
+  foot?: ReactNode;
 }
 
 export function Story({ lang, id, name, scene, layout, labels, chapters, strip, under, span }: {
@@ -119,8 +124,8 @@ export function Story({ lang, id, name, scene, layout, labels, chapters, strip, 
     const links = Array.from(section.querySelectorAll<HTMLAnchorElement>('.chapter a'));
     let stop = () => {};
 
-    const still = () => {
-      root.classList.remove('js-live');
+    const still = (page = true) => {
+      if (page) root.classList.remove('js-live');
       delete section.dataset.renderer;
       delete section.dataset.state;
       delete section.dataset.legal;
@@ -180,6 +185,9 @@ export function Story({ lang, id, name, scene, layout, labels, chapters, strip, 
 
       const place = (frame: Frame, tr: Transform, width: number, height: number) => {
         const free: { el: HTMLElement; path: SVGPathElement | undefined; to: { x: number; y: number }; label: Label }[] = [];
+        const outer: { above: typeof free; below: typeof free } = { above: [], below: [] };
+        const around = bounds(frame);
+        const field = { top: around.top * tr.scale + tr.oy, bottom: around.bottom * tr.scale + tr.oy };
         for (const tag of live.current.tags) {
           const el = tagRefs.current.get(tag.id);
           if (!el) continue;
@@ -199,20 +207,35 @@ export function Story({ lang, id, name, scene, layout, labels, chapters, strip, 
             continue;
           }
           const to = topOf(frame.blocks[tag.blocks[0]], frame.view, tr);
-          if (tag.label.place === 'left' || tag.label.place === 'right') {
-            // a hairline under the label, and from it one 45 degree run to the block
-            const left = tag.label.place === 'left';
-            const y = el.offsetTop + el.offsetHeight + 4;
-            const outer = left ? el.offsetLeft : el.offsetLeft + el.offsetWidth;
+          if (tag.label.place === 'above' || tag.label.place === 'below') {
+            outer[tag.label.place].push({ el, path, to, label: tag.label });
+            continue;
+          }
+          if (tag.label.place === 'left' || tag.label.place === 'right' || tag.label.place === 'low') {
+            // a hairline along the label (under it, over the low one), and from it one 45 degree run to the block
+            const left = tag.label.place !== 'right';
+            const y = tag.label.place === 'low' ? el.offsetTop - 4 : el.offsetTop + el.offsetHeight + 4;
+            const edge = left ? el.offsetLeft : el.offsetLeft + el.offsetWidth;
             const inner = left ? el.offsetLeft + el.offsetWidth : el.offsetLeft;
             const dir = left ? 1 : -1;
             const elbow = to.x - dir * Math.abs(to.y - y);
             const beyond = dir > 0 ? to.x > inner : to.x < inner;
             const x = beyond ? (dir > 0 ? Math.max(elbow, inner) : Math.min(elbow, inner)) : to.x;
-            path?.setAttribute('d', `M${f(outer)} ${f(y)}L${f(inner)} ${f(y)}M${f(x)} ${f(y)}L${f(to.x)} ${f(to.y)}`);
+            path?.setAttribute('d', `M${f(edge)} ${f(y)}L${f(inner)} ${f(y)}M${f(x)} ${f(y)}L${f(to.x)} ${f(to.y)}`);
             continue;
           }
           free.push({ el, path, to, label: tag.label });
+        }
+        // above and below the blocks: one row each, side by side, each with a straight line to its block
+        for (const [side, row] of Object.entries(outer)) {
+          if (!row.length || narrow.matches) continue;
+          const tall = Math.max(...row.map(({ el }) => el.offsetHeight));
+          const y = side === 'above' ? Math.max(8, field.top - tall - 16) : field.bottom + 16;
+          const xs = spread(row.map(({ el, to }) => ({ x: to.x - el.offsetWidth / 2, w: el.offsetWidth })), 4, width - 8);
+          row.forEach(({ el, path, to }, i) => {
+            el.style.transform = `translate(${Math.round(xs[i])}px, ${Math.round(y)}px)`;
+            path?.setAttribute('d', `M${f(xs[i] + el.offsetWidth / 2)} ${f(side === 'above' ? y + el.offsetHeight : y)}L${f(to.x)} ${f(to.y)}`);
+          });
         }
         if (!free.length || narrow.matches) return;
         const spots = arrange(
@@ -258,13 +281,22 @@ export function Story({ lang, id, name, scene, layout, labels, chapters, strip, 
         });
         engine.draw(a < 1 ? assemble(frame, a) : frame, tr, width, height);
         // for the browser test: the blocks end above the legal lines
-        section.dataset.lowest = String(Math.round(bounds(frame).bottom * tr.scale + tr.oy));
+        const around = bounds(frame);
+        section.dataset.lowest = String(Math.round(around.bottom * tr.scale + tr.oy));
+        // and where the blocks stand, in the canvas: labels are placed and tested against it
+        section.dataset.field = [around.left * tr.scale + tr.ox, around.top * tr.scale + tr.oy, around.right * tr.scale + tr.ox, around.bottom * tr.scale + tr.oy].map(Math.round).join();
         place(frame, tr, width, height);
         section.dataset.renderer = 'webgl';
         section.dataset.frames = String(++frames);
         // only the logo moves by itself
         return floating > 0 || a < 1;
-      }, () => { stop(); still(); });
+      }, () => {
+        // this scene alone: the other one keeps its pinned layout
+        stop();
+        stop = () => {};
+        still(false);
+        section.dataset.lost = '';
+      });
       loop = scenery;
 
       const onPointer = (e: PointerEvent) => {
@@ -301,14 +333,18 @@ export function Story({ lang, id, name, scene, layout, labels, chapters, strip, 
     const start = () => {
       stop();
       stop = () => {};
-      moving = !tooShort() && canRender();
+      moving = !tooShort() && canRender() && !('lost' in section.dataset);
       if (moving) stop = run();
       else still();
     };
 
     // where the reader is: the step being read, or how far past the story
     let place: { step: number } | { past: number } | null = null;
+    /** where a change of layout has put the reader: until they move from there, their place is the one they had */
+    let put: number | null = null;
     const remember = () => {
+      if (put !== null && Math.abs(window.scrollY - put) < 2) return;
+      put = null;
       const r = section.getBoundingClientRect();
       if (r.bottom < window.innerHeight / 2) place = { past: r.bottom };
       else if (r.top >= 0) place = null;
@@ -332,7 +368,8 @@ export function Story({ lang, id, name, scene, layout, labels, chapters, strip, 
       const was = place;
       start();
       restore(was);
-      remember();
+      place = was;
+      put = window.scrollY;
     };
     const onResize = () => {
       // the same question as at load; only a new width can answer it differently
@@ -383,6 +420,7 @@ export function Story({ lang, id, name, scene, layout, labels, chapters, strip, 
               <Blocks frame={scene.frame(state)} span={span} />
               {under?.(state)}
             </div>
+            {c.foot && <div className="chapter-foot">{c.foot}</div>}
           </div>
         ))}
       </div>

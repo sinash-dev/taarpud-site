@@ -1,5 +1,6 @@
 /** Every route, in each shown language. Titles, descriptions and headings come from the copy files. */
-import { guide, home, legal, notFound, product, sprint } from '../content/pages';
+import { copy } from '../content/copy';
+import { home, legal, notFound, product, sprint } from '../content/pages';
 import { type Lang, SHOWN_LANGS, langPath } from '../i18n';
 
 export type RouteMeta = {
@@ -14,13 +15,20 @@ export type RouteMeta = {
   og: string;
 };
 
+/** from the frame file alone: the body belongs to the guide's chunk */
+function guideText(lang: Lang) {
+  const c = copy(lang, 'guide');
+  const title = c.get('Page', 'Title');
+  return { title, description: c.get('Page', 'Meta description'), heading: title.split(' | ')[0] };
+}
+
 const PAGES: Record<string, { og: string; text: (lang: Lang) => { title: string; description: string; heading: string } }> = {
   '/': { og: 'home', text: (l) => ({ ...home(l).meta, heading: home(l).opening.h1 }) },
   '/de-scoping-sprint': { og: 'de-scoping-sprint', text: (l) => ({ ...sprint(l, 'de-scoping-sprint').meta, heading: sprint(l, 'de-scoping-sprint').opening.h1 }) },
   '/deal-unblocker': { og: 'deal-unblocker', text: (l) => ({ ...sprint(l, 'deal-unblocker').meta, heading: sprint(l, 'deal-unblocker').opening.h1 }) },
   '/crash-test': { og: 'crash-test', text: (l) => ({ ...sprint(l, 'crash-test').meta, heading: sprint(l, 'crash-test').opening.h1 }) },
   '/shadow-ai': { og: 'shadow-ai', text: (l) => ({ ...product(l).meta, heading: product(l).opening.h1 }) },
-  '/guide': { og: 'guide', text: (l) => ({ ...guide(l).meta, heading: guide(l).title }) },
+  '/guide': { og: 'guide', text: guideText },
   '/legal': { og: 'legal', text: (l) => ({ ...legal(l).meta, heading: legal(l).h1 }) },
 };
 

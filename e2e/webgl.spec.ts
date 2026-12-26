@@ -29,9 +29,9 @@ test('the 3D engine is loaded after the page, never with it', async ({ page, req
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('request', (r) => urls.push(r.url()));
   await page.goto('');
-  await expect(page.locator('.story')).toHaveAttribute('data-renderer', 'webgl', { timeout: 30_000 });
+  await expect(page.locator('.story-home')).toHaveAttribute('data-renderer', 'webgl', { timeout: 30_000 });
   await ready(page);
-  await expect(page.locator('.story canvas')).toHaveCount(1);
+  await expect(page.locator('.story-home canvas')).toHaveCount(1);
   await expect(page.locator('.hub canvas')).toHaveCount(1);
   expect(urls.some((u) => /\/engine-[^/]+\.js$/.test(u))).toBe(true);
   // nothing from anywhere else, with the scene running
@@ -40,7 +40,7 @@ test('the 3D engine is loaded after the page, never with it', async ({ page, req
 });
 
 const PAGES = [
-  ['Full register', 'shadow-ai/#pricing'],
+  ['Full service', 'shadow-ai/#pricing'],
   ['Deal Unblocker', 'deal-unblocker/'],
   ['Crash-Test', 'crash-test/'],
   ['De-scoping sprint', 'de-scoping-sprint/'],

@@ -66,6 +66,7 @@ export function ContactFooter({ lang, closing }: { lang: Lang; closing: Closing 
       </div>
       <div className="bp-contact-base">
         <ul>
+          <li>{t.position}</li>
           <li>{t.privacy}</li>
           <li>{t.notAdvice}</li>
         </ul>

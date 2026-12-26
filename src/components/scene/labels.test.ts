@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arrange } from './labels';
+import { spread, arrange } from './labels';
 
 const bounds = { left: 0, top: 0, right: 400, bottom: 300 };
 
@@ -20,5 +20,15 @@ describe('free labels', () => {
   });
   it('one that cannot fit is left out, not laid on top', () => {
     expect(arrange([{ x: 0, y: 0, w: 401, h: 10 }], bounds)).toEqual([null]);
+  });
+});
+
+describe('spread', () => {
+  it('keeps a row of labels inside its ends and off each other, in the order of their blocks', () => {
+    const wishes = [{ x: 100, w: 90 }, { x: 300, w: 100 }, { x: 420, w: 110 }, { x: 520, w: 155 }];
+    const xs = spread(wishes, 4, 660);
+    expect(xs[3] + 155).toBeLessThanOrEqual(660);
+    for (let i = 1; i < xs.length; i++) expect(xs[i]).toBeGreaterThanOrEqual(xs[i - 1] + wishes[i - 1].w + 6);
+    expect(xs[0]).toBe(100);
   });
 });

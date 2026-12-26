@@ -49,12 +49,13 @@ describe('shadow AI: one block is one app', () => {
     expect(colours(1, COLORS.none)).toBe(n.bought - n.lit);
     expect(colours(1, COLORS.flag)).toBe(0);
   });
-  it('state 2 raises exactly the two red flags, red and tallest, and changes nothing else', () => {
+  it('state 2 raises the two red flags, red and tallest, opens the third case and changes nothing else', () => {
     expect(colours(2, COLORS.flag)).toBe(countSample().flag);
     const [one, two] = [scene.frame(1).blocks, scene.frame(2).blocks];
     const tallest = Math.max(...two.map((b) => b.h));
     two.forEach((b, i) => {
       if (SAMPLE_APPS[i].state === 'flag') expect(b.h).toBe(tallest);
+      else if (SAMPLE_APPS[i].name === 'Credit limit module') expect(b.split).toBeGreaterThan(0);
       else expect(b).toEqual(one[i]);
     });
   });

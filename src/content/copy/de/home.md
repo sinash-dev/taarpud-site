@@ -22,7 +22,7 @@
 - Count labels: Apps erfasst | enthalten KI | Warnsignale | warten auf eine Antwort
 - Note under the counts: Eine App kann in mehreren Zahlen vorkommen. Bitte zählen Sie die Werte nicht zusammen.
 - Column headings: App | Ergebnis | Nachweis | Quelle
-- Row 1: CallSense meeting analytics | Warnsignal: Diese Nutzung ist möglicherweise verboten | Belegt | callsense.example
+- Row 1: Meetivar meeting analytics | Warnsignal: Diese Nutzung ist möglicherweise verboten | Belegt | meetivar.example
 - Row 2: HR Suite, Talent Match add-on | Warnsignal: Diese Nutzung ist möglicherweise hochriskant | Belegt | hrsuite.example
 - Row 3: Helpdesk Cloud | KI gefunden, in Ihrer Liste nicht vermerkt | Belegt | helpdesk.example
 - Row 4: Travel Desk | Nicht geprüft | Nicht geprüft | Noch keine Quelle

@@ -3,13 +3,13 @@
 ## Top bar
 - Skip link: Skip to the content
 - Home link label: Taarpud, go to the home page
-- Link: Shadow AI Scan
+- Link: Shadow AI
 - Group: Expert sprints
 - Group item: De-scoping sprint
 - Group item: Deal Unblocker
 - Group item: Crash-Test
 - Link: AI Risk Explorer (opens in a new tab)
-- Main button: Scan your app list
+- Main button: Screen your inventory
 
 ## Controls
 - Menu button: Menu

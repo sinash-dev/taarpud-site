@@ -40,7 +40,7 @@ for (const route of [...ROUTES, '404.html']) {
       const lefts = await page.evaluate(() => {
         const first = [
           '.bp-nav-home', '.bp-lead-head h1', '.bp-lead-text', '.chapter-text > h1', '.chapter-text > h2', '.chapter-text > h3',
-          '.bp-split > h2', '.bp-aside > h2', '.bp-sample-h', '.hub-head h2', '#bp-pricing', '.bp-head h1', '.guide-toc', '.legal-head', '.bp-lost h1',
+          '.bp-split > h2', '.bp-aside > h2', '.dash-h', '.hub-head h2', '#bp-pricing', '.bp-head h1', '.guide-toc', '.legal-head', '.bp-lost h1',
         ];
         return first.flatMap((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length && getComputedStyle(e).textAlign !== 'center')
           .map((e) => [`${s} ${(e.textContent ?? '').trim().slice(0, 24)}`, e.getBoundingClientRect().left] as const));

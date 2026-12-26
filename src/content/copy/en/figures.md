@@ -3,8 +3,8 @@
 Placeholders in {braces} are numbers the code computes. Code, file names and JSON stay as they are in the source.
 
 ## Before-and-after stage (de-scoping page)
-- Section heading: The same product with fewer obligations
-- Intro: This is an invented example. Each dot stands for one obligation. After the sprint, the list of controls is the smallest one that still holds.
+- Section heading: The same product, fewer obligations
+- Intro: Each dot stands for one obligation that the design attracts. Change the design, and part of the list can fall away. What remains is the shortest list that still holds.
 - Figure title: Obligations before and after
 - Switch label: Scope
 - Button: Before: high-risk by default
@@ -12,25 +12,25 @@ Placeholders in {braces} are numbers the code computes. Code, file names and JSO
 - Button: After: scope reduced
 - Button, short: After
 - Unit: obligations
-- Line under the count, before: All of them apply.
-- Line under the count, after: {dropped} no longer apply, subject to counsel.
+- Line under the count, before: All of them have to be built, documented and kept up to date.
+- Line under the count, after: {dropped} can fall away with this design, subject to counsel.
 - Legend: Obligation
 - Legend: Dependent duty
 - Legend: Remaining obligation
 - Legend: Removed
 - Caption: {before} obligation instances before, {after} after.
-- Disclaimer: Synthetic sample case. Best-effort engineering analysis — legal sign-off required.
+- Disclaimer: Sample data
 - Screen reader text, before: An invented high-risk architecture with three high-risk components and {before} obligation instances, drawn as a dense cluster of dots with many links between them.
 - Screen reader text, after: One component has moved out of the high-risk area. Two high-risk components and {after} obligation instances remain, eligible, subject to counsel. {dropped} instances drop out of the cluster.
 - Announcement, before: Showing the state before: three high-risk components, {before} obligation instances.
 - Announcement, after: Showing the state after one component has moved out of the high-risk area: two high-risk components, {after} obligation instances, eligible, subject to counsel.
-- Link: Try the workbench
-- Line next to the link: A live demo in your browser with invented example companies.
+- Link: Run a cut yourself in the workbench
+- Line next to the link: It runs in your browser with sample companies and shows how the obligations change with the design.
 - Link: AI Risk Explorer, our free open lab (opens in a new tab)
 
 ## Worked cases (de-scoping page)
-- Section heading: Two worked cases
-- Intro: These two cases show the kind of change a sprint looks for, with the system before and after side by side. They are illustrations. Your legal adviser has to confirm any such result for your own system.
+- Section heading: Two systems, redesigned
+- Intro: A recruiting tool that ranks people, and an insurance platform where one model pulled everything else into scope. In the first, a smaller task for the AI can open the way to an exception in the Act. In the second, pricing stays high-risk and the rest moves outside. For your own system, this comparison goes to your counsel with the evidence attached.
 - Group label: Two worked cases
 - Tab: CV screening
 - Tab: Life and health insurance
@@ -81,9 +81,9 @@ Placeholders in {braces} are numbers the code computes. Code, file names and JSO
 - Link: Open the insurance model in AI Risk Explorer (opens in a new tab)
 
 ## Question matrix (deal unblocker page)
-- Section heading: One questionnaire, before and after
-- Intro: Each square is one question. Switch between a spreadsheet that is mostly unanswered and the evidence pack, where every answer has a reference and the gaps are stated.
-- Note: Select a square to read the question, the answer before and after, and the evidence behind it. The bill of materials next to it fills in as the parts of the product are documented.
+- Section heading: What your buyer receives after five days
+- Intro: Each square is one question from the buyer. Start with the spreadsheet as it sits in your inbox, then switch to the evidence pack: every answer has a reference, and every gap has a plan.
+- Note: Select a square and read it as your buyer would: the question, the answer before and after, and the evidence behind it. The AI bill of materials fills in as the product is documented.
 - Figure title: AI bill of materials and {total} questions
 - Switch label: State of the questionnaire
 - Button: Unanswered spreadsheet
@@ -109,7 +109,7 @@ Placeholders in {braces} are numbers the code computes. Code, file names and JSO
 - Bill of materials state, before: Fields empty
 - Bill of materials state, after: Filled in
 - Bill of materials label: Excerpt from the AI bill of materials
-- Caption: Invented questionnaire. The number of questions and the mix differ from buyer to buyer.
+- Caption: Sample data. The number of questions and the mix differ from buyer to buyer.
 
 ### Topics
 - role: AI Act role and classification
@@ -230,9 +230,9 @@ Placeholders in {braces} are numbers the code computes. Code, file names and JSO
 - sub 3 after: A notice period and a channel are defined, with a change log.
 
 ## Attack replay (crash test page)
-- Section heading: What a finding looks like
-- Intro: Each finding comes with its recording and how often the attack worked. Where code can close the hole, the code change is next to it. Pick a recording, then switch between the failed run and the protected run.
-- Note: The protections are checks in code and configuration. Where code cannot close a hole, we say what risk remains.
+- Section heading: Watch an agent being hijacked, then protected
+- Intro: Every finding gives you the recording, how often the attack worked and, where code can close the hole, the change that stops it. Pick a recording and switch between the failed run and the protected run.
+- Note: The protections are checks in code and configuration, so your engineers can review them like any other change. Where code cannot close a hole, the report states the risk that remains.
 - Link: Explore the model for browser and MCP agents in AI Risk Explorer (opens in a new tab)
 - Figure title: Replay of attacks on an agent
 - Group label: Choose a recording
@@ -257,7 +257,7 @@ Placeholders in {braces} are numbers the code computes. Code, file names and JSO
 - Screen reader prefix: added
 - Note under the code, protected: Applied in this run.
 - Note under the code, failed: Not applied in this run.
-- Caption: Invented replay based on common failure patterns. Real work runs in your staging environment.
+- Caption: Sample data, built on common failure patterns. Your sprint runs in your own staging environment.
 
 ### Recording 1
 - Tab: Hidden instructions in content

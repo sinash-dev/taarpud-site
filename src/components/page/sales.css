@@ -1,0 +1,110 @@
+/* The sections that sell: stages, why, cases, offers, the line for the board. */
+.bp-cases, .bp-why { background: #fff; color: var(--ink2); padding-block: clamp(56px, 7vw, 96px); }
+.bp-cases { padding-block: clamp(48px, 4vw, 56px); }
+.bp-invented { margin: 0 0 var(--space-3); max-width: 60ch; font: 700 13px/1.4 var(--font-sans); color: var(--blue); }
+.bp-figure-body .bp-invented { margin-top: 12px; }
+
+/* three stages: the story's own layout; what is particular to them */
+.story.story-stages, html.js-live .story-stages:where(:not([data-lost])) .story-stage{ background: linear-gradient(180deg, #03050f 0%, #12267f 62%, #1c39bb 100%); }
+.story-stages .story-stage::before { content: none; }
+.story-stages h2 { margin: 0 0 16px; color: #fff; font: 700 clamp(28px, 3vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.035em; text-wrap: balance; }
+.story-stages .chapter-text > p.story-lead { margin-bottom: 36px; }
+.story-stages .chapter-text > p.stages-own { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.45); }
+.story-stages p strong { color: #fff; }
+/* without movement: one picture of the whole way, over the three texts */
+.story-stages .chapter-still { display: none; }
+.story-stages .chapter { grid-template-columns: minmax(0, 1fr); padding-block: 32px; border: 0; }
+.story-stages .chapter-text { max-width: 640px; }
+.story-stages .chapter[data-ch='0'] { padding-top: 80px; }
+.story-stages .chapter:last-child { padding-bottom: 80px; }
+.stages-still { display: block; width: 100%; max-height: 420px; margin: 0 0 40px; overflow: visible; }
+html.js-live :where(.story:not([data-lost])) .stages-still{ display: none; }
+@media (min-width: 900px) {
+  html.js-live .story-stages:where(:not([data-lost])){ --step: 80svh; }
+  html.js-live .story-stages:where(:not([data-lost])) .chapter{ grid-template-columns: var(--col) minmax(0, 1fr); padding: 0 var(--edge); }
+}
+@media (max-width: 899px) {
+  html.js-live .story.story-stages:where(:not([data-lost])){ background: #050a24; }
+  html.js-live .story-stages:where(:not([data-lost])) .chapter{ min-height: 48svh; padding-block: 24px; }
+  html.js-live .story-stages:where(:not([data-lost])) .story-stage{ margin-top: 0; }
+}
+
+/* why it matters: three statements on hairlines, the fine, the frameworks as one line */
+.bp-h2-large { max-width: 24ch; margin-bottom: 20px; font-size: clamp(30px, 4vw, 52px); }
+.bp-why-lead { max-width: 62ch; margin: 0 0 48px; font-size: 19px; line-height: 1.55; }
+.why-list { margin: 0; }
+.why-list > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 48px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line-strong); }
+.why-list dt { font: 700 clamp(22px, 2.2vw, 30px)/1.25 var(--font-sans); letter-spacing: -0.03em; color: var(--ink); }
+.why-list dd { max-width: 54ch; margin: 0; }
+.bp-stake { max-width: 40ch; margin: 56px 0; font: 700 clamp(22px, 2.4vw, 32px)/1.35 var(--font-sans); letter-spacing: -0.03em; color: var(--blue); }
+.bp-frameworks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 40px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.bp-frameworks h3 { margin: 0; font-size: 17px; }
+.bp-frameworks ul { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 0; padding: 0; list-style: none; font: 800 20px/1.3 var(--font-sans); letter-spacing: -0.02em; color: var(--ink); }
+.bp-frameworks li { margin: 0; }
+
+.bp-us { background: linear-gradient(180deg, #1c39bb 0%, #12267f 100%); color: #fff; padding-block: clamp(56px, 7vw, 96px); }
+
+/* one line to repeat: large type, no box */
+.board { margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--line-strong); color: var(--ink); }
+.bp-us .board { margin: 0; padding: 0; border: 0; color: #fff; }
+.board figcaption { margin-bottom: 14px; font: 600 15px/1.4 var(--font-sans); }
+.board blockquote { margin: 0 0 24px; }
+.board blockquote p { max-width: 34ch; margin: 0; font: 700 clamp(24px, 3vw, 42px)/1.25 var(--font-sans); letter-spacing: -0.035em; text-wrap: balance; }
+.copy-btn { min-height: 44px; padding: 8px 20px; border: 1px solid currentColor; border-radius: 2px; background: transparent; color: inherit; font: 700 15px/1.2 var(--font-sans); cursor: pointer; }
+.copy-btn:active { transform: translateY(2px); }
+.bp .board :focus-visible { outline-color: currentColor; }
+
+/* three cases: a large block each, the words free beside it */
+.cases { list-style: none; margin: 0; padding: 0; }
+.cases > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 16px 64px; align-items: center; margin: 0; padding: 36px 0; border-top: 1px solid var(--line-strong); }
+.case-block svg { display: block; width: 100%; max-height: 260px; overflow: visible; }
+.cases h3 { margin: 0 0 12px; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; }
+.cases p { max-width: 60ch; margin: 0 0 14px; }
+.case-line { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
+.case-line span:first-child { font-weight: 700; color: var(--ink); }
+.cases .case-line strong { color: #a3301c; }
+.cases li[data-state='ask'] .case-line strong { color: var(--blue); }
+.cases p.ask-label { margin: 22px 0 4px; font: 600 14px/1.4 var(--font-sans); color: var(--blue); }
+.cases p.case-question { margin-bottom: 16px; font: 800 clamp(20px, 1.9vw, 25px)/1.35 var(--font-sans); letter-spacing: -0.025em; color: var(--ink); }
+.cases summary { display: inline-block; min-height: 32px; padding: 4px 0; font-weight: 700; font-size: 15px; color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em; }
+.cases details p { margin: 8px 0 0; }
+.bp-closing-line { max-width: 40ch; margin: 40px 0 0; font: 700 clamp(22px, 2.4vw, 32px)/1.35 var(--font-sans); letter-spacing: -0.03em; color: var(--ink); }
+
+/* three offers: three volumes of blocks, the words free under each */
+.volumes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; }
+.volumes > li { display: flex; flex-direction: column; margin: 0; color: rgba(255, 255, 255, 0.9); }
+.volumes svg { display: block; width: 100%; height: auto; margin-bottom: 28px; overflow: visible; }
+.volumes h3 { margin: 0 0 4px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 24px; }
+.volumes [data-offer='full'] h3 { font-size: 30px; border-top: 3px solid #fff; }
+.volumes p { margin: 0 0 14px; }
+.volumes .volume-price { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff; }
+.volumes ul { margin: 0 0 14px; padding-left: 1.1em; }
+.volumes li li { margin: 0 0 8px; }
+.volumes .volume-limit { font-size: 14px; color: rgba(255, 255, 255, 0.78); }
+.volumes .volume-action { margin-top: auto; padding-top: 8px; }
+.volumes [data-offer='watch'] { color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 899px) {
+  .cases > li { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
+  .case-block svg { max-width: 220px; max-height: 200px; margin-inline: auto; }
+  .volumes { grid-template-columns: minmax(0, 1fr); gap: 48px 0; }
+  .volumes svg { max-width: 360px; margin: 0 auto 16px; }
+}
+
+/* sprint pages */
+.bp-price-intro { max-width: 60ch; margin-top: 16px; }
+.bp-pricing .bp-scope-list.bp-scope-out li { padding-block: 7px; font-size: 14px; }
+/* the buyer's questions as cells of a spreadsheet, the answer column empty */
+.bp-lead-find .bp-asked { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.55); counter-reset: q; }
+.bp-lead-find .bp-asked li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 14rem); margin: 0; border: 1px solid rgba(255, 255, 255, 0.55); border-top: 0; padding: 0; counter-increment: q; }
+.bp-lead-find .bp-asked li::before { content: counter(q); padding: 4px 0; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.55); }
+.bp-lead-find .bp-asked li::after { content: ''; border-left: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.1); }
+.bp-lead-find .bp-asked li > span { padding: 4px 12px; }
+
+@media (max-width: 899px) {
+  .why-list > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .bp-cases, .bp-why, .bp-us { padding-block: 40px; }
+    .bp-why-lead { font-size: 17px; }
+  .bp-lead-find .bp-asked li { grid-template-columns: 2rem minmax(0, 1fr) 3rem; }
+}

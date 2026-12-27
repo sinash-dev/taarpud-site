@@ -291,7 +291,7 @@ Do this for harmless tools as well, because a "No" with name and date is evidenc
 
 The library of products a person has checked is being built up. For applications outside it, fixed rules read the words of your own inventory and compare name and vendor with a product catalogue. What they find is marked "Indicated": no person has confirmed it yet, and a notice above the figures says how many findings that concerns.
 
-"No sign of AI" means that name, vendor and description gave no hint. The application may still contain AI. Three ways to close the gap:
+"Not checked" stands beside every application without proof, also where name, vendor and description gave no hint. It may still contain AI. Where your inventory says that people are judged or their mood is read, the page asks about it first, even if the word AI is missing. Three ways to close the gap:
 
 - ask the BPO, with the questions the page prepares for bought applications as well
 - correct vendor and product names, because internal nicknames prevent a match. If the page suggests a product, confirm it with "Yes, this is the product"
@@ -326,8 +326,8 @@ One application can appear in several figures, so do not add them up.
 | "Contains AI" | AI is present, no red flag from the known facts | Register it, check transparency duties |
 | "No AI feature found in the vendor's documentation" | A person read the vendor's pages on the date shown | Register the result with that date and screen again later |
 | "The name suggests AI: check it" | A word in the name or description is only a hint | If it means nothing, press "The name does not mean AI". Otherwise ask the vendor or the BPO |
-| "No sign of AI in your inventory" | Your inventory gave no hint; this is no proof | Ask the BPO if you need certainty |
-| "Not checked" | No evidence yet | Ask the BPO or have it researched |
+| "Possible ban, question open" | Words in your inventory may describe a practice the law bans | Clarify it first, with your legal adviser |
+| "Not checked" | No evidence yet, also where your inventory gave no hint | Ask the BPO or have it researched |
 
 Look for "AI found, not declared in your inventory": it is the finding that justifies the exercise in front of your sponsor.
 
